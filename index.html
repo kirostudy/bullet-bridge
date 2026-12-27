@@ -123,6 +123,124 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b1622;color:#fff;
   background:rgba(255,255,255,.06);color:#cfe0ee;font-family:inherit;font-weight:800;font-size:14px}
 .lvlGrid button.on{background:linear-gradient(180deg,#ffd166,#f0a52a);color:#1b1207;border-color:#ffd166}
 .lvlGrid button.lock{opacity:.32}
+
+#camp{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:space-between;
+  pointer-events:none;background:none}
+#camp>*{pointer-events:auto}
+.campTop{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 12px 0}
+#campTitle{flex:1;margin:0;font-size:16px;color:#ffd166;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.iconBtn{width:34px;height:34px;border-radius:50%;background:rgba(7,18,29,.78);
+  border:1px solid rgba(255,209,102,.45);color:#ffe9b0;font-size:15px;font-family:inherit}
+.campBottom{padding:0 10px calc(env(safe-area-inset-bottom) + 10px);display:flex;flex-direction:column;gap:8px}
+.campBtns{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.campBtns button{background:linear-gradient(180deg,#1e2f41,#0e1a26);border:1px solid rgba(255,209,102,.45);
+  color:#ffe9b0;border-radius:14px;padding:7px 2px;font-family:inherit;font-size:19px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.campBtns button span{font-size:10.5px;font-weight:800}
+#campPlay{background:linear-gradient(180deg,#4fc46a,#1f8f42);border:2px solid #8bf0a4;border-radius:16px;
+  padding:13px;font-size:16.5px;font-weight:900;color:#fff;font-family:inherit;
+  box-shadow:0 6px 18px rgba(30,140,70,.45)}
+.langBox{position:relative;width:100%;max-width:360px;background:linear-gradient(180deg,#1b2a4a,#101a30);
+  border:2px solid #4b8fd6;border-radius:22px;padding:22px 16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.65)}
+.langBox h2{margin:0 0 16px;text-align:center;font-size:20px;color:#ffd166}
+.redX{position:absolute;top:-10px;left:-10px;width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(180deg,#ff5a4d,#c0291f);border:2px solid #ff9a90;color:#fff;
+  font-size:16px;font-weight:900;font-family:inherit;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.langGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.langGrid button{padding:13px 8px;border-radius:999px;background:rgba(255,255,255,.12);
+  border:2px solid rgba(255,255,255,.25);color:#e8eef4;font-family:inherit;font-size:15px;font-weight:800}
+.langGrid button.on{background:linear-gradient(180deg,#4fc46a,#1f8f42);border-color:#8bf0a4;color:#fff}
+.giftBox{position:relative;width:100%;max-width:380px;background:linear-gradient(180deg,#1b2a4a,#0e1830);
+  border:2px solid #4b8fd6;border-radius:22px;padding:20px 14px 16px;box-shadow:0 18px 50px rgba(0,0,0,.65)}
+.giftBox h2{margin:0 0 14px;text-align:center;font-size:19px;color:#ffd166}
+.giftGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.gCard{position:relative;border-radius:14px;background:linear-gradient(180deg,#24365a,#16233d);
+  border:2px solid rgba(120,160,220,.4);padding:8px 3px 6px;text-align:center;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:76px}
+.gCard .dnum{position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:20px;height:20px;
+  border-radius:50%;background:#0b1622;border:1px solid #6f8fc0;font-size:10px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;color:#cfe0ee}
+.gCard .gico{font-size:25px;line-height:1}
+.gCard .gval{font-size:11.5px;font-weight:900;color:#ffd166}
+.gCard.cur{background:linear-gradient(180deg,#ffd166,#f0a52a);border-color:#fff3c4}
+.gCard.cur .gval{color:#1b1207}
+.gCard.cur .dnum{background:#c0291f;border-color:#ff9a90;color:#fff}
+.gCard.done{opacity:.42}
+.gCard.big{grid-row:span 2;background:linear-gradient(180deg,#7a3fd0,#4a1f8c);border-color:#b48cff}
+.gCard.big .gval{color:#fff}
+.gCard .badge{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;
+  background:#e0261a;color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.giftBtn{width:100%;margin-top:14px;padding:14px;border-radius:999px;background:linear-gradient(180deg,#4fc46a,#1f8f42);
+  border:2px solid #8bf0a4;color:#fff;font-size:17px;font-weight:900;font-family:inherit}
+.giftBtn[disabled]{background:#2b3a49;border-color:#44586b;color:#8ea3b6}
+
+body:not(.ingame) #hud,body:not(.ingame) #bottomBar,body:not(.ingame) #sidecol,body:not(.ingame) #abilityBtn{display:none !important}
+#home,#castle{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+#home>*,#castle>*{pointer-events:auto}
+.homeTop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;
+  padding:calc(env(safe-area-inset-top) + 10px) 10px 0}
+.hpWrap{display:flex;flex-direction:column;align-items:center;gap:4px}
+.avatar{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3f6fa8,#132a44);
+  border:2px solid #7db8ff;display:flex;align-items:center;justify-content:center;font-size:22px}
+.hpBar{position:relative;width:96px;height:14px;border-radius:999px;background:rgba(0,0,0,.55);
+  border:1px solid rgba(255,255,255,.35);overflow:hidden}
+.hpBar i{position:absolute;inset:0;width:100%;background:linear-gradient(90deg,#4fc46a,#1f8f42)}
+.hpBar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:900;color:#fff}
+.resRow{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.homeLeft{position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 74px);display:flex;flex-direction:column;gap:10px}
+.homeRight{position:fixed;right:8px;top:calc(env(safe-area-inset-top) + 74px);display:flex;flex-direction:column;gap:10px}
+.rbtn{position:relative;width:56px;height:56px;border-radius:16px;background:linear-gradient(180deg,#1e3350,#0d1a2c);
+  border:2px solid rgba(120,170,240,.55);color:#ffe9b0;font-size:24px;font-family:inherit;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.rbtn span{font-size:9.5px;font-weight:800;color:#cfe0ee}
+.rbtn .dot{position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;
+  background:#e0261a;border:2px solid #fff;display:none}
+.rbtn .dot.on{display:block}
+.menuPanel{width:100%;max-width:420px;margin:0 auto 0;background:linear-gradient(180deg,rgba(22,38,62,.96),rgba(10,20,34,.96));
+  border:2px solid #4b8fd6;border-radius:22px 22px 0 0;padding:14px 12px calc(env(safe-area-inset-bottom) + 14px);
+  box-shadow:0 -10px 40px rgba(0,0,0,.55)}
+.lvlSel{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.lvlSel button{width:46px;height:38px;border-radius:12px;background:linear-gradient(180deg,#2f5a8f,#1a3a5f);
+  border:1px solid #6fa8e0;color:#fff;font-size:20px;font-family:inherit;font-weight:900}
+#lvlSelTxt{flex:1;text-align:center;font-size:17px;font-weight:900;color:#fff}
+.menuRow{display:grid;grid-template-columns:1.2fr 1fr .6fr .6fr;gap:7px;align-items:stretch}
+.menuRow button{min-height:52px;border-radius:14px;font-family:inherit;font-weight:900;color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.mShop{background:linear-gradient(180deg,#ff9a3c,#e06a12);border:2px solid #ffc98a;font-size:15px}
+.mShop b{font-size:13px}
+.mStart{background:linear-gradient(180deg,#4fc46a,#1f8f42);border:2px solid #8bf0a4;font-size:17px}
+.mRank{background:linear-gradient(180deg,#8a6ce0,#5b3fb0);border:2px solid #c3aeff;font-size:20px}
+.mChar{background:linear-gradient(180deg,#e04a3c,#a8241a);border:2px solid #ff9a90;font-size:20px}
+.mCamp{width:100%;margin-top:9px;padding:13px;border-radius:999px;font-size:16px;font-weight:900;
+  color:#fff;background:linear-gradient(180deg,#7a3fd0,#4a1f8c);border:2px solid #b48cff;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 20px rgba(90,40,180,.45)}
+.castleTop{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:calc(env(safe-area-inset-top) + 10px) 10px 0}
+.castlePanel{width:100%;max-width:440px;margin:0 auto;background:linear-gradient(180deg,rgba(22,38,62,.97),rgba(10,20,34,.97));
+  border:2px solid #4b8fd6;border-radius:20px 20px 0 0;padding:12px 12px calc(env(safe-area-inset-bottom) + 12px);
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cpLeft{flex:1;min-width:120px}
+.cpLeft h3{margin:0;font-size:16px;color:#ffd166}
+.cpSub{font-size:11px;color:#9fb4c7;margin-top:3px}
+.cpCost{display:flex;gap:8px;font-size:12px;color:#cfe0ee;align-items:center}
+.cpCost b{color:#ffd166}
+.upBtn{padding:11px 14px;border-radius:14px;background:linear-gradient(180deg,#4fc46a,#1f8f42);
+  border:2px solid #8bf0a4;color:#fff;font-size:14px;font-weight:900;font-family:inherit}
+.upBtn[disabled]{background:#2b3a49;border-color:#44586b;color:#8ea3b6}
+.campPanel{position:relative;width:100%;max-width:420px;max-height:86vh;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#16263e,#0a1422);border:2px solid #4b8fd6;border-radius:22px;
+  padding:14px 12px 12px;box-shadow:0 18px 50px rgba(0,0,0,.7)}
+.campHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.campHead h2{margin:0;font-size:17px;color:#ffd166}
+.campTabs{display:flex;gap:6px;margin-bottom:10px}
+.campTabs button{flex:1;padding:8px 2px;border-radius:12px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.06);color:#cfe0ee;font-family:inherit;font-weight:800;font-size:11px}
+.campTabs button.on{background:linear-gradient(180deg,#ffd166,#f0a52a);color:#1b1207;border-color:#ffd166}
+.campBody{flex:1;overflow:auto;padding:0 2px}
+.primaryBtn{width:100%;margin-top:10px;padding:13px;border-radius:14px;border:none;font-size:16px;
+  font-weight:900;font-family:inherit;color:#1b1207;background:linear-gradient(180deg,#ffd166,#f0a52a)}
 .hidden{display:none !important}
 .toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:60;
   background:rgba(7,18,29,.93);border:1px solid rgba(255,209,102,.5);color:#ffe9b0;
@@ -160,9 +278,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b1622;color:#fff;
     <div class="big">🏁</div>
     <h2 id="ldTitle">أكملت المستوى!</h2>
     <p id="ldSub">عدّيت الجسر كله</p>
-    <div class="ldrow"><span>💰 عملات المستوى</span><b id="ldCoins">0</b></div>
-    <div class="ldrow"><span>🎁 مكافأة الإنهاء</span><b id="ldBonus">0</b></div>
-    <div class="ldrow"><span>🪖 الفريق الباقي</span><b id="ldSquad">0</b></div>
+    <div class="ldrow"><span id="ldLblCoins">💰 عملات المستوى</span><b id="ldCoins">0</b></div>
+    <div class="ldrow"><span id="ldLblBonus">🎁 مكافأة الإنهاء</span><b id="ldBonus">0</b></div>
+    <div class="ldrow"><span id="ldLblSquad">🪖 الفريق الباقي</span><b id="ldSquad">0</b></div>
     <button id="ldNext" class="primary">المستوى التالي ▶</button>
     <button id="ldReplay" class="ghost">أعد نفس المستوى</button>
     <button id="ldCamp" class="ghost">🎒 المعسكر</button>
@@ -172,7 +290,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b1622;color:#fff;
   <div class="defwrap">
     <div class="defeat">
       <div class="defTitle">Defeat</div>
-      <div class="defSub">الفريق خلص! الفرقة اللي قصادك كانت أكبر — لف حولها من ناحية تانية أو قوّي سلاحك من المعسكر.</div>
+      <div class="defSub" id="defSub">الفريق خلص! الفرقة اللي قصادك كانت أكبر — لف حولها من ناحية تانية أو قوّي سلاحك من المعسكر.</div>
       <div class="defRow">
         <button id="defMenu" class="blue">القائمة</button>
         <button id="defRetry" class="green">إعادة</button>
@@ -181,21 +299,115 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b1622;color:#fff;
     <button id="defCamp" class="campbar">🎒 المعسكر</button>
   </div>
 </div>
-<div id="camp" class="hidden">
-  <div class="campHead">
-    <h2>🏕️ المعسكر</h2>
-    <div class="chip coins">💰 <span id="campCoins">0</span></div>
-    <button id="campClose">✕</button>
+<div id="home" class="hidden">
+  <div class="homeTop">
+    <div class="hpWrap">
+      <div class="avatar">🪖</div>
+      <div class="hpBar"><i id="hpFill"></i><span id="hpTxt">5</span></div>
+    </div>
+    <div class="resRow">
+      <div class="chip coins">💰 <span id="homeCoins">0</span></div>
+      <div class="chip">🪨 <span id="homeStone">0</span></div>
+      <div class="chip">💎 <span id="homeGems">0</span></div>
+    </div>
   </div>
-  <div class="campTabs">
-    <button data-tab="weapons" class="on">🔫 الأسلحة</button>
-    <button data-tab="leaders">👑 القادة</button>
-    <button data-tab="levels">🗺️ المستويات</button>
+  <div class="homeLeft">
+    <button class="rbtn" id="homeGift">🎁<i class="dot" id="giftDot"></i></button>
+    <button class="rbtn" id="homeMissions">📋</button>
+    <button class="rbtn" id="homeSpin">🎡<span id="homeSpinTxt">4:00</span></button>
   </div>
-  <div id="campBody"></div>
-  <div class="campFoot">
-    <button id="campGift" class="ghost">🎁 الهدية</button>
-    <button id="campPlay">ابدأ المستوى <span id="campLvl">1</span> ▶</button>
+  <div class="homeRight">
+    <button class="rbtn" id="homeLang">🌐</button>
+    <button class="rbtn" id="homeCastle">🏰<span id="homeCastleTxt">القلعة</span></button>
+    <button class="rbtn" id="homeLeaders">👤<span id="homeLeadersTxt">القائد</span></button>
+  </div>
+  <div class="menuPanel">
+    <div class="lvlSel">
+      <button id="lvlPrev">‹</button>
+      <div id="lvlSelTxt">المرحلة 1</div>
+      <button id="lvlNext">›</button>
+    </div>
+    <div class="menuRow">
+      <button class="mShop" id="btnShop"><span>🛒</span><b id="mShopTxt">المتجر</b></button>
+      <button class="mStart" id="btnStart">ابدأ</button>
+      <button class="mRank" id="btnRank">🏆</button>
+      <button class="mChar" id="btnChar">👤</button>
+    </div>
+    <button class="mCamp" id="btnCamp"><span>🔫</span><b id="mCampTxt">المعسكر</b></button>
+  </div>
+</div>
+<div id="castle" class="hidden">
+  <div class="castleTop">
+    <button id="castleClose" class="iconBtn">✕</button>
+    <div class="resRow">
+      <div class="chip coins">💰 <span id="castleCoins">0</span></div>
+      <div class="chip">🪨 <span id="castleStone">0</span></div>
+      <div class="chip">💎 <span id="castleGems">0</span></div>
+    </div>
+  </div>
+  <div class="castlePanel">
+    <div class="cpLeft">
+      <h3 id="castleTitle">القلعة</h3>
+      <div class="cpSub"><span id="castleLvlTxt">المستوى 1</span> • <span id="castleBonusTxt"></span></div>
+    </div>
+    <div class="cpCost">
+      <span>💰 <b id="castleCostCoins">0</b></span>
+      <span>🪨 <b id="castleCostStone">0</b></span>
+      <span>⏱ <b id="castleTimeTxt">0:00</b></span>
+    </div>
+    <button id="castleUp" class="upBtn">⬆ <span id="castleUpTxt">ترقية</span></button>
+  </div>
+</div>
+<div id="camp" class="overlay hidden">
+  <div class="campPanel">
+    <div class="campHead">
+      <button id="campClose" class="redX">✕</button>
+      <h2 id="campTitle">المعسكر</h2>
+      <div class="chip coins">💰 <span id="campCoins">0</span></div>
+    </div>
+    <div class="campTabs">
+      <button data-tab="weapons" class="on">🔫 <span id="tabWeapons">الأسلحة</span></button>
+      <button data-tab="leaders">👑 <span id="tabLeaders">القادة</span></button>
+      <button data-tab="levels">🗺️ <span id="tabLevels">المستويات</span></button>
+      <button data-tab="castle">🏰 <span id="tabCastle">القلعة</span></button>
+    </div>
+    <div id="campBody" class="campBody"></div>
+    <button id="campPlay" class="primaryBtn"><span id="campPlayTxt">ابدأ المستوى 1</span> ▶</button>
+  </div>
+</div>
+<div id="langPanel" class="overlay hidden">
+  <div class="langBox">
+    <button id="langClose" class="redX">✕</button>
+    <h2 id="langTitle">اللغة</h2>
+    <div class="langGrid" id="langGrid"></div>
+  </div>
+</div>
+<div id="giftPanel" class="overlay hidden">
+  <div class="giftBox">
+    <button id="giftClose" class="redX">✕</button>
+    <h2 id="giftTitle">جائزة اليوم</h2>
+    <div class="giftGrid" id="giftGrid"></div>
+    <button id="giftClaim" class="giftBtn">خذ الجائزة</button>
+  </div>
+</div>
+<div id="missionsPanel" class="overlay hidden">
+  <div class="campPanel">
+    <div class="campHead">
+      <button id="missionsClose" class="redX">✕</button>
+      <h2 id="missionsTitle">المهام</h2>
+      <div class="chip">📋</div>
+    </div>
+    <div id="missionsBody" class="campBody"></div>
+  </div>
+</div>
+<div id="rankPanel" class="overlay hidden">
+  <div class="campPanel">
+    <div class="campHead">
+      <button id="rankClose" class="redX">✕</button>
+      <h2 id="rankTitle">إنجازاتك</h2>
+      <div class="chip">🏆</div>
+    </div>
+    <div id="rankBody" class="campBody"></div>
   </div>
 </div>
 <script>
@@ -210,10 +422,16 @@ const WEAPONS = [
   {id:'laser', name:'مدفع ليزر', emoji:'⚡', unlock:18000, dmg:11, dmgUp:8.0,  rate:2.4, rateUp:0.22, upCost:3400}
 ];
 const LEADERS = [
-  {id:'l1', name:'سيف الجسر', emoji:'🎯', cost:0,     kind:'dmg',  mult:2,   dur:8000,  cd:24000, desc:'قوة النيران ×2 لمدة 8 ثواني'},
-  {id:'l2', name:'جنى الذهب', emoji:'💰', cost:1800,  kind:'coin', mult:2,   dur:10000, cd:30000, desc:'العملات ×2 لمدة 10 ثواني'},
-  {id:'l3', name:'الرشاش',    emoji:'🤖', cost:5500,  kind:'rate', mult:3,   dur:8000,  cd:32000, desc:'سرعة النيران ×3 لمدة 8 ثواني'},
-  {id:'l4', name:'الزعيم',    emoji:'💥', cost:15000, kind:'bomb', mult:0.5, dur:0,     cd:38000, desc:'قنبلة: تقضي على نص أقرب فرقة عدو'}
+  {id:'l1', name:'الجندي', emoji:'🪖', unlockLevel:1,  power:3.0, health:10, kind:'revive',
+   cd:0, desc:'العودة: إذا سقط جيشك عاد 60% منه، مرة في المرحلة'},
+  {id:'l2', name:'الفارس الحديدي', emoji:'🛡️', unlockLevel:8,  power:5.0, health:15, kind:'shield',
+   mult:0.6, dur:8000,  cd:28000, desc:'درع: خسائر الجيش تنقص 40% لمدة 8 ثواني'},
+  {id:'l3', name:'الفايكنغ', emoji:'🪓', unlockLevel:20, power:6.0, health:20, kind:'dmg',
+   mult:2, dur:8000, cd:26000, desc:'غضب: قوة النيران ×2 لمدة 8 ثواني'},
+  {id:'l4', name:'الإسبرطي', emoji:'⚔️', unlockLevel:35, power:8.0, health:30, kind:'bomb',
+   mult:0.5, dur:0, cd:34000, desc:'رمح: يقضي على نص أقرب فرقة عدو'},
+  {id:'l5', name:'زي التنين', emoji:'🐲', exclusive:true, power:9.0, health:35, kind:'dragon',
+   mult:0.7, dur:6000, cd:30000, desc:'نفس التنين: يحرق كل الأعداء أمامك ويضاعف العملات'}
 ];
 const TEAM = {
   player: {body:'#2f6fd0', body2:'#1d4b95', head:'#f4c9a3', helmet:'#3b8ad9', gun:'#20272e'},
@@ -226,8 +444,11 @@ function freshState(){
   const w = {}, l = {};
   WEAPONS.forEach((d,i)=>{ w[d.id] = {unlocked:i===0, lvl:1}; });
   LEADERS.forEach((d,i)=>{ l[d.id] = {unlocked:i===0}; });
-  return {coins:0, level:1, best:1, squadBest:0, weapons:w, leaders:l, curWeapon:'m4',
-          curLeader:'l1', lastGift:'', totalCoins:0, spinAt:0, boostAt:0, boostUntil:0};
+  return {coins:0, stone:0, gems:0, level:1, best:1, squadBest:0, weapons:w, leaders:l,
+          curWeapon:'m4', curLeader:'l1', totalCoins:0, spinAt:0, boostAt:0, boostUntil:0,
+          lang:'ar', startBonus:0, giftDay:1, giftAt:0,
+          castle:{level:1, upUntil:0},
+          missions:{barrels:0, kills:0, levels:0}, missionsClaimed:{}};
 }
 let state = freshState();
 function loadState(){
@@ -241,7 +462,20 @@ function loadState(){
     state.best = Math.min(MAXLVL, Math.max(1, Number(s.best)||1));
     state.squadBest = Number(s.squadBest)||0;
     state.totalCoins = Number(s.totalCoins)||0;
-    state.lastGift = typeof s.lastGift === 'string' ? s.lastGift : '';
+    state.stone = Math.max(0, Number(s.stone)||0);
+    state.gems = Math.max(0, Number(s.gems)||0);
+    state.lang = LANGS.some(l=>l.c===s.lang) ? s.lang : 'ar';
+    state.startBonus = Math.max(0, Math.min(30, Number(s.startBonus)||0));
+    state.giftDay = Math.min(7, Math.max(1, Number(s.giftDay)||1));
+    state.giftAt = Number(s.giftAt)||0;
+    if(s.castle && typeof s.castle === 'object'){
+      state.castle.level = Math.min(10, Math.max(1, Number(s.castle.level)||1));
+      state.castle.upUntil = Number(s.castle.upUntil)||0;
+    }
+    if(s.missions && typeof s.missions === 'object'){
+      ['barrels','kills','levels'].forEach(k=>{ state.missions[k] = Math.max(0, Number(s.missions[k])||0); });
+    }
+    if(s.missionsClaimed && typeof s.missionsClaimed === 'object') state.missionsClaimed = s.missionsClaimed;
     state.spinAt = Number(s.spinAt)||0;
     state.boostAt = Number(s.boostAt)||0;
     state.boostUntil = Number(s.boostUntil)||0;
@@ -312,7 +546,7 @@ function coinMult(){
 }
 function firePower(){
   const L = lDef(state.curLeader);
-  let p = 1 + (weaponLevel(state.curWeapon)-1)*0.10 + game.sq.ped*0.45;
+  let p = 1 + (weaponLevel(state.curWeapon)-1)*0.10 + game.sq.ped*0.45 + (L.power||0)*0.04;
   if(active.dmgUntil > now() && L.kind==='dmg') p *= L.mult;
   return p;
 }
@@ -327,14 +561,14 @@ function bulletDamage(){
 }
 /* ================= runtime ================= */
 const active = { firing:false, lastShot:0, dmgUntil:0, coinUntil:0, rateUntil:0, cdUntil:0,
-                 shake:0, muzzle:0, levelCoins:0 };
+                 shieldUntil:0, shake:0, muzzle:0, levelCoins:0 };
 let game = null;
 function makeGame(n){
   return {
     level:n, camZ:0, length:0, speed:9, elapsed:0, finished:false, failed:false,
     ents:[], bullets:[], parts:[], pops:[], battle:null,
     sq:{x:0, tx:0, count:5, ped:0, aim:0},
-    bank:0, gatesPassed:0, kills:0
+    bank:0, gatesPassed:0, kills:0, reviveUsed:false
   };
 }
 /* ================= level generation ================= */
@@ -363,7 +597,7 @@ function startLevel(n){
   game = makeGame(n);
   game.length = 96 + n*6;
   game.speed = 8.6 + n*0.06;
-  game.sq.count = 5;
+  game.sq.count = startSquad();
   const bossEvery = n >= 5 ? 1 : 0;
   let z = 20;
   let slot = 0;
@@ -393,9 +627,10 @@ function startLevel(n){
                    dead:false, hitT:0, boss:true });
   game.ents.push({ type:'finish', z:game.length-4 });
   active.firing = false; active.levelCoins = 0; active.shake = 0; active.muzzle = 0;
-  active.dmgUntil = 0; active.coinUntil = 0; active.rateUntil = 0;
-  updateHud(); updateAbilityBtn();
-  showToast('المستوى ' + n + ' — اسحب تلف يمين وشمال 🕹️');
+  active.dmgUntil = 0; active.coinUntil = 0; active.rateUntil = 0; active.shieldUntil = 0;
+  active.cdUntil = 0;
+  updateHud(); updateAbilityBtn(); updateSideButtons();
+  showToast(t('stage') + ' ' + n + ' — ' + t('hintStart'));
 }
 /* ================= toast ================= */
 let toastEl = null, toastTimer = 0;
@@ -410,6 +645,12 @@ function showToast(msg){
 function updateHud(){
   coinTxt.textContent = fmt(state.coins);
   const cc = $('campCoins'); if(cc) cc.textContent = fmt(state.coins);
+  const hc = $('homeCoins'); if(hc) hc.textContent = fmt(state.coins);
+  const hs = $('homeStone'); if(hs) hs.textContent = fmt(state.stone);
+  const hg = $('homeGems'); if(hg) hg.textContent = fmt(state.gems);
+  const kc = $('castleCoins'); if(kc) kc.textContent = fmt(state.coins);
+  const ks = $('castleStone'); if(ks) ks.textContent = fmt(state.stone);
+  const kg = $('castleGems'); if(kg) kg.textContent = fmt(state.gems);
   if(game){ sqTxt.textContent = Math.max(0, Math.round(game.sq.count)); }
   lvlTxt.textContent = state.level;
   const p = game ? Math.min(100, Math.max(0, (game.camZ / Math.max(1, game.length-8))*100)) : 0;
@@ -417,12 +658,12 @@ function updateHud(){
 }
 function updateAbilityBtn(){
   const L = lDef(state.curLeader);
-  if(!state.leaders[state.curLeader] || !state.leaders[state.curLeader].unlocked){ abilityBtn.classList.add('hidden'); return; }
+  if(!isLeaderUnlocked(state.curLeader) || L.kind === 'revive'){ abilityBtn.classList.add('hidden'); return; }
   abilityBtn.classList.remove('hidden');
   abIcon.textContent = L.emoji;
   if(active.cdUntil > now()){
     abCd.style.display = 'flex';
-    abCd.textContent = Math.ceil((active.cdUntil-now())/1000) + 'ث';
+    abCd.textContent = Math.ceil((active.cdUntil-now())/1000) + t('sec');
     abilityBtn.classList.remove('ready');
   } else {
     abCd.style.display = 'none';
@@ -505,6 +746,8 @@ function hitBarrel(b, dmg){
     pop(b.x, b.z - game.camZ, '+' + fmt(gain), '#ffd166', 22);
     shards(b.x, b.z - game.camZ, ['#a9752f','#7c5320','#ffd166'], 20);
     active.shake = Math.min(7, active.shake + 2.2);
+    state.stone += 1;
+    state.missions.barrels = (state.missions.barrels||0) + 1;
     blip(220, 0.05, 'sawtooth');
     if(navigator.vibrate) try{ navigator.vibrate(14); }catch(e){}
   }
@@ -521,6 +764,7 @@ function hitEnemy(e, dmg){
     pop(e.x, e.z - game.camZ, '+' + fmt(gain), '#ffd166', 22);
     shards(e.x, e.z - game.camZ, ['#d13b3b','#952222','#ffb4a8'], 18);
     game.kills++;
+    state.missions.kills = (state.missions.kills||0) + 1;
     blip(300, 0.05, 'sawtooth');
   }
 }
@@ -546,6 +790,7 @@ function applyGate(gate, panel){
   if(game.sq.count <= 0) failLevel();
 }
 function startBattle(e){
+  game.reviveFrom = Math.max(game.reviveFrom||0, game.sq.count);
   game.battle = { e:e, t:0, tickT:0, startCount:game.sq.count };
   showToast(e.boss ? 'الزعيم! 💀' : 'اشتباك! 🔥');
   blip(160, 0.06, 'square');
@@ -556,7 +801,8 @@ function tickBattle(b){
   const N = game.sq.count, M = e.count;
   if(N <= 0 || M <= 0) return;
   const dmgE = Math.max(1, Math.round(N * firePower() * 0.13));
-  const dmgP = Math.max(1, Math.round(M * 0.085));
+  const shieldOn = active.shieldUntil > now();
+  const dmgP = Math.max(1, Math.round(M * 0.085 * (shieldOn ? 0.6 : 1)));
   e.count = Math.max(0, M - dmgE);
   game.sq.count = Math.max(0, N - dmgP);
   e.hitT = 0.12;
@@ -570,11 +816,11 @@ function tickBattle(b){
     pop(e.x, Math.max(1.5, e.z - game.camZ), '+' + fmt(gain), '#ffd166', 24);
     shards(e.x, Math.max(1.5, e.z - game.camZ), ['#d13b3b','#952222','#ffb4a8'], 24);
     game.kills++;
+    state.missions.kills = (state.missions.kills||0) + 1;
     game.battle = null;
     active.shake = 8;
     blip(240, 0.06, 'sawtooth');
   } else if(game.sq.count <= 0){
-    game.battle = null;
     failLevel();
   }
 }
@@ -586,22 +832,39 @@ function completeLevel(){
   state.coins += bonus; state.totalCoins += bonus;
   state.best = Math.max(state.best, Math.min(MAXLVL, state.level+1));
   state.squadBest = Math.max(state.squadBest, Math.round(game.sq.count));
+  state.missions.levels = (state.missions.levels||0) + 1;
+  state.stone += 6;
+  if(state.level % 5 === 0) state.gems += 1;
   save(); updateHud();
   setTimeout(()=>{
-    $('ldTitle').textContent = state.level >= MAXLVL ? 'خلصت الـ50 مستوى! 🏆' : ('أكملت المستوى ' + state.level + '!');
-    $('ldSub').textContent = state.level >= MAXLVL ? 'مبروك يا كيرو، بقيت أسطورة الجسر' : 'الجسر خلص — يلا للمستوى اللي بعده';
+    $('ldTitle').textContent = state.level >= MAXLVL ? '🏆 ' + t('levelDone') : (t('levelDone') + ' ' + state.level + '!');
+    $('ldSub').textContent = t('levelDoneSub');
     $('ldCoins').textContent = fmt(active.levelCoins) + ' 💰';
     $('ldBonus').textContent = fmt(bonus) + ' 💰';
-    $('ldSquad').textContent = Math.max(0, Math.round(game.sq.count)) + ' جندي';
-    $('ldNext').textContent = state.level >= MAXLVL ? 'ابدأ من الأول ▶' : 'المستوى التالي ▶';
+    $('ldSquad').textContent = Math.max(0, Math.round(game.sq.count)) + ' ' + t('soldier');
+    $('ldNext').textContent = state.level >= MAXLVL ? t('start') : (t('nextLevel') + ' ▶');
+    applyLangLabels();
     levelDone.classList.remove('hidden');
   }, 480);
 }
 function failLevel(){
   if(game.finished || game.failed) return;
+  const L = lDef(state.curLeader);
+  if(L.kind === 'revive' && !game.reviveUsed && game.sq.count <= 0){
+    game.reviveUsed = true;
+    const b = game.battle;
+    game.sq.count = Math.max(3, Math.round((game.reviveFrom || 8) * 0.6));
+    if(b && b.e) game.camZ = Math.max(game.camZ, b.e.z + 7);
+    game.battle = null;
+    active.shake = 8;
+    showToast(t('revive'));
+    updateHud(); save();
+    return;
+  }
   game.failed = true;
+  game.battle = null;
   save();
-  setTimeout(()=>{ levelFail.classList.remove('hidden'); }, 420);
+  setTimeout(()=>{ applyLangLabels(); levelFail.classList.remove('hidden'); }, 420);
 }
 /* ================= update ================= */
 let lastT = performance.now();
@@ -641,7 +904,7 @@ function update(dt){
         showToast('سلاح أقوى! قوة النيران زادت 🔫');
         blip(900, 0.06, 'triangle');
       } else if(e.type === 'enemy' && !e.dead && e.count > 0 && !game.battle &&
-                sz >= e.z - 1.6 && Math.abs(sq.x - e.x) <= 0.36){
+                sz >= e.z - 1.6 && sz <= e.z + 1.2 && Math.abs(sq.x - e.x) <= 0.36){
         startBattle(e);
       } else if(e.type === 'finish' && sz >= e.z){
         completeLevel();
@@ -996,14 +1259,315 @@ function render(){
   ctx.fillStyle = vg; ctx.fillRect(0,0,W,H);
 }
 function loop(){
-  const t = now();
-  let dt = (t - lastT)/1000;
-  lastT = t;
+  const tt = now();
+  let dt = (tt - lastT)/1000;
+  lastT = tt;
   if(dt > 0.08) dt = 0.08;
-  if(!levelDone.classList.contains('hidden') || !levelFail.classList.contains('hidden') || !$('camp').classList.contains('hidden')) dt = 0;
-  update(dt);
-  render();
+  tickCastle();
+  if(screen === 'home'){
+    drawCampScene();
+  } else if(screen === 'castle'){
+    drawCastleScene();
+  } else {
+    const blocked = !levelDone.classList.contains('hidden') || !levelFail.classList.contains('hidden');
+    if(blocked) dt = 0;
+    update(dt);
+    render();
+  }
   requestAnimationFrame(loop);
+}
+/* ================= i18n ================= */
+const LANGS = [
+  {c:'ar', n:'العربية'}, {c:'en', n:'English'}, {c:'tr', n:'Türkçe'},
+  {c:'fr', n:'Français'}, {c:'ru', n:'Русский'}, {c:'zh', n:'中文'}
+];
+const T = {
+ar:{
+ title:'BULLET — جسر الكرات', coins:'عملات', stone:'حجر', gems:'جواهر', squad:'فريق',
+ stage:'المرحلة', level:'المستوى', shop:'المتجر', start:'ابدأ', rank:'الترتيب', leader:'القائد',
+ camp:'المعسكر', weapons:'الأسلحة', leaders:'القادة', levels:'المستويات', castle:'القلعة',
+ gift:'الهدية', missions:'المهام', language:'اللغة', dailyGift:'جائزة اليوم', takeGift:'خذ الجائزة',
+ claimIn:'بعد', day:'يوم', exclusive:'حصري', defeat:'Defeat', menu:'القائمة', retry:'إعادة',
+ nextLevel:'المستوى التالي', replay:'أعد نفس المستوى', levelDone:'أكملت المستوى',
+ levelDoneSub:'الجسر خلص — يلا للمستوى اللي بعده', levelCoins:'عملات المستوى',
+ finishBonus:'مكافأة الإنهاء', squadLeft:'الفريق الباقي', soldier:'جندي', bestSquad:'أفضل فريق',
+ totalEarned:'إجمالي اللي كسبته', selectHint:'اختار المستوى اللي عايز تلعبه',
+ levelLocked:'المستوى ده لسه مقفول', abilityHint:'زرار القدرة في يمين الشاشة وقت اللعب',
+ power:'القوة', health:'الصحة', unlockAt:'يفتح في المرحلة', equipped:'مجوّز', equip:'تجهيز',
+ upgrade:'ترقية', unlock:'فتح', max:'ماكس', locked:'مقفول', dmg:'ضرر', rate:'طلقة/ثانية',
+ cooldown:'كولداون', balance:'رصيدك', sec:'ث', hintStart:'اسحب يمين وشمال تختار البوابة — والمس لتضرب أسرع',
+ giftHint:'هدية كل يوم — كمّل 7 أيام وخد القائد الحصري', castleLvl:'مستوى القلعة',
+ castleBonus:'+{n} جندي في البداية', upgradeIn:'هتخلص بعد', upgrading:'جاري الترقية',
+ notEnough:'معاكش موارد كفاية', rankNote:'إحصائياتك على الجهاز ده', spin:'العجلة', boost:'×2',
+ w1:'M4', w2:'AK-47', w3:'AWM قناص', w4:'ميني جن', w5:'مدفع ليزر',
+ l1:'الجندي', l2:'الفارس الحديدي', l3:'الفايكنغ', l4:'الإسبرطي', l5:'زي التنين',
+ d1:'العودة: إذا سقط جيشك عاد 60% منه، مرة في المرحلة', d2:'درع: خسائر الجيش تنقص 40% لمدة 8 ثواني',
+ d3:'غضب: قوة النيران ×2 لمدة 8 ثواني', d4:'رمح: يقضي على نص أقرب فرقة عدو',
+ d5:'نفس التنين: يحرق كل الأعداء أمامك ويضاعف العملات',
+ mBarrels:'اكسر {n} برميل', mKills:'اهزم {n} فرقة', mLevels:'خلّص {n} مراحل',
+ claim:'استلم', claimed:'تم', abReady:'القدرة جاهزة بعد {n} ثانية', abDmg:'قوة النيران ×2 🔥',
+ abCoin:'العملات ×2 💰', abRate:'سرعة النيران ×3 🤖', abBomb:'قنبلة! 💥', abDragon:'التنين اشتغل! 🐲',
+ abShield:'الدرع شغال 🛡️', revive:'الجندي رجّع 60% من الجيش! 🪖', upgradeDone:'تمت الترقية!',
+ buyFail:'مش معاك عملات كفاية', spinWin:'العجلة وقفت على {n} عملة! 🎡', boostOn:'العملات ×2 لمدة 20 ثانية ⚡',
+ spinCd:'العجلة هتفتح بعد {n}', boostCd:'البوست جاهز بعد {n}', giftTaken:'استلمت هدية النهاردة، ارجع بكرة',
+ giftWon:'+{n} 🎁', dragonWon:'كسبت القائد الحصري: زي التنين! 🐲', castleDone:'القلعة اتطورت!'
+},
+en:{
+ title:'BULLET — Bridge of Balls', coins:'Coins', stone:'Stone', gems:'Gems', squad:'Squad',
+ stage:'Stage', level:'Level', shop:'Shop', start:'Start', rank:'Stats', leader:'Leader',
+ camp:'Camp', weapons:'Weapons', leaders:'Leaders', levels:'Levels', castle:'Castle',
+ gift:'Gift', missions:'Missions', language:'Language', dailyGift:"Today's prize", takeGift:'Take the prize',
+ claimIn:'in', day:'Day', exclusive:'EXCLUSIVE', defeat:'Defeat', menu:'Menu', retry:'Retry',
+ nextLevel:'Next level', replay:'Replay this level', levelDone:'Level complete',
+ levelDoneSub:'Bridge cleared — on to the next one', levelCoins:'Level coins',
+ finishBonus:'Finish bonus', squadLeft:'Squad left', soldier:'soldiers', bestSquad:'Best squad',
+ totalEarned:'Total earned', selectHint:'Pick the level you want to play',
+ levelLocked:'That level is still locked', abilityHint:'Ability button sits on the right in game',
+ power:'Power', health:'Health', unlockAt:'Unlocks at stage', equipped:'Equipped', equip:'Equip',
+ upgrade:'Upgrade', unlock:'Unlock', max:'Max', locked:'Locked', dmg:'Damage', rate:'shots/sec',
+ cooldown:'Cooldown', balance:'Your balance', sec:'s', hintStart:'Drag left and right to pick a gate — tap to fire faster',
+ giftHint:'A prize every day — finish 7 days for the exclusive leader', castleLvl:'Castle level',
+ castleBonus:'+{n} soldiers at the start', upgradeIn:'ready in', upgrading:'Upgrading',
+ notEnough:'Not enough resources', rankNote:'Your stats on this device', spin:'Wheel', boost:'x2',
+ w1:'M4', w2:'AK-47', w3:'AWM Sniper', w4:'Minigun', w5:'Laser cannon',
+ l1:'The Soldier', l2:'Iron Knight', l3:'Viking', l4:'Spartan', l5:'Dragon Zee',
+ d1:'Return: if your army falls, 60% comes back once per level', d2:'Shield: army losses cut by 40% for 8s',
+ d3:'Rage: fire power x2 for 8s', d4:'Spear: wipes half of the nearest enemy squad',
+ d5:'Dragon breath: burns every enemy ahead and doubles coins',
+ mBarrels:'Break {n} barrels', mKills:'Defeat {n} squads', mLevels:'Finish {n} levels',
+ claim:'Claim', claimed:'Done', abReady:'Ability ready in {n}s', abDmg:'Fire power x2 🔥',
+ abCoin:'Coins x2 💰', abRate:'Fire rate x3 🤖', abBomb:'Bomb! 💥', abDragon:'Dragon unleashed! 🐲',
+ abShield:'Shield up 🛡️', revive:'The Soldier brought back 60% of the army! 🪖', upgradeDone:'Upgraded!',
+ buyFail:'Not enough coins', spinWin:'The wheel landed on {n} coins! 🎡', boostOn:'Coins x2 for 20s ⚡',
+ spinCd:'Wheel opens in {n}', boostCd:'Boost ready in {n}', giftTaken:'Claimed today — come back tomorrow',
+ giftWon:'+{n} 🎁', dragonWon:'You unlocked the exclusive leader: Dragon Zee! 🐲', castleDone:'Castle upgraded!'
+},
+tr:{
+ title:'BULLET — Top Kapısı', coins:'Altın', stone:'Taş', gems:'Mücevher', squad:'Ordu',
+ stage:'Bölüm', level:'Seviye', shop:'Mağaza', start:'Başla', rank:'İstatistik', leader:'Komutan',
+ camp:'Kamp', weapons:'Silahlar', leaders:'Komutanlar', levels:'Bölümler', castle:'Kale',
+ gift:'Ödül', missions:'Görevler', language:'Dil', dailyGift:'Günün ödülü', takeGift:'Ödülü al',
+ claimIn:'kaldı', day:'Gün', exclusive:'ÖZEL', defeat:'Defeat', menu:'Menü', retry:'Tekrar',
+ nextLevel:'Sonraki bölüm', replay:'Bölümü tekrar oyna', levelDone:'Bölüm bitti',
+ levelDoneSub:'Köprü temiz — sıradaki bölüme', levelCoins:'Bölüm altını',
+ finishBonus:'Bitiş bonusu', squadLeft:'Kalan ordu', soldier:'asker', bestSquad:'En iyi ordu',
+ totalEarned:'Toplam kazanç', selectHint:'Oynamak istediğin bölümü seç',
+ levelLocked:'Bu bölüm kilitli', abilityHint:'Yetenek düğmesi oyunda sağda',
+ power:'Güç', health:'Can', unlockAt:'Şu bölümde açılır', equipped:'Takılı', equip:'Tak',
+ upgrade:'Yükselt', unlock:'Aç', max:'Maks', locked:'Kilitli', dmg:'Hasar', rate:'atış/sn',
+ cooldown:'Bekleme', balance:'Bakiyen', sec:'sn', hintStart:'Sağa sola sürükle, kapıyı seç — dokun ve daha hızlı ateş et',
+ giftHint:'Her gün ödül — 7 günü tamamla, özel komutanı al', castleLvl:'Kale seviyesi',
+ castleBonus:'Başlangıçta +{n} asker', upgradeIn:'bitiş', upgrading:'Yükseltiliyor',
+ notEnough:'Yeterli kaynak yok', rankNote:'Bu cihazdaki istatistiklerin', spin:'Çark', boost:'x2',
+ w1:'M4', w2:'AK-47', w3:'AWM Nişancı', w4:'Makineli', w5:'Lazer topu',
+ l1:'Asker', l2:'Demir Şövalye', l3:'Viking', l4:'Spartalı', l5:'Dragon Zee',
+ d1:'Dönüş: ordun düşerse %60 geri gelir, bölümde bir kez', d2:'Kalkan: ordu kaybı %40 azalır, 8 sn',
+ d3:'Öfke: ateş gücü x2, 8 sn', d4:'Mızrak: en yakın düşman grubunun yarısını yok eder',
+ d5:'Ejder nefesi: önündeki tüm düşmanları yakar, altını ikiye katlar',
+ mBarrels:'{n} varil kır', mKills:'{n} grup yen', mLevels:'{n} bölüm bitir',
+ claim:'Al', claimed:'Tamam', abReady:'Yetenek {n} sn sonra', abDmg:'Ateş gücü x2 🔥',
+ abCoin:'Altın x2 💰', abRate:'Ateş hızı x3 🤖', abBomb:'Bomba! 💥', abDragon:'Ejder serbest! 🐲',
+ abShield:'Kalkan açık 🛡️', revive:'Asker ordunun %60’ını geri getirdi! 🪖', upgradeDone:'Yükseltildi!',
+ buyFail:'Yeterli altın yok', spinWin:'Çark {n} altına geldi! 🎡', boostOn:'Altın x2, 20 sn ⚡',
+ spinCd:'Çark {n} sonra', boostCd:'Boost {n} sonra', giftTaken:'Bugün alındı, yarın gel',
+ giftWon:'+{n} 🎁', dragonWon:'Özel komutanı kazandın: Dragon Zee! 🐲', castleDone:'Kale yükseltildi!'
+},
+fr:{
+ title:'BULLET — Pont des balles', coins:'Pièces', stone:'Pierre', gems:'Gemmes', squad:'Escouade',
+ stage:'Niveau', level:'Niveau', shop:'Boutique', start:'Jouer', rank:'Stats', leader:'Chef',
+ camp:'Camp', weapons:'Armes', leaders:'Chefs', levels:'Niveaux', castle:'Château',
+ gift:'Cadeau', missions:'Missions', language:'Langue', dailyGift:'Prix du jour', takeGift:'Prendre le prix',
+ claimIn:'dans', day:'Jour', exclusive:'EXCLUSIF', defeat:'Defeat', menu:'Menu', retry:'Rejouer',
+ nextLevel:'Niveau suivant', replay:'Rejouer ce niveau', levelDone:'Niveau terminé',
+ levelDoneSub:'Pont nettoyé — au suivant', levelCoins:'Pièces du niveau',
+ finishBonus:'Bonus de fin', squadLeft:'Escouade restante', soldier:'soldats', bestSquad:'Meilleure escouade',
+ totalEarned:'Total gagné', selectHint:'Choisis le niveau à jouer',
+ levelLocked:'Ce niveau est encore verrouillé', abilityHint:'Le bouton de capacité est à droite en jeu',
+ power:'Force', health:'Santé', unlockAt:'Débloqué au niveau', equipped:'Équipé', equip:'Équiper',
+ upgrade:'Améliorer', unlock:'Débloquer', max:'Max', locked:'Verrouillé', dmg:'Dégâts', rate:'tirs/s',
+ cooldown:'Recharge', balance:'Ton solde', sec:'s', hintStart:'Glisse à gauche et à droite pour choisir une porte — touche pour tirer plus vite',
+ giftHint:'Un cadeau chaque jour — 7 jours pour le chef exclusif', castleLvl:'Niveau du château',
+ castleBonus:'+{n} soldats au départ', upgradeIn:'prêt dans', upgrading:'Amélioration',
+ notEnough:'Pas assez de ressources', rankNote:'Tes stats sur cet appareil', spin:'Roue', boost:'x2',
+ w1:'M4', w2:'AK-47', w3:'AWM Sniper', w4:'Minigun', w5:'Canon laser',
+ l1:'Le Soldat', l2:'Chevalier de fer', l3:'Viking', l4:'Spartiate', l5:'Dragon Zee',
+ d1:'Retour : si ton armée tombe, 60% revient une fois par niveau', d2:'Bouclier : pertes réduites de 40% pendant 8s',
+ d3:'Rage : puissance de feu x2 pendant 8s', d4:'Lance : élimine la moitié de l’escouade ennemie la plus proche',
+ d5:'Souffle du dragon : brûle tous les ennemis devant et double les pièces',
+ mBarrels:'Casse {n} barils', mKills:'Bats {n} escouades', mLevels:'Termine {n} niveaux',
+ claim:'Prendre', claimed:'Fait', abReady:'Capacité prête dans {n}s', abDmg:'Puissance x2 🔥',
+ abCoin:'Pièces x2 💰', abRate:'Cadence x3 🤖', abBomb:'Bombe ! 💥', abDragon:'Dragon lâché ! 🐲',
+ abShield:'Bouclier actif 🛡️', revive:'Le Soldat a ramené 60% de l’armée ! 🪖', upgradeDone:'Amélioré !',
+ buyFail:'Pas assez de pièces', spinWin:'La roue s’arrête sur {n} pièces ! 🎡', boostOn:'Pièces x2 pendant 20s ⚡',
+ spinCd:'Roue dans {n}', boostCd:'Boost dans {n}', giftTaken:'Déjà pris aujourd’hui, reviens demain',
+ giftWon:'+{n} 🎁', dragonWon:'Chef exclusif débloqué : Dragon Zee ! 🐲', castleDone:'Château amélioré !'
+},
+ru:{
+ title:'BULLET — Мост шаров', coins:'Монеты', stone:'Камень', gems:'Кристаллы', squad:'Отряд',
+ stage:'Этап', level:'Уровень', shop:'Магазин', start:'Играть', rank:'Статы', leader:'Лидер',
+ camp:'Лагерь', weapons:'Оружие', leaders:'Лидеры', levels:'Уровни', castle:'Замок',
+ gift:'Подарок', missions:'Задания', language:'Язык', dailyGift:'Приз дня', takeGift:'Забрать приз',
+ claimIn:'через', day:'День', exclusive:'ЭКСКЛЮЗИВ', defeat:'Defeat', menu:'Меню', retry:'Ещё раз',
+ nextLevel:'Следующий уровень', replay:'Пройти снова', levelDone:'Уровень пройден',
+ levelDoneSub:'Мост чист — вперёд дальше', levelCoins:'Монеты уровня',
+ finishBonus:'Бонус за финиш', squadLeft:'Осталось бойцов', soldier:'бойцов', bestSquad:'Лучший отряд',
+ totalEarned:'Всего заработано', selectHint:'Выбери уровень для игры',
+ levelLocked:'Этот уровень закрыт', abilityHint:'Кнопка способности справа в игре',
+ power:'Сила', health:'Здоровье', unlockAt:'Откроется на этапе', equipped:'Надет', equip:'Надеть',
+ upgrade:'Улучшить', unlock:'Открыть', max:'Макс', locked:'Закрыто', dmg:'Урон', rate:'выстр/с',
+ cooldown:'Перезарядка', balance:'Твой баланс', sec:'с', hintStart:'Тяни влево-вправо, выбирай ворота — тапни для быстрой стрельбы',
+ giftHint:'Подарок каждый день — 7 дней и эксклюзивный лидер', castleLvl:'Уровень замка',
+ castleBonus:'+{n} бойцов на старте', upgradeIn:'готово через', upgrading:'Улучшается',
+ notEnough:'Не хватает ресурсов', rankNote:'Твоя статистика на этом устройстве', spin:'Колесо', boost:'x2',
+ w1:'M4', w2:'AK-47', w3:'AWM Снайпер', w4:'Миниган', w5:'Лазерная пушка',
+ l1:'Солдат', l2:'Железный рыцарь', l3:'Викинг', l4:'Спартанец', l5:'Дракон Зи',
+ d1:'Возврат: если армия пала, 60% вернётся один раз за уровень', d2:'Щит: потери армии меньше на 40% на 8с',
+ d3:'Ярость: сила огня x2 на 8с', d4:'Копьё: уничтожает половину ближайшего отряда',
+ d5:'Дыхание дракона: жжёт всех врагов впереди и удваивает монеты',
+ mBarrels:'Разбей {n} бочек', mKills:'Победи {n} отрядов', mLevels:'Пройди {n} уровней',
+ claim:'Забрать', claimed:'Готово', abReady:'Способность через {n}с', abDmg:'Сила огня x2 🔥',
+ abCoin:'Монеты x2 💰', abRate:'Скорость x3 🤖', abBomb:'Бомба! 💥', abDragon:'Дракон на свободе! 🐲',
+ abShield:'Щит активен 🛡️', revive:'Солдат вернул 60% армии! 🪖', upgradeDone:'Улучшено!',
+ buyFail:'Не хватает монет', spinWin:'Колесо выдало {n} монет! 🎡', boostOn:'Монеты x2 на 20с ⚡',
+ spinCd:'Колесо через {n}', boostCd:'Буст через {n}', giftTaken:'Уже забрано, приходи завтра',
+ giftWon:'+{n} 🎁', dragonWon:'Открыт эксклюзивный лидер: Дракон Зи! 🐲', castleDone:'Замок улучшен!'
+},
+zh:{
+ title:'BULLET — 球球大桥', coins:'金币', stone:'石头', gems:'宝石', squad:'小队',
+ stage:'关卡', level:'等级', shop:'商店', start:'开始', rank:'战绩', leader:'首领',
+ camp:'营地', weapons:'武器', leaders:'首领', levels:'关卡', castle:'城堡',
+ gift:'奖励', missions:'任务', language:'语言', dailyGift:'今日奖励', takeGift:'领取奖励',
+ claimIn:'剩余', day:'第', exclusive:'专属', defeat:'Defeat', menu:'菜单', retry:'重试',
+ nextLevel:'下一关', replay:'重玩本关', levelDone:'通关',
+ levelDoneSub:'桥面清空，继续前进', levelCoins:'本关金币',
+ finishBonus:'通关奖励', squadLeft:'剩余士兵', soldier:'名士兵', bestSquad:'最佳小队',
+ totalEarned:'总收益', selectHint:'选择要玩的关卡',
+ levelLocked:'该关卡尚未解锁', abilityHint:'技能按钮在游戏界面右侧',
+ power:'力量', health:'生命', unlockAt:'解锁于关卡', equipped:'已装备', equip:'装备',
+ upgrade:'升级', unlock:'解锁', max:'满级', locked:'未解锁', dmg:'伤害', rate:'发/秒',
+ cooldown:'冷却', balance:'你的余额', sec:'秒', hintStart:'左右拖动选择大门，点击可以加快射击',
+ giftHint:'每天一份奖励，连续7天得专属首领', castleLvl:'城堡等级',
+ castleBonus:'开局 +{n} 名士兵', upgradeIn:'完成于', upgrading:'升级中',
+ notEnough:'资源不足', rankNote:'本机战绩', spin:'转盘', boost:'×2',
+ w1:'M4', w2:'AK-47', w3:'AWM 狙击枪', w4:'加特林', w5:'激光炮',
+ l1:'士兵', l2:'铁骑士', l3:'维京人', l4:'斯巴达', l5:'龙子',
+ d1:'回归：全军覆没时恢复60%，每关一次', d2:'护盾：士兵损失减少40%，持续8秒',
+ d3:'狂怒：火力×2，持续8秒', d4:'长矛：消灭最近的敌军一半',
+ d5:'龙息：烧尽前方所有敌人，金币翻倍',
+ mBarrels:'打碎 {n} 个木桶', mKills:'击败 {n} 支队伍', mLevels:'通关 {n} 关',
+ claim:'领取', claimed:'已完成', abReady:'技能 {n} 秒后就绪', abDmg:'火力 ×2 🔥',
+ abCoin:'金币 ×2 💰', abRate:'射速 ×3 🤖', abBomb:'炸弹！💥', abDragon:'巨龙出击！🐲',
+ abShield:'护盾开启 🛡️', revive:'士兵带回了60%的军队！🪖', upgradeDone:'升级完成！',
+ buyFail:'金币不足', spinWin:'转盘停在 {n} 金币！🎡', boostOn:'金币 ×2，持续20秒 ⚡',
+ spinCd:'转盘还需 {n}', boostCd:'加成还需 {n}', giftTaken:'今天已领取，明天再来',
+ giftWon:'+{n} 🎁', dragonWon:'获得专属首领：龙子！🐲', castleDone:'城堡升级完成！'
+}
+};
+function t(k, vars){
+  const d = T[state.lang] || T.ar;
+  let s = d[k];
+  if(s === undefined) s = T.en[k];
+  if(s === undefined) s = T.ar[k];
+  if(s === undefined) s = k;
+  if(vars) for(const key in vars) s = s.split('{' + key + '}').join(vars[key]);
+  return s;
+}
+
+/* ================= state helpers ================= */
+function isLeaderUnlocked(id){
+  const L = lDef(id);
+  if(!L) return false;
+  if(L.exclusive) return !!(state.leaders[id] && state.leaders[id].unlocked);
+  return state.best >= (L.unlockLevel || 1);
+}
+function leaderHealthBonus(){
+  const L = lDef(state.curLeader);
+  return Math.round((L.health || 0) / 5);
+}
+function castleBonus(){ return Math.max(0, (state.castle.level - 1) * 2); }
+function startSquad(){
+  return 5 + (state.startBonus||0) + leaderHealthBonus() + castleBonus();
+}
+function castleCost(){
+  const lv = state.castle.level;
+  return { coins: 400*lv, stone: 90*lv, time: 90*lv };
+}
+function giftReady(){ return !state.giftAt || (now() - state.giftAt >= 86400000); }
+function giftIndex(){ return Math.min(7, Math.max(1, state.giftDay || 1)); }
+/* ================= screens ================= */
+let screen = 'home', selectedLevel = 1;
+function setScreen(s){
+  screen = s;
+  document.body.classList.toggle('ingame', s === 'game');
+  $('home').classList.toggle('hidden', s !== 'home');
+  $('castle').classList.toggle('hidden', s !== 'castle');
+  if(s === 'home') renderHome();
+  if(s === 'castle') renderCastle();
+}
+function startGame(n){
+  selectedLevel = Math.min(MAXLVL, Math.max(1, n|0));
+  closeAllPanels();
+  startLevel(selectedLevel);
+  setScreen('game');
+}
+function closeAllPanels(){
+  ['camp','langPanel','giftPanel','missionsPanel','rankPanel'].forEach(id=>$(id).classList.add('hidden'));
+  sheet.classList.remove('open');
+}
+function renderHome(){
+  $('homeCoins').textContent = fmt(state.coins);
+  $('homeStone').textContent = fmt(state.stone);
+  $('homeGems').textContent = fmt(state.gems);
+  $('lvlSelTxt').textContent = t('stage') + ' ' + selectedLevel;
+  $('giftDot').classList.toggle('on', giftReady());
+  const spinLeft = state.spinAt + 240000 - now();
+  $('homeSpinTxt').textContent = spinLeft > 0 ? mmss(spinLeft) : t('spin');
+  $('homeCastleTxt').textContent = t('castle');
+  $('homeLeadersTxt').textContent = t('leader');
+  const hp = Math.min(100, 40 + state.best*2);
+  $('hpFill').style.width = hp + '%';
+  $('hpTxt').textContent = fmt(state.best);
+  applyLangLabels();
+}
+function renderCastle(){
+  $('castleCoins').textContent = fmt(state.coins);
+  $('castleStone').textContent = fmt(state.stone);
+  $('castleGems').textContent = fmt(state.gems);
+  const c = castleCost(), lv = state.castle.level;
+  const up = state.castle.upUntil > now();
+  $('castleLvlTxt').textContent = t('castleLvl') + ' ' + lv;
+  $('castleBonusTxt').textContent = t('castleBonus', {n: (lv-1)*2});
+  $('castleCostCoins').textContent = lv >= 10 ? '—' : fmt(c.coins);
+  $('castleCostStone').textContent = lv >= 10 ? '—' : fmt(c.stone);
+  $('castleTimeTxt').textContent = lv >= 10 ? '—' : (up ? mmss(state.castle.upUntil - now()) : mmss(c.time*1000));
+  $('castleUpTxt').textContent = lv >= 10 ? t('max') : (up ? t('upgrading') : t('upgrade'));
+  $('castleUp').disabled = lv >= 10 || up || state.coins < c.coins || state.stone < c.stone;
+  applyLangLabels();
+}
+function upgradeCastle(){
+  const lv = state.castle.level, c = castleCost();
+  if(lv >= 10) return;
+  if(state.castle.upUntil > now()){ showToast(t('upgrading') + ' ' + mmss(state.castle.upUntil - now())); return; }
+  if(state.coins < c.coins || state.stone < c.stone){ showToast(t('notEnough')); return; }
+  state.coins -= c.coins; state.stone -= c.stone;
+  state.castle.upUntil = now() + c.time*1000;
+  save(); renderCastle(); updateHud();
+  showToast(t('upgrade') + ' ⏱ ' + mmss(c.time*1000));
+  blip(560, 0.06, 'triangle');
+}
+function tickCastle(){
+  if(state.castle.upUntil && now() >= state.castle.upUntil){
+    state.castle.upUntil = 0;
+    state.castle.level = Math.min(10, state.castle.level + 1);
+    save();
+    showToast(t('castleDone'));
+    if(screen === 'castle') renderCastle();
+    if(screen === 'home') renderHome();
+    blip(900, 0.07, 'triangle');
+  }
+  if(screen === 'castle' && state.castle.upUntil){
+    $('castleTimeTxt').textContent = mmss(state.castle.upUntil - now());
+  }
 }
 /* ================= shop ui ================= */
 let uiHost = null;
@@ -1015,7 +1579,7 @@ function pipsHtml(lvl){
 function renderWeapons(host){
   host = host || sheetBody; uiHost = host;
   host.innerHTML = '';
-  WEAPONS.forEach(d=>{
+  WEAPONS.forEach((d,i)=>{
     const st = state.weapons[d.id];
     const lvl = st.lvl;
     const dmg = (d.dmg + d.dmgUp*(lvl-1)).toFixed(1);
@@ -1025,15 +1589,15 @@ function renderWeapons(host){
     item.innerHTML =
       '<div class="ico">' + d.emoji + '</div>' +
       '<div class="mid">' +
-        '<div class="nm"><span>' + d.name + '</span><small>' +
-          (st.unlocked ? ('مستوى ' + lvl + '/' + MAXWLVL) : 'مقفول 🔒') + '</small></div>' +
-        '<div class="sub">ضرر ' + dmg + ' • ' + rate + ' طلقة/ثانية</div>' +
+        '<div class="nm"><span>' + t('w' + (i+1)) + '</span><small>' +
+          (st.unlocked ? (t('level') + ' ' + lvl + '/' + MAXWLVL) : t('locked') + ' 🔒') + '</small></div>' +
+        '<div class="sub">' + t('dmg') + ' ' + dmg + ' • ' + rate + ' ' + t('rate') + '</div>' +
         '<div class="pips">' + pipsHtml(lvl) + '</div>' +
       '</div>';
     const btn = document.createElement('button');
     btn.className = 'act';
     if(!st.unlocked){
-      btn.textContent = 'فتح ' + fmt(d.unlock);
+      btn.textContent = t('unlock') + ' ' + fmt(d.unlock);
       btn.disabled = state.coins < d.unlock;
       btn.onclick = ()=>{
         if(state.coins < d.unlock) return;
@@ -1041,18 +1605,18 @@ function renderWeapons(host){
         save(); updateHud(); renderWeapons(uiHost); blip(660,0.06,'triangle');
       };
     } else if(state.curWeapon !== d.id){
-      btn.textContent = 'تجهيز';
+      btn.textContent = t('equip');
       btn.classList.add('eq');
       btn.onclick = ()=>{ state.curWeapon = d.id; save(); renderWeapons(uiHost); updateAbilityBtn(); blip(520,0.05,'sine'); };
     } else {
       const cost = upgradeCost(d.id);
-      btn.textContent = lvl >= MAXWLVL ? 'ماكس' : ('ترقية ' + fmt(cost));
+      btn.textContent = lvl >= MAXWLVL ? t('max') : (t('upgrade') + ' ' + fmt(cost));
       btn.disabled = lvl >= MAXWLVL || state.coins < cost;
       btn.onclick = ()=>{
         if(lvl >= MAXWLVL || state.coins < cost) return;
         state.coins -= cost; st.lvl++;
         save(); updateHud(); renderWeapons(uiHost); blip(760,0.06,'triangle');
-        showToast('ترقية! ' + d.name + ' بقى مستوى ' + st.lvl);
+        showToast(t('upgradeDone'));
       };
     }
     item.appendChild(btn);
@@ -1060,120 +1624,51 @@ function renderWeapons(host){
   });
   const foot = document.createElement('div');
   foot.style.cssText = 'font-size:11.5px;color:#8ea3b6;text-align:center;padding:6px 0 2px';
-  foot.textContent = '💰 رصيدك: ' + fmt(state.coins) + ' عملة';
+  foot.textContent = t('balance') + ': ' + fmt(state.coins) + ' 💰';
   host.appendChild(foot);
 }
 function renderLeaders(host){
   host = host || sheetBody; uiHost = host;
   host.innerHTML = '';
-  LEADERS.forEach(L=>{
-    const st = state.leaders[L.id];
-    const item = document.createElement('div');
-    item.className = 'item' + (state.curLeader===L.id?' equipped':'') + (st.unlocked?'':' locked');
-    item.innerHTML =
-      '<div class="ico">' + L.emoji + '</div>' +
-      '<div class="mid">' +
-        '<div class="nm"><span>' + L.name + '</span><small>' +
-          (st.unlocked ? (state.curLeader===L.id?'مُجهّز ✔':'مفتوح') : 'مقفول 🔒') + '</small></div>' +
-        '<div class="sub">' + L.desc + '<br>كولداون ' + (L.cd/1000) + ' ثانية</div>' +
-      '</div>';
-    const btn = document.createElement('button');
-    btn.className = 'act';
-    if(!st.unlocked){
-      btn.textContent = 'فتح ' + fmt(L.cost);
-      btn.disabled = state.coins < L.cost;
-      btn.onclick = ()=>{
-        if(state.coins < L.cost) return;
-        state.coins -= L.cost; st.unlocked = true; state.curLeader = L.id;
-        save(); updateHud(); renderLeaders(uiHost); updateAbilityBtn(); blip(700,0.07,'triangle');
-        showToast('القائد ' + L.name + ' انضم لفريقك!');
-      };
-    } else if(state.curLeader !== L.id){
-      btn.textContent = 'تجهيز';
-      btn.classList.add('eq');
-      btn.onclick = ()=>{ state.curLeader = L.id; save(); renderLeaders(uiHost); updateAbilityBtn(); };
-    } else {
-      btn.textContent = 'مُجهّز'; btn.disabled = true;
-    }
-    item.appendChild(btn);
-    host.appendChild(item);
+  const row = document.createElement('div');
+  row.className = 'leadRow';
+  let sel = state.curLeader;
+  LEADERS.forEach((L,i)=>{
+    const unlocked = isLeaderUnlocked(L.id);
+    const card = document.createElement('div');
+    card.className = 'leadCard' + (unlocked?' open':'') + (state.curLeader===L.id?' on':'');
+    const stars = '★'.repeat(Math.max(1, Math.min(5, Math.round((L.power||3)/2)))) + '☆'.repeat(Math.max(0,5-Math.max(1, Math.min(5, Math.round((L.power||3)/2)))));
+    card.innerHTML =
+      '<div class="leadPortrait">' + (unlocked ? L.emoji : '👤') + '</div>' +
+      '<div class="leadName">' + t('l' + (i+1)) + '</div>' +
+      '<div class="leadStars">' + stars + '</div>' +
+      '<div class="leadBtn">' + (state.curLeader===L.id ? t('equipped') :
+        (unlocked ? t('equip') : t('unlockAt') + ' ' + (L.exclusive ? '7 ' + t('day') : L.unlockLevel))) + '</div>';
+    card.onclick = ()=>{
+      if(!unlocked){ showToast(L.exclusive ? t('giftHint') : (t('unlockAt') + ' ' + L.unlockLevel)); return; }
+      state.curLeader = L.id; save(); sel = L.id; renderLeaders(uiHost); updateAbilityBtn();
+      blip(600,0.05,'sine');
+    };
+    row.appendChild(card);
   });
-  const foot = document.createElement('div');
-  foot.style.cssText = 'font-size:11.5px;color:#8ea3b6;text-align:center;padding:6px 0 2px';
-  foot.textContent = 'زرار القدرة في يمين الشاشة وقت اللعب';
-  host.appendChild(foot);
-}
-function todayKey(){
-  const d = new Date();
-  return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
-}
-function giftAmount(){ return 400 + state.level*120; }
-function renderGift(host){
-  host = host || sheetBody; uiHost = host;
-  host.innerHTML = '';
-  const claimed = state.lastGift === todayKey();
-  const box = document.createElement('div');
-  box.style.cssText = 'text-align:center;padding:6px 4px 2px';
-  box.innerHTML =
-    '<div style="font-size:52px;line-height:1">🎁</div>' +
-    '<div style="font-size:15px;font-weight:800;color:#ffd166;margin-top:6px">هدية النهاردة: ' + fmt(giftAmount()) + ' عملة</div>' +
-    '<div style="font-size:11.5px;color:#8ea3b6;margin:6px 0 12px">هدية واحدة كل يوم — بتزيد كل ما تعلى مستوى</div>';
-  const btn = document.createElement('button');
-  btn.className = 'act';
-  btn.style.cssText = 'width:100%;padding:13px;font-size:15px;border-radius:14px';
-  btn.textContent = claimed ? 'استلمتها النهاردة ✔' : 'استلم الهدية 🎁';
-  btn.disabled = claimed;
-  btn.onclick = claimGift;
-  box.appendChild(btn);
-  host.appendChild(box);
-}
-function claimGift(){
-  if(state.lastGift === todayKey()){ showToast('استلمت هدية النهاردة، ارجع بكرة'); return; }
-  const amt = giftAmount();
-  state.coins += amt; state.totalCoins += amt; state.lastGift = todayKey();
-  save(); updateHud(); renderGift(uiHost);
-  showToast('+' + fmt(amt) + ' عملة هدية 🎁');
-  blip(880,0.07,'sine');
-}
-function openSheet(kind){
-  sheet.classList.add('open');
-  if(kind==='weapons'){ sheetTitle.textContent = '🔫 الأسلحة والترقية'; renderWeapons(sheetBody); }
-  if(kind==='leaders'){ sheetTitle.textContent = '👑 القادة والقدرات'; renderLeaders(sheetBody); }
-  if(kind==='gift'){ sheetTitle.textContent = '🎁 الهدية اليومية'; renderGift(sheetBody); }
-}
-function closeSheet(){ sheet.classList.remove('open'); }
-/* ================= camp ================= */
-let campTab = 'weapons', selectedLevel = 1;
-function openCamp(){
-  selectedLevel = Math.min(MAXLVL, Math.max(1, state.level));
-  campTab = 'weapons';
-  levelFail.classList.add('hidden');
-  levelDone.classList.add('hidden');
-  $('camp').classList.remove('hidden');
-  renderCamp();
-  blip(520,0.05,'sine');
-}
-function closeCamp(){
-  $('camp').classList.add('hidden');
-  if(game && (game.finished || game.failed)) startLevel(selectedLevel);
-}
-function renderCamp(){
-  $('campCoins').textContent = fmt(state.coins);
-  $('campLvl').textContent = selectedLevel;
-  document.querySelectorAll('.campTabs button').forEach(b=>{
-    b.classList.toggle('on', b.dataset.tab === campTab);
-  });
-  const body = $('campBody');
-  if(campTab === 'weapons') renderWeapons(body);
-  else if(campTab === 'leaders') renderLeaders(body);
-  else renderLevels(body);
+  host.appendChild(row);
+  const L = lDef(sel);
+  const info = document.createElement('div');
+  info.className = 'leadInfo';
+  info.innerHTML =
+    '<div class="liRow"><b>' + t('l' + (LEADERS.indexOf(L)+1)) + '</b>' +
+    '<span>' + t('power') + ' ' + (L.power||0).toFixed(1) + '</span>' +
+    '<span>' + t('health') + ' ' + (L.health||0) + '</span></div>' +
+    '<div class="liDesc">' + t('d' + (LEADERS.indexOf(L)+1)) + '</div>' +
+    '<div class="liHint">' + t('abilityHint') + '</div>';
+  host.appendChild(info);
 }
 function renderLevels(host){
+  host = host || sheetBody; uiHost = host;
   host.innerHTML = '';
   const head = document.createElement('div');
   head.style.cssText = 'font-size:11.5px;color:#8ea3b6;padding:2px 2px 8px;line-height:1.6';
-  head.textContent = 'اختار المستوى اللي عايز تلعبه. مستواك الحالي: ' + state.level +
-    ' • أفضل فريق: ' + fmt(state.squadBest) + ' جندي • إجمالي اللي كسبته: ' + fmt(state.totalCoins) + ' عملة';
+  head.textContent = t('selectHint') + ' • ' + t('bestSquad') + ': ' + fmt(state.squadBest) + ' • ' + t('totalEarned') + ': ' + fmt(state.totalCoins);
   host.appendChild(head);
   const grid = document.createElement('div');
   grid.className = 'lvlGrid';
@@ -1183,9 +1678,9 @@ function renderLevels(host){
     if(i > state.best) b.classList.add('lock');
     if(i === selectedLevel) b.classList.add('on');
     b.onclick = ()=>{
-      if(i > state.best){ showToast('المستوى ده لسه مقفول — خلّص اللي قبله'); return; }
+      if(i > state.best){ showToast(t('levelLocked')); return; }
       selectedLevel = i;
-      $('campLvl').textContent = i;
+      $('campPlayTxt').textContent = t('start') + ' ' + i;
       document.querySelectorAll('.lvlGrid button').forEach(x=>x.classList.remove('on'));
       b.classList.add('on');
       blip(600,0.04,'sine');
@@ -1194,40 +1689,245 @@ function renderLevels(host){
   }
   host.appendChild(grid);
 }
+function renderCastleTab(host){
+  host = host || sheetBody; uiHost = host;
+  host.innerHTML = '';
+  const c = castleCost(), lv = state.castle.level, up = state.castle.upUntil > now();
+  const box = document.createElement('div');
+  box.style.cssText = 'text-align:center;padding:6px 4px';
+  box.innerHTML =
+    '<div style="font-size:46px;line-height:1">🏰</div>' +
+    '<div style="font-size:15px;font-weight:800;color:#ffd166;margin-top:6px">' + t('castleLvl') + ' ' + lv + '</div>' +
+    '<div style="font-size:12px;color:#9fb4c7;margin:6px 0 10px">' + t('castleBonus', {n:(lv-1)*2}) + '</div>' +
+    '<div style="font-size:12px;color:#cfe0ee;margin-bottom:10px">💰 ' + fmt(c.coins) + ' • 🪨 ' + fmt(c.stone) +
+      ' • ⏱ ' + (up ? mmss(state.castle.upUntil - now()) : mmss(c.time*1000)) + '</div>';
+  const btn = document.createElement('button');
+  btn.className = 'act';
+  btn.style.cssText = 'width:100%;padding:13px;font-size:15px;border-radius:14px';
+  btn.textContent = lv >= 10 ? t('max') : (up ? t('upgrading') : t('upgrade'));
+  btn.disabled = lv >= 10 || up || state.coins < c.coins || state.stone < c.stone;
+  btn.onclick = ()=>{ upgradeCastle(); renderCastleTab(uiHost); };
+  box.appendChild(btn);
+  host.appendChild(box);
+}
+function openSheet(kind){
+  sheet.classList.add('open');
+  if(kind==='weapons'){ sheetTitle.textContent = '🔫 ' + t('weapons'); renderWeapons(sheetBody); }
+  if(kind==='leaders'){ sheetTitle.textContent = '👑 ' + t('leaders'); renderLeaders(sheetBody); }
+  if(kind==='levels'){ sheetTitle.textContent = '🗺️ ' + t('levels'); renderLevels(sheetBody); }
+  if(kind==='castle'){ sheetTitle.textContent = '🏰 ' + t('castle'); renderCastleTab(sheetBody); }
+}
+function closeSheet(){ sheet.classList.remove('open'); }
+/* ================= camp overlay ================= */
+let campTab = 'weapons';
+function openCamp(){
+  closeAllPanels();
+  $('camp').classList.remove('hidden');
+  campTab = 'weapons';
+  renderCamp();
+}
+function closeCamp(){ $('camp').classList.add('hidden'); }
+function renderCamp(){
+  $('campCoins').textContent = fmt(state.coins);
+  $('campPlayTxt').textContent = t('start') + ' ' + selectedLevel;
+  document.querySelectorAll('.campTabs button').forEach(b=>b.classList.toggle('on', b.dataset.tab===campTab));
+  const body = $('campBody');
+  if(campTab==='weapons') renderWeapons(body);
+  else if(campTab==='leaders') renderLeaders(body);
+  else if(campTab==='levels') renderLevels(body);
+  else renderCastleTab(body);
+  applyLangLabels();
+}
+/* ================= daily gift (7 day streak) ================= */
+const GIFTS = [
+  {type:'coins', v:20}, {type:'squad', v:10}, {type:'coins', v:40}, {type:'squad', v:20},
+  {type:'coins', v:60}, {type:'squad', v:30}, {type:'dragon'}
+];
+function renderGift(){
+  const idx = giftIndex(), ready = giftReady();
+  const grid = $('giftGrid');
+  grid.innerHTML = '';
+  GIFTS.forEach((g,i)=>{
+    const dayNo = i+1;
+    const card = document.createElement('div');
+    card.className = 'gCard' + (dayNo===idx ? ' cur' : '') + (dayNo<idx ? ' done' : '') + (g.type==='dragon' ? ' big' : '');
+    const ico = g.type==='coins' ? '🎁' : g.type==='squad' ? '🪖' : '🐲';
+    const val = g.type==='coins' ? (g.v + ' 💰') : g.type==='squad' ? ('+' + g.v) : t('exclusive');
+    card.innerHTML =
+      '<div class="dnum">' + dayNo + '</div>' +
+      (dayNo===idx ? '<div class="badge">!</div>' : '') +
+      '<div class="gico">' + ico + '</div>' +
+      '<div class="gval">' + val + '</div>' +
+      (g.type==='dragon' ? '<div class="gval" style="color:#fff;font-size:10px">' + t('l5') + '</div>' : '');
+    grid.appendChild(card);
+  });
+  const btn = $('giftClaim');
+  btn.disabled = !ready;
+  btn.textContent = ready ? t('takeGift') : (t('claimIn') + ' ' + mmss(86400000 - (now() - state.giftAt)));
+  applyLangLabels();
+}
+function claimGift(){
+  if(!giftReady()){ showToast(t('giftTaken')); return; }
+  const idx = giftIndex();
+  const g = GIFTS[idx-1];
+  if(g.type === 'coins'){
+    state.coins += g.v; state.totalCoins += g.v;
+    showToast(t('giftWon', {n: g.v + ' ' + t('coins')}));
+  } else if(g.type === 'squad'){
+    state.startBonus = Math.min(30, (state.startBonus||0) + g.v);
+    showToast('+' + g.v + ' 🪖');
+  } else {
+    state.leaders.l5 = {unlocked:true};
+    showToast(t('dragonWon'));
+  }
+  state.giftAt = now();
+  state.giftDay = idx >= 7 ? 1 : idx + 1;
+  save(); updateHud(); renderGift(); renderHome();
+  blip(900,0.07,'sine');
+}
+/* ================= missions ================= */
+const MISSIONS = [
+  {id:'barrels', target:15, reward:150},
+  {id:'kills', target:10, reward:250},
+  {id:'levels', target:3, reward:400}
+];
+function renderMissions(){
+  const body = $('missionsBody');
+  body.innerHTML = '';
+  MISSIONS.forEach((m,i)=>{
+    const prog = Math.min(m.target, state.missions[m.id] || 0);
+    const done = prog >= m.target;
+    const claimed = !!state.missionsClaimed[m.id];
+    const item = document.createElement('div');
+    item.className = 'item';
+    item.innerHTML =
+      '<div class="ico">' + (m.id==='barrels'?'🛢️':m.id==='kills'?'💀':'🏁') + '</div>' +
+      '<div class="mid"><div class="nm"><span>' + t('m' + m.id.charAt(0).toUpperCase() + m.id.slice(1), {n:m.target}) + '</span>' +
+      '<small>' + prog + '/' + m.target + '</small></div>' +
+      '<div class="pips">' + pipsHtml(Math.round(prog/m.target*MAXWLVL)) + '</div></div>';
+    const btn = document.createElement('button');
+    btn.className = 'act';
+    btn.textContent = claimed ? t('claimed') : (t('claim') + ' ' + m.reward);
+    btn.disabled = claimed || !done;
+    btn.onclick = ()=>{
+      if(claimed || !done) return;
+      state.missionsClaimed[m.id] = true;
+      state.coins += m.reward; state.totalCoins += m.reward;
+      save(); updateHud(); renderMissions(); renderHome(); blip(820,0.06,'triangle');
+      showToast('+' + m.reward + ' 💰');
+    };
+    item.appendChild(btn);
+    body.appendChild(item);
+  });
+  applyLangLabels();
+}
+/* ================= rank / stats ================= */
+function renderRank(){
+  const body = $('rankBody');
+  body.innerHTML = '';
+  const rows = [
+    ['🏁', t('bestSquad') + ' / ' + t('stage'), state.best + ' / ' + MAXLVL],
+    ['🪖', t('bestSquad'), fmt(state.squadBest)],
+    ['💰', t('totalEarned'), fmt(state.totalCoins)],
+    ['🏰', t('castleLvl'), state.castle.level],
+    ['💎', t('gems'), fmt(state.gems)]
+  ];
+  rows.forEach(r=>{
+    const d = document.createElement('div');
+    d.className = 'ldrow';
+    d.innerHTML = '<span>' + r[0] + ' ' + r[1] + '</span><b>' + r[2] + '</b>';
+    body.appendChild(d);
+  });
+  const note = document.createElement('div');
+  note.style.cssText = 'font-size:11px;color:#8ea3b6;text-align:center;padding:10px 4px';
+  note.textContent = t('rankNote');
+  body.appendChild(note);
+  applyLangLabels();
+}
+/* ================= language ================= */
+function renderLang(){
+  const grid = $('langGrid');
+  grid.innerHTML = '';
+  LANGS.forEach(l=>{
+    const b = document.createElement('button');
+    b.textContent = l.n;
+    if(l.c === state.lang) b.classList.add('on');
+    b.onclick = ()=>{ setLang(l.c); };
+    grid.appendChild(b);
+  });
+}
+function setLang(code){
+  state.lang = code;
+  save();
+  applyLang();
+  blip(700,0.05,'sine');
+}
+function applyLang(){
+  const rtl = state.lang === 'ar';
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+  document.title = t('title');
+  applyLangLabels();
+  if(!$('langPanel').classList.contains('hidden')) renderLang();
+  if(!$('giftPanel').classList.contains('hidden')) renderGift();
+  if(!$('missionsPanel').classList.contains('hidden')) renderMissions();
+  if(!$('rankPanel').classList.contains('hidden')) renderRank();
+  if(!$('camp').classList.contains('hidden')) renderCamp();
+  if(screen === 'home') renderHome();
+  if(screen === 'castle') renderCastle();
+  if(sheet.classList.contains('open') && uiHost === sheetBody) { /* keep sheet as is */ }
+}
+function applyLangLabels(){
+  const set = (id, txt)=>{ const e = $(id); if(e) e.textContent = txt; };
+  set('lvlSelTxt', t('stage') + ' ' + selectedLevel);
+  set('mShopTxt', t('shop')); set('btnStart', t('start'));
+  set('mCampTxt', t('camp')); set('homeCastleTxt', t('castle')); set('homeLeadersTxt', t('leader'));
+  set('campTitle', t('camp')); set('campPlayTxt', t('start') + ' ' + selectedLevel);
+  set('tabWeapons', t('weapons')); set('tabLeaders', t('leaders'));
+  set('tabLevels', t('levels')); set('tabCastle', t('castle'));
+  set('castleTitle', t('castle')); set('castleUpTxt', t('upgrade'));
+  set('langTitle', t('language')); set('giftTitle', t('dailyGift'));
+  set('missionsTitle', t('missions')); set('rankTitle', t('rank'));
+  set('defMenu', t('menu')); set('defRetry', t('retry')); set('defCamp', t('camp'));
+  set('defSub', t('levelDoneSub'));
+  set('ldNext', state.level >= MAXLVL ? t('start') : t('nextLevel'));
+  set('ldReplay', t('replay')); set('ldCamp', t('camp'));
+  set('ldLblCoins', t('levelCoins')); set('ldLblBonus', t('finishBonus')); set('ldLblSquad', t('squadLeft'));
+  set('btnWeapons', '🔫 ' + t('weapons')); set('btnLeaders', '👑 ' + t('leaders')); set('btnGift', '🎁 ' + t('gift'));
+}
 /* ================= boosts ================= */
 function mmss(ms){
   const s = Math.max(0, Math.ceil(ms/1000));
   return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
 }
 function doSpin(){
-  const t = now();
-  if(state.spinAt + 240000 > t){ showToast('العجلة هتفتح تاني بعد ' + mmss(state.spinAt + 240000 - t)); return; }
+  const tt = now();
+  if(state.spinAt + 240000 > tt){ showToast(t('spinCd', {n: mmss(state.spinAt + 240000 - tt)})); return; }
   const prize = pick([200,300,500,800,1200,2000,3000]);
-  state.coins += prize; state.totalCoins += prize; state.spinAt = t;
-  save(); updateHud(); updateSideButtons();
-  if(!$('camp').classList.contains('hidden')) renderCamp();
-  showToast('🎡 العجلة وقفت على ' + fmt(prize) + ' عملة!');
+  state.coins += prize; state.totalCoins += prize; state.spinAt = tt;
+  save(); updateHud(); updateSideButtons(); renderHome();
+  showToast(t('spinWin', {n: fmt(prize)}));
   blip(1000,0.07,'triangle');
 }
 function doBoost(){
-  const t = now();
-  if(state.boostUntil > t){ showToast('البوست شغال بالفعل ⚡'); return; }
-  if(state.boostAt + 120000 > t){ showToast('البوست جاهز بعد ' + mmss(state.boostAt + 120000 - t)); return; }
-  state.boostAt = t; state.boostUntil = t + 20000;
+  const tt = now();
+  if(state.boostUntil > tt){ showToast(t('boostOn')); return; }
+  if(state.boostAt + 120000 > tt){ showToast(t('boostCd', {n: mmss(state.boostAt + 120000 - tt)})); return; }
+  state.boostAt = tt; state.boostUntil = tt + 20000;
   save(); updateSideButtons();
-  showToast('العملات ×2 لمدة 20 ثانية ⚡');
+  showToast(t('boostOn'));
   blip(820,0.06,'square');
 }
 /* ================= ability ================= */
 function useAbility(){
   const L = lDef(state.curLeader);
-  if(!state.leaders[state.curLeader] || !state.leaders[state.curLeader].unlocked) return;
-  const t = now();
-  if(active.cdUntil > t){ showToast('القدرة جاهزة بعد ' + Math.ceil((active.cdUntil-t)/1000) + ' ثانية'); return; }
-  active.cdUntil = t + L.cd;
-  if(L.kind === 'dmg'){ active.dmgUntil = t + L.dur; showToast('قوة النيران ×2 لمدة 8 ثواني 🔥'); }
-  else if(L.kind === 'coin'){ active.coinUntil = t + L.dur; showToast('العملات ×2 لمدة 10 ثواني 💰'); }
-  else if(L.kind === 'rate'){ active.rateUntil = t + L.dur; showToast('سرعة النيران ×3 لمدة 8 ثواني 🤖'); }
+  if(!isLeaderUnlocked(state.curLeader)) return;
+  if(L.kind === 'revive'){ showToast(t('d1')); return; }
+  const tt = now();
+  if(active.cdUntil > tt){ showToast(t('abReady', {n: Math.ceil((active.cdUntil-tt)/1000)})); return; }
+  active.cdUntil = tt + (L.cd || 30000);
+  if(L.kind === 'dmg'){ active.dmgUntil = tt + L.dur; showToast(t('abDmg')); }
+  else if(L.kind === 'shield'){ active.shieldUntil = tt + L.dur; showToast(t('abShield')); }
   else if(L.kind === 'bomb'){
     let best = null, bd = 1e9;
     for(const e of game.ents){
@@ -1246,73 +1946,288 @@ function useAbility(){
         pop(best.x, Math.max(1.5, best.z - game.camZ), '+' + fmt(gain), '#ffd166', 24);
       }
     }
-    for(const e of game.ents){
-      if(e.type !== 'barrel' || e.dead) continue;
-      const d = e.z - squadZ();
-      if(d > 0 && d < 34) hitBarrel(e, 9999);
-    }
     active.shake = 11;
-    showToast('قنبلة! 💥');
+    showToast(t('abBomb'));
     blip(140,0.09,'sawtooth');
   }
+  else if(L.kind === 'dragon'){
+    let hitAny = false;
+    for(const e of game.ents){
+      if(e.type !== 'enemy' || e.dead || e.count <= 0) continue;
+      const d = e.z - squadZ();
+      if(d > 0 && d < 62){
+        const kill = Math.max(1, Math.ceil(e.count * L.mult));
+        e.count = Math.max(0, e.count - kill);
+        hitAny = true;
+        shards(e.x, Math.max(1.5, e.z - game.camZ), ['#c084fc','#ffd166','#ff8a70'], 16);
+        if(e.count <= 0){ e.dead = true; addCoins(50 + e.maxCount*7); }
+      }
+    }
+    active.coinUntil = tt + L.dur;
+    active.shake = 12;
+    showToast(t('abDragon'));
+    if(!hitAny) blip(300,0.05,'sine'); else blip(200,0.08,'sawtooth');
+  }
   updateAbilityBtn(); save();
+}
+
+/* ================= camp & castle scenes ================= */
+function drawClouds(t){
+  ctx.fillStyle = 'rgba(255,255,255,.75)';
+  for(let i=0;i<5;i++){
+    const cx = ((i*173 + t*8) % (W+180)) - 90;
+    const cy = H*0.08 + (i%3)*H*0.06;
+    const r = 16 + (i%3)*6;
+    ctx.beginPath(); ctx.ellipse(cx, cy, r*1.9, r*0.75, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx+r*1.1, cy+r*0.2, r*1.2, r*0.6, 0, 0, 7); ctx.fill();
+  }
+}
+function drawTree(x, y, s){
+  ctx.fillStyle = '#6b4a2a';
+  ctx.fillRect(x - s*0.06, y - s*0.5, s*0.12, s*0.5);
+  ctx.fillStyle = '#2f7d3a';
+  for(let i=0;i<3;i++){
+    const yy = y - s*0.5 - i*s*0.28, ww = s*(0.42 - i*0.09);
+    ctx.beginPath();
+    ctx.moveTo(x - ww, yy); ctx.lineTo(x, yy - s*0.42); ctx.lineTo(x + ww, yy);
+    ctx.closePath(); ctx.fill();
+  }
+}
+function drawTent(x, y, s, col){
+  ctx.fillStyle = 'rgba(0,0,0,.18)';
+  ctx.beginPath(); ctx.ellipse(x, y, s*0.62, s*0.14, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = col;
+  ctx.beginPath(); ctx.moveTo(x - s*0.6, y); ctx.lineTo(x, y - s*0.95); ctx.lineTo(x + s*0.6, y);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,.45)';
+  ctx.beginPath(); ctx.moveTo(x - s*0.2, y); ctx.lineTo(x, y - s*0.55); ctx.lineTo(x + s*0.2, y);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#5a4a33'; ctx.lineWidth = Math.max(1.5, s*0.05);
+  ctx.beginPath(); ctx.moveTo(x, y - s*0.95); ctx.lineTo(x, y - s*1.25); ctx.stroke();
+}
+function drawBigSoldier(cx, cy, s){
+  const team = TEAM.player;
+  ctx.fillStyle = 'rgba(0,0,0,.28)';
+  ctx.beginPath(); ctx.ellipse(cx, cy + s*0.06, s*0.5, s*0.16, 0, 0, 7); ctx.fill();
+  /* legs */
+  ctx.fillStyle = team.body2;
+  rr(cx - s*0.26, cy - s*0.42, s*0.2, s*0.44, s*0.07); ctx.fill();
+  rr(cx + s*0.06, cy - s*0.42, s*0.2, s*0.44, s*0.07); ctx.fill();
+  /* body */
+  const g = ctx.createLinearGradient(cx - s*0.35, 0, cx + s*0.35, 0);
+  g.addColorStop(0, team.body2); g.addColorStop(0.45, team.body); g.addColorStop(1, team.body2);
+  ctx.fillStyle = g;
+  rr(cx - s*0.36, cy - s*0.92, s*0.72, s*0.52, s*0.16); ctx.fill();
+  /* backpack */
+  ctx.fillStyle = '#3a2c1c';
+  rr(cx - s*0.5, cy - s*0.88, s*0.18, s*0.4, s*0.06); ctx.fill();
+  /* head */
+  ctx.fillStyle = team.head;
+  ctx.beginPath(); ctx.arc(cx, cy - s*1.04, s*0.2, 0, 7); ctx.fill();
+  /* helmet */
+  ctx.fillStyle = '#5c6b3f';
+  ctx.beginPath(); ctx.arc(cx, cy - s*1.07, s*0.235, Math.PI*1.02, -0.02); ctx.fill();
+  ctx.fillStyle = '#4b5833';
+  rr(cx - s*0.24, cy - s*1.09, s*0.48, s*0.07, s*0.03); ctx.fill();
+  /* gun */
+  ctx.fillStyle = '#20272e';
+  rr(cx + s*0.16, cy - s*1.02, s*0.52, s*0.1, s*0.03); ctx.fill();
+  rr(cx + s*0.52, cy - s*1.16, s*0.1, s*0.2, s*0.03); ctx.fill();
+  ctx.fillStyle = '#39434b';
+  rr(cx + s*0.1, cy - s*1.06, s*0.12, s*0.2, s*0.03); ctx.fill();
+}
+function drawCampScene(){
+  const hy = H*0.52;
+  const sky = ctx.createLinearGradient(0,0,0,hy);
+  sky.addColorStop(0,'#2f7fc4'); sky.addColorStop(1,'#bfe3f7');
+  ctx.fillStyle = sky; ctx.fillRect(0,0,W,hy);
+  drawClouds(game ? game.elapsed*20 : 0);
+  /* hills */
+  ctx.fillStyle = '#3f8f4a';
+  ctx.beginPath(); ctx.ellipse(W*0.2, hy+10, W*0.55, hy*0.28, 0, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = '#357c3f';
+  ctx.beginPath(); ctx.ellipse(W*0.85, hy+16, W*0.6, hy*0.24, 0, Math.PI, 0); ctx.fill();
+  /* ground */
+  const gd = ctx.createLinearGradient(0,hy,0,H);
+  gd.addColorStop(0,'#cdb98d'); gd.addColorStop(1,'#a8906a');
+  ctx.fillStyle = gd; ctx.fillRect(0,hy,W,H-hy);
+  /* flag */
+  const fx = W*0.62, fy = H*0.42;
+  ctx.strokeStyle = '#8a8f96'; ctx.lineWidth = Math.max(2, W*0.008);
+  ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx, fy - H*0.2); ctx.stroke();
+  ctx.fillStyle = '#2f5fb0';
+  ctx.beginPath();
+  ctx.moveTo(fx, fy - H*0.2);
+  ctx.quadraticCurveTo(fx - W*0.09, fy - H*0.19, fx - W*0.16, fy - H*0.185);
+  ctx.lineTo(fx - W*0.15, fy - H*0.135);
+  ctx.quadraticCurveTo(fx - W*0.08, fy - H*0.14, fx, fy - H*0.15);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ffd166';
+  ctx.font = Math.round(H*0.03) + 'px serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('★', fx - W*0.08, fy - H*0.168);
+  /* tents */
+  drawTent(W*0.16, hy + H*0.06, H*0.13, '#4d5f3a');
+  drawTent(W*0.3, hy + H*0.03, H*0.09, '#41522f');
+  drawTent(W*0.86, hy + H*0.05, H*0.11, '#4d5f3a');
+  /* trees */
+  drawTree(W*0.06, hy + H*0.02, H*0.1);
+  drawTree(W*0.94, hy + H*0.01, H*0.12);
+  drawTree(W*0.72, hy - H*0.01, H*0.07);
+  /* platform + soldier */
+  const px = W*0.28, py = H*0.76, pr = W*0.22;
+  ctx.fillStyle = 'rgba(0,0,0,.22)';
+  ctx.beginPath(); ctx.ellipse(px, py + pr*0.1, pr, pr*0.34, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#8d99a6';
+  ctx.beginPath(); ctx.ellipse(px, py, pr, pr*0.32, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#aab6c2';
+  ctx.beginPath(); ctx.ellipse(px, py - pr*0.05, pr*0.92, pr*0.29, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#ffd166'; ctx.lineWidth = Math.max(2, pr*0.05);
+  ctx.beginPath(); ctx.ellipse(px, py - pr*0.05, pr*0.82, pr*0.25, 0, 0, 7); ctx.stroke();
+  drawBigSoldier(px, py - pr*0.02, H*0.17);
+}
+function drawCastleScene(){
+  const hy = H*0.34;
+  const sky = ctx.createLinearGradient(0,0,0,hy);
+  sky.addColorStop(0,'#3b8ad0'); sky.addColorStop(1,'#bfe3f7');
+  ctx.fillStyle = sky; ctx.fillRect(0,0,W,hy);
+  drawClouds(0);
+  const gd = ctx.createLinearGradient(0,hy,0,H);
+  gd.addColorStop(0,'#5aa860'); gd.addColorStop(1,'#3c7f45');
+  ctx.fillStyle = gd; ctx.fillRect(0,hy,W,H-hy);
+  /* plots */
+  const cols = 3, rows = 4;
+  const plotW = W*0.22, plotH = H*0.075;
+  for(let r=0;r<rows;r++){
+    for(let c=0;c<cols;c++){
+      const x = W*0.5 + (c-1)*W*0.26;
+      const y = hy + H*0.10 + r*H*0.115 + Math.abs(c-1)*H*0.02;
+      if(r===1 && c===1) continue;
+      ctx.fillStyle = '#8a6b46';
+      rr(x-plotW/2, y-plotH/2, plotW, plotH, 6); ctx.fill();
+      ctx.strokeStyle = '#6f5335'; ctx.lineWidth = 2;
+      rr(x-plotW/2, y-plotH/2, plotW, plotH, 6); ctx.stroke();
+      ctx.fillStyle = 'rgba(0,0,0,.18)';
+      rr(x-plotW*0.22, y-plotH*0.2, plotW*0.44, plotH*0.36, 3); ctx.fill();
+    }
+  }
+  /* castle */
+  const cx = W*0.5, cy = hy + H*0.19;
+  const cw = W*0.3, ch = H*0.14;
+  ctx.fillStyle = '#b9b2a4';
+  rr(cx-cw/2, cy-ch, cw, ch, 6); ctx.fill();
+  ctx.fillStyle = '#d6cfc0';
+  rr(cx-cw*0.36, cy-ch*1.7, cw*0.72, ch*0.75, 6); ctx.fill();
+  ctx.fillStyle = '#4a7fc0';
+  ctx.beginPath();
+  ctx.moveTo(cx-cw*0.4, cy-ch*1.7);
+  ctx.lineTo(cx, cy-ch*2.35);
+  ctx.lineTo(cx+cw*0.4, cy-ch*1.7);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#8a6b46';
+  ctx.fillRect(cx-cw*0.1, cy-ch*0.62, cw*0.2, ch*0.62);
+  ctx.fillStyle = '#c9a24a';
+  ctx.beginPath(); ctx.arc(cx, cy-ch*2.42, Math.max(3, cw*0.05), 0, 7); ctx.fill();
+  /* flag on tower */
+  ctx.strokeStyle = '#8a8f96'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx, cy-ch*2.42); ctx.lineTo(cx, cy-ch*2.9); ctx.stroke();
+  ctx.fillStyle = '#2f5fb0';
+  ctx.beginPath();
+  ctx.moveTo(cx, cy-ch*2.9); ctx.lineTo(cx+W*0.07, cy-ch*2.84); ctx.lineTo(cx, cy-ch*2.78);
+  ctx.closePath(); ctx.fill();
+  /* trees + rocks */
+  drawTree(W*0.08, hy+H*0.05, H*0.1);
+  drawTree(W*0.92, hy+H*0.04, H*0.11);
+  drawTree(W*0.14, hy+H*0.22, H*0.08);
+  drawTree(W*0.86, hy+H*0.26, H*0.09);
+  ctx.fillStyle = '#9aa3ab';
+  [[0.24,0.14],[0.78,0.1],[0.66,0.4],[0.32,0.42]].forEach(p=>{
+    const x = W*p[0], y = hy + H*p[1];
+    ctx.beginPath(); ctx.ellipse(x, y, W*0.035, W*0.025, 0, 0, 7); ctx.fill();
+  });
 }
 /* ================= input & boot ================= */
 let dragging = false;
 function steerTo(clientX){
+  if(!game) return;
   const u = unitPx(4.4);
-  let tx = (clientX - W/2) / u;
+  const tx = (clientX - W/2) / u;
   game.sq.tx = Math.max(-0.9, Math.min(0.9, tx));
 }
 function pressStart(e){
+  if(screen !== 'game') return;
   if(e && e.cancelable) e.preventDefault();
   audioReady();
   dragging = true;
   active.firing = true;
   if(game) steerTo(e.clientX);
-  const t = now();
+  const tt = now();
   const interval = 1000/fireRate();
-  if(t - active.lastShot > interval*0.4) active.lastShot = t - interval;
+  if(tt - active.lastShot > interval*0.4) active.lastShot = tt - interval;
   shoot();
 }
 function pressMove(e){
-  if(!dragging || !game) return;
+  if(!dragging || !game || screen !== 'game') return;
   if(e && e.cancelable) e.preventDefault();
   steerTo(e.clientX);
 }
-function pressEnd(e){
-  dragging = false;
-  active.firing = false;
-}
+function pressEnd(){ dragging = false; active.firing = false; }
 cv.addEventListener('pointerdown', pressStart, {passive:false});
 window.addEventListener('pointermove', pressMove, {passive:false});
 window.addEventListener('pointerup', pressEnd, {passive:false});
 window.addEventListener('pointercancel', pressEnd, {passive:false});
 cv.addEventListener('contextmenu', e=>e.preventDefault());
-abilityBtn.addEventListener('pointerdown', e=>{ e.preventDefault(); e.stopPropagation(); useAbility(); });
-$('btnWeapons').addEventListener('click', ()=>openSheet('weapons'));
-$('btnLeaders').addEventListener('click', ()=>openSheet('leaders'));
-$('btnGift').addEventListener('click', ()=>openSheet('gift'));
-$('sheetClose').addEventListener('click', closeSheet);
-sheet.addEventListener('click', e=>{ if(e.target === sheet) closeSheet(); });
-btnSpin.addEventListener('click', doSpin);
-btnBoost.addEventListener('click', doBoost);
-$('campGift').addEventListener('click', ()=>{ openSheet('gift'); });
+/* home */
+$('btnStart').addEventListener('click', ()=>{ audioReady(); startGame(selectedLevel); });
+$('lvlPrev').addEventListener('click', ()=>{ selectedLevel = Math.max(1, selectedLevel-1); renderHome(); blip(520,0.04,'sine'); });
+$('lvlNext').addEventListener('click', ()=>{
+  if(selectedLevel >= state.best){ showToast(t('levelLocked')); return; }
+  selectedLevel = Math.min(state.best, selectedLevel+1); renderHome(); blip(620,0.04,'sine');
+});
+$('btnShop').addEventListener('click', ()=>{ audioReady(); openSheet('weapons'); });
+$('btnChar').addEventListener('click', ()=>{ audioReady(); openSheet('leaders'); });
+$('homeLeaders').addEventListener('click', ()=>{ audioReady(); openSheet('leaders'); });
+$('btnRank').addEventListener('click', ()=>{ $('rankPanel').classList.remove('hidden'); renderRank(); });
+$('btnCamp').addEventListener('click', ()=>{ audioReady(); openCamp(); });
+$('homeGift').addEventListener('click', ()=>{ audioReady(); $('giftPanel').classList.remove('hidden'); renderGift(); });
+$('homeMissions').addEventListener('click', ()=>{ $('missionsPanel').classList.remove('hidden'); renderMissions(); });
+$('homeSpin').addEventListener('click', ()=>{ audioReady(); doSpin(); });
+$('homeLang').addEventListener('click', ()=>{ $('langPanel').classList.remove('hidden'); renderLang(); });
+$('homeCastle').addEventListener('click', ()=>{ audioReady(); setScreen('castle'); });
+/* castle */
+$('castleClose').addEventListener('click', ()=>{ setScreen('home'); });
+$('castleUp').addEventListener('click', ()=>{ upgradeCastle(); });
+/* camp */
 $('campClose').addEventListener('click', closeCamp);
-$('campPlay').addEventListener('click', ()=>{ $('camp').classList.add('hidden'); startLevel(selectedLevel); });
+$('campPlay').addEventListener('click', ()=>{ closeCamp(); startGame(selectedLevel); });
 document.querySelectorAll('.campTabs button').forEach(b=>{
   b.addEventListener('click', ()=>{ campTab = b.dataset.tab; renderCamp(); });
 });
+/* panels */
+$('langClose').addEventListener('click', ()=>$('langPanel').classList.add('hidden'));
+$('giftClose').addEventListener('click', ()=>$('giftPanel').classList.add('hidden'));
+$('missionsClose').addEventListener('click', ()=>$('missionsPanel').classList.add('hidden'));
+$('rankClose').addEventListener('click', ()=>$('rankPanel').classList.add('hidden'));
+$('giftClaim').addEventListener('click', claimGift);
+/* in-game ui */
+$('sheetClose').addEventListener('click', closeSheet);
+sheet.addEventListener('click', e=>{ if(e.target === sheet) closeSheet(); });
+$('btnWeapons').addEventListener('click', ()=>openSheet('weapons'));
+$('btnLeaders').addEventListener('click', ()=>openSheet('leaders'));
+$('btnGift').addEventListener('click', ()=>{ $('giftPanel').classList.remove('hidden'); renderGift(); });
+abilityBtn.addEventListener('pointerdown', e=>{ e.preventDefault(); e.stopPropagation(); useAbility(); });
+btnSpin.addEventListener('click', doSpin);
+btnBoost.addEventListener('click', doBoost);
+/* level end */
 $('ldNext').addEventListener('click', ()=>{
   levelDone.classList.add('hidden');
-  const next = state.level >= MAXLVL ? 1 : state.level + 1;
-  startLevel(next);
+  startGame(state.level >= MAXLVL ? 1 : state.level + 1);
 });
-$('ldReplay').addEventListener('click', ()=>{ levelDone.classList.add('hidden'); startLevel(state.level); });
-$('ldCamp').addEventListener('click', openCamp);
-$('defRetry').addEventListener('click', ()=>{ levelFail.classList.add('hidden'); startLevel(state.level); });
-$('defMenu').addEventListener('click', openCamp);
-$('defCamp').addEventListener('click', openCamp);
+$('ldReplay').addEventListener('click', ()=>{ levelDone.classList.add('hidden'); startGame(state.level); });
+$('ldCamp').addEventListener('click', ()=>{ levelDone.classList.add('hidden'); setScreen('home'); openCamp(); });
+$('defRetry').addEventListener('click', ()=>{ levelFail.classList.add('hidden'); startGame(state.level); });
+$('defMenu').addEventListener('click', ()=>{ levelFail.classList.add('hidden'); setScreen('home'); });
+$('defCamp').addEventListener('click', ()=>{ levelFail.classList.add('hidden'); setScreen('home'); openCamp(); });
 window.addEventListener('resize', resize);
 window.addEventListener('orientationchange', ()=>{ setTimeout(resize, 260); });
 document.addEventListener('visibilitychange', ()=>{ lastT = performance.now(); });
@@ -1336,12 +2251,15 @@ function blip(freq, vol, type){
 /* ================= boot ================= */
 loadState();
 resize();
+applyLang();
+selectedLevel = state.level;
 startLevel(state.level);
+setScreen('home');
 updateAbilityBtn();
 updateSideButtons();
 lastT = performance.now();
 requestAnimationFrame(loop);
-setTimeout(()=>showToast('اسحب يمين وشمال تختار البوابة — والمس لتضرب أسرع 🔫'), 700);
+setTimeout(()=>showToast(t('hintStart')), 800);
 </script>
 </body>
 </html>
