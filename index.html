@@ -703,11 +703,15 @@ function resize(){
 function scAt(depth){ return 6 / (6 + Math.max(0, depth)); }
 function horizonY(){ return H*HORIZON_F; }
 function floorY(){ return H*FLOOR_F; }
+/* scene width: the play strip stays portrait-ish on wide screens instead of
+   stretching, so sprites and spacing keep the same fraction of the lane. */
+function sceneW(){ return Math.min(W, H*0.72); }
 function proj(depth, xn){
   const s = scAt(depth);
-  return { x: W/2 + xn*(W*0.52)*s, y: horizonY() + (floorY()-horizonY())*s, s:s };
+  const sw = sceneW();
+  return { x: W/2 + xn*(sw*0.52)*s, y: horizonY() + (floorY()-horizonY())*s, s:s };
 }
-function unitPx(depth){ return (W*0.52)*scAt(depth); }
+function unitPx(depth){ return (sceneW()*0.52)*scAt(depth); }
 function fmt(n){ return Math.floor(n).toLocaleString('en-US'); }
 function rand(a,b){ return a + Math.random()*(b-a); }
 function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
