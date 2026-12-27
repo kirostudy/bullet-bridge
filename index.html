@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1622">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>BULLET — جسر الكرات | Kiro AI</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1622;color:#fff;
+  font-family:"Noto Kufi Arabic",system-ui,"Segoe UI",Tahoma,Arial,sans-serif;
+  user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 8px) 10px 0;
+  display:flex;flex-direction:column;gap:7px;pointer-events:none;z-index:10}
+.hudrow{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.chip{background:rgba(7,18,29,.68);border:1px solid rgba(255,209,102,.35);border-radius:999px;
+  padding:5px 11px;color:#ffe9b0;font-weight:800;font-size:13.5px;backdrop-filter:blur(6px);
+  white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.chip.coins{color:#ffd166}
+.prog{height:7px;background:rgba(0,0,0,.5);border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+#progFill{height:100%;width:0%;background:linear-gradient(90deg,#ffd166,#ff9f1c);border-radius:99px}
+#sidecol{position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 62px);display:flex;
+  flex-direction:column;gap:8px;z-index:11}
+.sidebtn{width:58px;padding:6px 2px;border-radius:14px;background:rgba(7,18,29,.72);
+  border:1px solid rgba(255,209,102,.4);color:#ffe9b0;font-size:20px;font-family:inherit;
+  display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.1;
+  box-shadow:0 3px 12px rgba(0,0,0,.35)}
+.sidebtn span{font-size:9.5px;font-weight:800;color:#cfe0ee}
+.sidebtn.on{border-color:#7ee787;color:#7ee787}
+.sidebtn:active{filter:brightness(1.2)}
+#brand{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 4px);left:9px;font-size:10px;
+  color:rgba(255,255,255,.55);letter-spacing:.6px;pointer-events:none;z-index:10}
+#bottomBar{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 6px);
+  display:flex;gap:7px;justify-content:center;padding:0 8px;z-index:12}
+#bottomBar button{flex:1;max-width:140px;background:linear-gradient(180deg,#1e2f41,#0e1a26);
+  color:#ffe9b0;border:1px solid rgba(255,209,102,.45);border-radius:14px;padding:9px 4px;
+  font-size:12.5px;font-weight:700;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#bottomBar button:active{transform:translateY(1px);filter:brightness(1.15)}
+.ability{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 62px);width:62px;height:62px;
+  border-radius:50%;border:2px solid #ffd166;background:radial-gradient(circle at 35% 30%,#2b4257,#0d1a26);
+  color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;z-index:12;
+  box-shadow:0 0 18px rgba(255,209,102,.45);font-family:inherit}
+.ability.ready{animation:pulse 1.6s infinite}
+.ability #abCd{position:absolute;inset:0;border-radius:50%;background:rgba(0,0,0,.62);
+  display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#ffd166}
+@keyframes pulse{0%,100%{box-shadow:0 0 10px rgba(255,209,102,.35)}50%{box-shadow:0 0 24px rgba(255,209,102,.8)}}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:70;background:linear-gradient(180deg,#12212f,#0a131c);
+  border-radius:20px 20px 0 0;border-top:1px solid rgba(255,209,102,.4);
+  max-height:74%;transform:translateY(112%);transition:transform .24s cubic-bezier(.2,.8,.2,1);
+  padding:10px 12px calc(env(safe-area-inset-bottom) + 14px);overflow:auto}
+.sheet.open{transform:translateY(0)}
+.sheetHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sheetHead h3{margin:0;font-size:16px;color:#ffd166}
+#sheetClose{background:rgba(255,255,255,.08);border:none;color:#fff;width:30px;height:30px;
+  border-radius:50%;font-size:14px;font-family:inherit}
+.item{display:flex;gap:10px;align-items:center;padding:9px;border-radius:14px;margin-bottom:8px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}
+.item.equipped{border-color:#ffd166;background:rgba(255,209,102,.12)}
+.item.locked{opacity:.8}
+.item .ico{font-size:24px;width:34px;text-align:center;flex:0 0 34px}
+.item .mid{flex:1;min-width:0}
+.item .nm{font-size:14px;font-weight:800;color:#fff;display:flex;justify-content:space-between;gap:6px}
+.item .nm small{color:#ffd166;font-weight:700;font-size:11.5px}
+.item .sub{font-size:11px;color:#9fb4c7;margin-top:3px;line-height:1.35}
+.pips{display:flex;gap:2px;margin-top:5px}
+.pips i{flex:1;height:5px;border-radius:2px;background:rgba(255,255,255,.13)}
+.pips i.on{background:linear-gradient(90deg,#ffd166,#ff9f1c)}
+.item .act{flex:0 0 auto;background:linear-gradient(180deg,#ffd166,#f0a52a);color:#20160a;border:none;
+  border-radius:11px;padding:8px 10px;font-size:11.5px;font-weight:800;font-family:inherit;min-width:80px}
+.item .act[disabled]{background:#2b3a49;color:#7d8fa0}
+.item .act.eq{background:linear-gradient(180deg,#5fd07a,#2f9e52);color:#06240f}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(3,8,14,.74);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;padding:18px}
+.overlay .card{width:100%;max-width:340px;background:linear-gradient(180deg,#16283a,#0b1622);
+  border:1px solid rgba(255,209,102,.5);border-radius:22px;padding:20px 18px;text-align:center;
+  box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.overlay .big{font-size:44px;line-height:1}
+.overlay h2{margin:8px 0 4px;font-size:20px;color:#ffd166}
+.overlay p{margin:0 0 12px;font-size:12.5px;color:#a9bccd}
+.ldrow{display:flex;justify-content:space-between;font-size:13.5px;padding:7px 2px;
+  border-bottom:1px dashed rgba(255,255,255,.1)}
+.ldrow b{color:#ffd166}
+.overlay button{width:100%;margin-top:12px;border:none;border-radius:14px;padding:13px;
+  font-size:15px;font-weight:800;font-family:inherit}
+.overlay .primary{background:linear-gradient(180deg,#ffd166,#f0a52a);color:#1b1207}
+.overlay .ghost{background:rgba(255,255,255,.08);color:#cfe0ee;margin-top:8px;font-size:13px}
+
+.defwrap{width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.defeat{width:100%;background:linear-gradient(180deg,#1c2b46,#0d1a2e);border:2px solid #4b8fd6;
+  border-radius:22px;padding:20px 18px 18px;text-align:center;
+  box-shadow:0 18px 50px rgba(0,0,0,.6), inset 0 0 34px rgba(80,140,220,.16)}
+.defTitle{font-size:36px;font-weight:900;color:#ff5a4d;letter-spacing:1px;
+  text-shadow:0 3px 0 #7a1410, 0 0 20px rgba(255,90,77,.55);font-family:system-ui,Tahoma,sans-serif}
+.defSub{color:#9fb4c7;font-size:12px;margin:8px 0 16px;line-height:1.5}
+.defRow{display:flex;gap:12px}
+.defRow button{flex:1;border-radius:999px;padding:13px;font-size:16px;font-weight:900;
+  font-family:inherit;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.defRow .blue{background:linear-gradient(180deg,#3f8ce8,#1f5fb0);border:2px solid #7db8ff}
+.defRow .green{background:linear-gradient(180deg,#4fc46a,#1f8f42);border:2px solid #8bf0a4}
+.campbar{width:100%;max-width:340px;border-radius:999px;padding:14px;font-size:17px;font-weight:900;
+  color:#fff;background:linear-gradient(180deg,#7a3fd0,#4a1f8c);border:2px solid #b48cff;
+  font-family:inherit;box-shadow:0 6px 20px rgba(90,40,180,.5)}
+#camp{position:fixed;inset:0;z-index:55;background:linear-gradient(180deg,#0d1a29,#070e16);
+  display:flex;flex-direction:column}
+.campHead{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:calc(env(safe-area-inset-top) + 10px) 12px 8px}
+.campHead h2{margin:0;font-size:18px;color:#ffd166}
+#campClose{background:rgba(255,255,255,.08);border:none;color:#fff;width:32px;height:32px;
+  border-radius:50%;font-size:15px;font-family:inherit}
+.campTabs{display:flex;gap:6px;padding:0 10px 8px}
+.campTabs button{flex:1;padding:9px 4px;border-radius:12px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.06);color:#cfe0ee;font-family:inherit;font-weight:800;font-size:12px}
+.campTabs button.on{background:linear-gradient(180deg,#ffd166,#f0a52a);color:#1b1207;border-color:#ffd166}
+#campBody{flex:1;overflow:auto;padding:0 12px 12px;-webkit-overflow-scrolling:touch}
+.campFoot{padding:8px 12px calc(env(safe-area-inset-bottom) + 12px);display:flex;gap:8px}
+.campFoot button{border:none;border-radius:14px;padding:14px;font-size:15.5px;font-weight:900;
+  font-family:inherit;color:#1b1207;background:linear-gradient(180deg,#ffd166,#f0a52a);flex:1}
+.campFoot button.ghost{background:rgba(255,255,255,.08);color:#cfe0ee;flex:0 0 92px;font-size:13px}
+.lvlGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}
+.lvlGrid button{aspect-ratio:1;border-radius:12px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.06);color:#cfe0ee;font-family:inherit;font-weight:800;font-size:14px}
+.lvlGrid button.on{background:linear-gradient(180deg,#ffd166,#f0a52a);color:#1b1207;border-color:#ffd166}
+.lvlGrid button.lock{opacity:.32}
+.hidden{display:none !important}
+.toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:60;
+  background:rgba(7,18,29,.93);border:1px solid rgba(255,209,102,.5);color:#ffe9b0;
+  padding:10px 16px;border-radius:14px;font-size:13px;font-weight:700;pointer-events:none;
+  transition:opacity .3s;max-width:80%;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud">
+  <div class="hudrow">
+    <div class="chip coins">💰 <span id="coinTxt">0</span></div>
+    <div class="chip">🪖 <span id="sqTxt">5</span></div>
+    <div class="chip lvl">المستوى <span id="lvlTxt">1</span>/50</div>
+  </div>
+  <div class="prog"><div id="progFill"></div></div>
+</div>
+<div id="sidecol">
+  <button class="sidebtn" id="btnSpin">🎡<span id="spinTxt">مجاناً</span></button>
+  <button class="sidebtn" id="btnBoost">⚡<span id="boostTxt">x2</span></button>
+</div>
+<div id="brand">Kiro AI</div>
+<button id="abilityBtn" class="ability hidden"><span id="abIcon">🎯</span><span id="abCd"></span></button>
+<div id="bottomBar">
+  <button id="btnWeapons">🔫 الأسلحة</button>
+  <button id="btnLeaders">👑 القادة</button>
+  <button id="btnGift">🎁 الهدية</button>
+</div>
+<div id="sheet" class="sheet">
+  <div class="sheetHead"><h3 id="sheetTitle"></h3><button id="sheetClose">✕</button></div>
+  <div id="sheetBody"></div>
+</div>
+<div id="levelDone" class="overlay hidden">
+  <div class="card">
+    <div class="big">🏁</div>
+    <h2 id="ldTitle">أكملت المستوى!</h2>
+    <p id="ldSub">عدّيت الجسر كله</p>
+    <div class="ldrow"><span>💰 عملات المستوى</span><b id="ldCoins">0</b></div>
+    <div class="ldrow"><span>🎁 مكافأة الإنهاء</span><b id="ldBonus">0</b></div>
+    <div class="ldrow"><span>🪖 الفريق الباقي</span><b id="ldSquad">0</b></div>
+    <button id="ldNext" class="primary">المستوى التالي ▶</button>
+    <button id="ldReplay" class="ghost">أعد نفس المستوى</button>
+    <button id="ldCamp" class="ghost">🎒 المعسكر</button>
+  </div>
+</div>
+<div id="levelFail" class="overlay hidden">
+  <div class="defwrap">
+    <div class="defeat">
+      <div class="defTitle">Defeat</div>
+      <div class="defSub">الفريق خلص! الفرقة اللي قصادك كانت أكبر — لف حولها من ناحية تانية أو قوّي سلاحك من المعسكر.</div>
+      <div class="defRow">
+        <button id="defMenu" class="blue">القائمة</button>
+        <button id="defRetry" class="green">إعادة</button>
+      </div>
+    </div>
+    <button id="defCamp" class="campbar">🎒 المعسكر</button>
+  </div>
+</div>
+<div id="camp" class="hidden">
+  <div class="campHead">
+    <h2>🏕️ المعسكر</h2>
+    <div class="chip coins">💰 <span id="campCoins">0</span></div>
+    <button id="campClose">✕</button>
+  </div>
+  <div class="campTabs">
+    <button data-tab="weapons" class="on">🔫 الأسلحة</button>
+    <button data-tab="leaders">👑 القادة</button>
+    <button data-tab="levels">🗺️ المستويات</button>
+  </div>
+  <div id="campBody"></div>
+  <div class="campFoot">
+    <button id="campGift" class="ghost">🎁 الهدية</button>
+    <button id="campPlay">ابدأ المستوى <span id="campLvl">1</span> ▶</button>
+  </div>
+</div>
+<script>
+"use strict";
+/* ================= constants ================= */
+const MAXLVL = 50, MAXWLVL = 10;
+const WEAPONS = [
+  {id:'m4',    name:'M4',        emoji:'🔫', unlock:0,     dmg:1,  dmgUp:0.9,  rate:3.4, rateUp:0.34, upCost:140},
+  {id:'ak',    name:'AK-47',     emoji:'🪖', unlock:800,   dmg:2,  dmgUp:1.4,  rate:4.2, rateUp:0.40, upCost:400},
+  {id:'awm',   name:'AWM قناص',  emoji:'🎯', unlock:3200,  dmg:7,  dmgUp:4.6,  rate:1.5, rateUp:0.14, upCost:950},
+  {id:'mini',  name:'ميني جن',   emoji:'⚙️', unlock:7500,  dmg:3,  dmgUp:2.2,  rate:6.5, rateUp:0.50, upCost:1600},
+  {id:'laser', name:'مدفع ليزر', emoji:'⚡', unlock:18000, dmg:11, dmgUp:8.0,  rate:2.4, rateUp:0.22, upCost:3400}
+];
+const LEADERS = [
+  {id:'l1', name:'سيف الجسر', emoji:'🎯', cost:0,     kind:'dmg',  mult:2,   dur:8000,  cd:24000, desc:'قوة النيران ×2 لمدة 8 ثواني'},
+  {id:'l2', name:'جنى الذهب', emoji:'💰', cost:1800,  kind:'coin', mult:2,   dur:10000, cd:30000, desc:'العملات ×2 لمدة 10 ثواني'},
+  {id:'l3', name:'الرشاش',    emoji:'🤖', cost:5500,  kind:'rate', mult:3,   dur:8000,  cd:32000, desc:'سرعة النيران ×3 لمدة 8 ثواني'},
+  {id:'l4', name:'الزعيم',    emoji:'💥', cost:15000, kind:'bomb', mult:0.5, dur:0,     cd:38000, desc:'قنبلة: تقضي على نص أقرب فرقة عدو'}
+];
+const TEAM = {
+  player: {body:'#2f6fd0', body2:'#1d4b95', head:'#f4c9a3', helmet:'#3b8ad9', gun:'#20272e'},
+  enemy:  {body:'#d13b3b', body2:'#952222', head:'#f4c9a3', helmet:'#e05a4a', gun:'#20272e'},
+  boss:   {body:'#c2410c', body2:'#7c2d12', head:'#f4c9a3', helmet:'#f59e0b', gun:'#20272e'}
+};
+/* ================= save ================= */
+const SAVE_KEY = 'bullet_bridge_kiro_v2';
+function freshState(){
+  const w = {}, l = {};
+  WEAPONS.forEach((d,i)=>{ w[d.id] = {unlocked:i===0, lvl:1}; });
+  LEADERS.forEach((d,i)=>{ l[d.id] = {unlocked:i===0}; });
+  return {coins:0, level:1, best:1, squadBest:0, weapons:w, leaders:l, curWeapon:'m4',
+          curLeader:'l1', lastGift:'', totalCoins:0, spinAt:0, boostAt:0, boostUntil:0};
+}
+let state = freshState();
+function loadState(){
+  try{
+    const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem('bullet_bridge_kiro_v1');
+    if(!raw) return;
+    const s = JSON.parse(raw);
+    if(!s || typeof s !== 'object') return;
+    state.coins = Math.max(0, Number(s.coins)||0);
+    state.level = Math.min(MAXLVL, Math.max(1, Number(s.level)||1));
+    state.best = Math.min(MAXLVL, Math.max(1, Number(s.best)||1));
+    state.squadBest = Number(s.squadBest)||0;
+    state.totalCoins = Number(s.totalCoins)||0;
+    state.lastGift = typeof s.lastGift === 'string' ? s.lastGift : '';
+    state.spinAt = Number(s.spinAt)||0;
+    state.boostAt = Number(s.boostAt)||0;
+    state.boostUntil = Number(s.boostUntil)||0;
+    WEAPONS.forEach((d,i)=>{
+      const w = s.weapons && s.weapons[d.id];
+      if(w) state.weapons[d.id] = {unlocked: !!w.unlocked || i===0,
+        lvl: Math.min(MAXWLVL, Math.max(1, Number(w.lvl)||1))};
+    });
+    LEADERS.forEach((d,i)=>{
+      const l = s.leaders && s.leaders[d.id];
+      if(l) state.leaders[d.id] = {unlocked: !!l.unlocked || i===0};
+    });
+    if(state.weapons[s.curWeapon]) state.curWeapon = s.curWeapon;
+    if(state.leaders[s.curLeader]) state.curLeader = s.curLeader;
+  }catch(e){ console.warn('load failed', e); }
+}
+let saveTimer = 0;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }
+    catch(e){ console.warn('save failed', e); }
+  }, 100);
+}
+/* ================= dom ================= */
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const coinTxt = $('coinTxt'), sqTxt = $('sqTxt'), lvlTxt = $('lvlTxt'), progFill = $('progFill');
+const abilityBtn = $('abilityBtn'), abIcon = $('abIcon'), abCd = $('abCd');
+const sheet = $('sheet'), sheetTitle = $('sheetTitle'), sheetBody = $('sheetBody');
+const levelDone = $('levelDone'), levelFail = $('levelFail');
+const spinTxt = $('spinTxt'), boostTxt = $('boostTxt'), btnSpin = $('btnSpin'), btnBoost = $('btnBoost');
+/* ================= geometry ================= */
+let W = 360, H = 640, DPR = 1;
+const HORIZON_F = 0.26, FLOOR_F = 0.95;
+function resize(){
+  DPR = Math.min(2.5, window.devicePixelRatio || 1);
+  W = cv.clientWidth || window.innerWidth;
+  H = cv.clientHeight || window.innerHeight;
+  cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+function scAt(depth){ return 6 / (6 + Math.max(0, depth)); }
+function horizonY(){ return H*HORIZON_F; }
+function floorY(){ return H*FLOOR_F; }
+function proj(depth, xn){
+  const s = scAt(depth);
+  return { x: W/2 + xn*(W*0.52)*s, y: horizonY() + (floorY()-horizonY())*s, s:s };
+}
+function unitPx(depth){ return (W*0.52)*scAt(depth); }
+function fmt(n){ return Math.floor(n).toLocaleString('en-US'); }
+function rand(a,b){ return a + Math.random()*(b-a); }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function lerp(a,b,t){ return a + (b-a)*t; }
+/* ================= stats ================= */
+function wDef(id){ return WEAPONS.find(w=>w.id===id) || WEAPONS[0]; }
+function lDef(id){ return LEADERS.find(l=>l.id===id) || LEADERS[0]; }
+function weaponLevel(id){ return (state.weapons[id] && state.weapons[id].lvl) || 1; }
+function baseDamage(){ const d = wDef(state.curWeapon); return d.dmg + d.dmgUp*(weaponLevel(d.id)-1); }
+function baseRate(){ const d = wDef(state.curWeapon); return d.rate + d.rateUp*(weaponLevel(d.id)-1); }
+function upgradeCost(id){ const d = wDef(id); return Math.round(d.upCost * Math.pow(1.5, weaponLevel(id)-1)); }
+function now(){ return performance.now(); }
+function coinMult(){
+  let m = 1;
+  if(active.coinUntil > now()) m *= lDef(state.curLeader).kind==='coin' ? lDef(state.curLeader).mult : 1;
+  if(state.boostUntil > now()) m *= 2;
+  return m;
+}
+function firePower(){
+  const L = lDef(state.curLeader);
+  let p = 1 + (weaponLevel(state.curWeapon)-1)*0.10 + game.sq.ped*0.45;
+  if(active.dmgUntil > now() && L.kind==='dmg') p *= L.mult;
+  return p;
+}
+function fireRate(){
+  const L = lDef(state.curLeader);
+  let r = baseRate();
+  if(active.rateUntil > now() && L.kind==='rate') r *= L.mult;
+  return r;
+}
+function bulletDamage(){
+  return baseDamage() * firePower();
+}
+/* ================= runtime ================= */
+const active = { firing:false, lastShot:0, dmgUntil:0, coinUntil:0, rateUntil:0, cdUntil:0,
+                 shake:0, muzzle:0, levelCoins:0 };
+let game = null;
+function makeGame(n){
+  return {
+    level:n, camZ:0, length:0, speed:9, elapsed:0, finished:false, failed:false,
+    ents:[], bullets:[], parts:[], pops:[], battle:null,
+    sq:{x:0, tx:0, count:5, ped:0, aim:0},
+    bank:0, gatesPassed:0, kills:0
+  };
+}
+/* ================= level generation ================= */
+function gatePair(n){
+  const r = Math.random();
+  const good = [];
+  good.push({op:'+', v:1});
+  good.push({op:'+', v:2});
+  if(n >= 3) good.push({op:'*', v:2});
+  if(n >= 6) good.push({op:'+', v:3});
+  if(n >= 10) good.push({op:'*', v:2});
+  if(n >= 16) good.push({op:'+', v:5});
+  const bad = [];
+  bad.push({op:'-', v:1});
+  if(n >= 2) bad.push({op:'-', v:2});
+  if(n >= 5) bad.push({op:'-', v:3});
+  if(n >= 9) bad.push({op:'/', v:2});
+  if(n >= 14) bad.push({op:'-', v:5});
+  const g = pick(good), b = pick(bad);
+  const flip = r < 0.5;
+  return [ flip ? b : g, flip ? g : b ];
+}
+function startLevel(n){
+  n = Math.min(MAXLVL, Math.max(1, n|0));
+  state.level = n;
+  game = makeGame(n);
+  game.length = 96 + n*6;
+  game.speed = 8.6 + n*0.06;
+  game.sq.count = 5;
+  const bossEvery = n >= 5 ? 1 : 0;
+  let z = 20;
+  let slot = 0;
+  while(z < game.length - 22){
+    const roll = Math.random();
+    if(slot === 0 || roll < 0.5){
+      const ops = gatePair(n);
+      game.ents.push({ type:'gate', z:z, panels:[
+        {x:-0.45, op:ops[0].op, v:ops[0].v},
+        {x: 0.45, op:ops[1].op, v:ops[1].v} ], passed:false });
+    } else if(roll < 0.72){
+      const hp = 4 + Math.round(n*0.8);
+      game.ents.push({ type:'barrel', z:z, x:pick([-0.72,-0.45,0.45,0.72]), hp:hp, maxHp:hp,
+                       coins: 55 + n*9, dead:false, hitT:0 });
+    } else if(roll < 0.94){
+      const c = Math.max(3, Math.round((3.4 + n*1.7) * rand(0.7,1.35)));
+      game.ents.push({ type:'enemy', z:z, x:pick([-0.55,0,0.55]), count:c, maxCount:c,
+                       dead:false, hitT:0, boss:false });
+    } else {
+      game.ents.push({ type:'ped', z:z, x:0, taken:false });
+    }
+    z += rand(13,17);
+    slot++;
+  }
+  const bc = Math.round(10 + n*3.2);
+  game.ents.push({ type:'enemy', z:game.length-14, x:0, count:bc, maxCount:bc,
+                   dead:false, hitT:0, boss:true });
+  game.ents.push({ type:'finish', z:game.length-4 });
+  active.firing = false; active.levelCoins = 0; active.shake = 0; active.muzzle = 0;
+  active.dmgUntil = 0; active.coinUntil = 0; active.rateUntil = 0;
+  updateHud(); updateAbilityBtn();
+  showToast('المستوى ' + n + ' — اسحب تلف يمين وشمال 🕹️');
+}
+/* ================= toast ================= */
+let toastEl = null, toastTimer = 0;
+function showToast(msg){
+  if(!toastEl){ toastEl = document.createElement('div'); toastEl.className='toast'; document.body.appendChild(toastEl); }
+  toastEl.textContent = msg;
+  toastEl.style.opacity = '1';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ toastEl.style.opacity = '0'; }, 1500);
+}
+/* ================= hud ================= */
+function updateHud(){
+  coinTxt.textContent = fmt(state.coins);
+  const cc = $('campCoins'); if(cc) cc.textContent = fmt(state.coins);
+  if(game){ sqTxt.textContent = Math.max(0, Math.round(game.sq.count)); }
+  lvlTxt.textContent = state.level;
+  const p = game ? Math.min(100, Math.max(0, (game.camZ / Math.max(1, game.length-8))*100)) : 0;
+  progFill.style.width = p.toFixed(1) + '%';
+}
+function updateAbilityBtn(){
+  const L = lDef(state.curLeader);
+  if(!state.leaders[state.curLeader] || !state.leaders[state.curLeader].unlocked){ abilityBtn.classList.add('hidden'); return; }
+  abilityBtn.classList.remove('hidden');
+  abIcon.textContent = L.emoji;
+  if(active.cdUntil > now()){
+    abCd.style.display = 'flex';
+    abCd.textContent = Math.ceil((active.cdUntil-now())/1000) + 'ث';
+    abilityBtn.classList.remove('ready');
+  } else {
+    abCd.style.display = 'none';
+    abilityBtn.classList.add('ready');
+  }
+}
+function updateSideButtons(){
+  const t = now();
+  if(state.spinAt + 240000 > t){
+    const left = Math.ceil((state.spinAt + 240000 - t)/1000);
+    spinTxt.textContent = Math.floor(left/60) + ':' + String(left%60).padStart(2,'0');
+  } else spinTxt.textContent = 'مجاناً';
+  if(state.boostUntil > t){
+    const left = Math.ceil((state.boostUntil - t)/1000);
+    boostTxt.textContent = left + 'ث';
+    btnBoost.classList.add('on');
+  } else if(state.boostAt + 120000 > t){
+    const left = Math.ceil((state.boostAt + 120000 - t)/1000);
+    boostTxt.textContent = Math.floor(left/60) + ':' + String(left%60).padStart(2,'0');
+    btnBoost.classList.remove('on');
+  } else {
+    boostTxt.textContent = 'x2';
+    btnBoost.classList.remove('on');
+  }
+}
+/* ================= coins & pops ================= */
+function addCoins(amt){
+  const gain = Math.round(amt * coinMult());
+  state.coins += gain; state.totalCoins += gain; active.levelCoins += gain;
+  updateHud(); save();
+  return gain;
+}
+function pop(xn, depth, txt, color, size){
+  const p = proj(depth, xn);
+  game.pops.push({x:p.x, y:p.y, txt:txt, t:0, life:1.0, color:color||'#ffd166', size:size||20});
+}
+function shards(xn, depth, cols, n){
+  const p = proj(depth, xn);
+  for(let i=0;i<(n||14);i++){
+    game.parts.push({ x:p.x + rand(-12,12), y:p.y - rand(2,26), vx:rand(-150,150),
+                      vy:rand(-260,-40), g:560, life:rand(0.35,0.85), max:0.85,
+                      r:rand(1.6,4.6), c:pick(cols) });
+  }
+}
+/* ================= shooting ================= */
+function squadZ(){ return game.camZ + 4.4; }
+function findTarget(){
+  let best = null, bd = 1e9;
+  const sz = squadZ();
+  for(const e of game.ents){
+    if(e.dead || e.taken || e.passed) continue;
+    if(e.type !== 'barrel' && e.type !== 'enemy') continue;
+    const d = e.z - sz;
+    if(d < 1.5 || d > 30) continue;
+    if(e.type === 'enemy' && e.count <= 0) continue;
+    if(d < bd){ bd = d; best = e; }
+  }
+  return best;
+}
+function shoot(){
+  const t = now();
+  const interval = 1000 / (fireRate() * (active.firing ? 1.45 : 1));
+  if(t - active.lastShot < interval) return;
+  active.lastShot = t;
+  active.muzzle = 1;
+  const target = findTarget();
+  game.bullets.push({ z: squadZ(), x: game.sq.x, tx: target ? target.x : game.sq.x,
+                      tz: target ? target.z : squadZ()+30, target: target,
+                      dmg: bulletDamage(), dead:false });
+  if(game.bullets.length > 50) game.bullets.shift();
+  blip(430 + Math.random()*80, 0.022, 'square');
+}
+function hitBarrel(b, dmg){
+  b.hp -= dmg;
+  b.hitT = 0.16;
+  shards(b.x, b.z - game.camZ, ['#a9752f','#7c5320','#d9a04a'], 5);
+  if(b.hp <= 0){
+    b.dead = true;
+    const gain = addCoins(b.coins);
+    pop(b.x, b.z - game.camZ, '+' + fmt(gain), '#ffd166', 22);
+    shards(b.x, b.z - game.camZ, ['#a9752f','#7c5320','#ffd166'], 20);
+    active.shake = Math.min(7, active.shake + 2.2);
+    blip(220, 0.05, 'sawtooth');
+    if(navigator.vibrate) try{ navigator.vibrate(14); }catch(e){}
+  }
+}
+function hitEnemy(e, dmg){
+  if(e.dead) return;
+  const kill = Math.max(1, Math.round(dmg * 0.55));
+  e.count = Math.max(0, e.count - kill);
+  e.hitT = 0.16;
+  pop(e.x + rand(-0.15,0.15), e.z - game.camZ, '-' + kill, '#ff8f80', 15);
+  if(e.count <= 0){
+    e.dead = true;
+    const gain = addCoins(45 + (e.maxCount||e.count)*7 + (e.boss?250:0));
+    pop(e.x, e.z - game.camZ, '+' + fmt(gain), '#ffd166', 22);
+    shards(e.x, e.z - game.camZ, ['#d13b3b','#952222','#ffb4a8'], 18);
+    game.kills++;
+    blip(300, 0.05, 'sawtooth');
+  }
+}
+/* ================= gates, peds, battles ================= */
+function applyGate(gate, panel){
+  const before = game.sq.count;
+  let after = before;
+  if(panel.op === '+') after = before + panel.v;
+  else if(panel.op === '-') after = before - panel.v;
+  else if(panel.op === '*') after = before * panel.v;
+  else if(panel.op === '/') after = Math.max(1, Math.floor(before / panel.v));
+  after = Math.max(0, Math.round(after));
+  game.sq.count = after;
+  const diff = after - before;
+  const good = diff > 0;
+  pop(panel.x, gate.z - game.camZ, (good?'+':'') + diff, good?'#7ee787':'#ff6b5e', 26);
+  gate.passed = true;
+  game.gatesPassed++;
+  active.shake = Math.min(6, active.shake + (good?1:2));
+  blip(good?700:200, 0.05, good?'triangle':'sawtooth');
+  if(navigator.vibrate) try{ navigator.vibrate(good?10:20); }catch(e){}
+  updateHud();
+  if(game.sq.count <= 0) failLevel();
+}
+function startBattle(e){
+  game.battle = { e:e, t:0, tickT:0, startCount:game.sq.count };
+  showToast(e.boss ? 'الزعيم! 💀' : 'اشتباك! 🔥');
+  blip(160, 0.06, 'square');
+}
+function tickBattle(b){
+  const e = b.e;
+  if(!e || e.dead) return;
+  const N = game.sq.count, M = e.count;
+  if(N <= 0 || M <= 0) return;
+  const dmgE = Math.max(1, Math.round(N * firePower() * 0.13));
+  const dmgP = Math.max(1, Math.round(M * 0.085));
+  e.count = Math.max(0, M - dmgE);
+  game.sq.count = Math.max(0, N - dmgP);
+  e.hitT = 0.12;
+  pop(e.x, Math.max(1.5, e.z - game.camZ), '-' + dmgE, '#ffd166', 14);
+  pop(game.sq.x + 0.3, 4.6, '-' + dmgP, '#ff6b5e', 13);
+  game.bullets.push({ z: squadZ(), x: game.sq.x, tx: e.x, tz: e.z, target: null, dmg: 0, dead:false });
+  game.bullets.push({ z: e.z, x: e.x, tx: game.sq.x, tz: squadZ(), target: null, dmg: 0, dead:false, back:true });
+  if(e.count <= 0){
+    e.dead = true;
+    const gain = addCoins(50 + (e.maxCount||1)*8 + (e.boss?300:0));
+    pop(e.x, Math.max(1.5, e.z - game.camZ), '+' + fmt(gain), '#ffd166', 24);
+    shards(e.x, Math.max(1.5, e.z - game.camZ), ['#d13b3b','#952222','#ffb4a8'], 24);
+    game.kills++;
+    game.battle = null;
+    active.shake = 8;
+    blip(240, 0.06, 'sawtooth');
+  } else if(game.sq.count <= 0){
+    game.battle = null;
+    failLevel();
+  }
+}
+/* ================= level end ================= */
+function completeLevel(){
+  if(game.finished) return;
+  game.finished = true;
+  const bonus = 200 + state.level*90;
+  state.coins += bonus; state.totalCoins += bonus;
+  state.best = Math.max(state.best, Math.min(MAXLVL, state.level+1));
+  state.squadBest = Math.max(state.squadBest, Math.round(game.sq.count));
+  save(); updateHud();
+  setTimeout(()=>{
+    $('ldTitle').textContent = state.level >= MAXLVL ? 'خلصت الـ50 مستوى! 🏆' : ('أكملت المستوى ' + state.level + '!');
+    $('ldSub').textContent = state.level >= MAXLVL ? 'مبروك يا كيرو، بقيت أسطورة الجسر' : 'الجسر خلص — يلا للمستوى اللي بعده';
+    $('ldCoins').textContent = fmt(active.levelCoins) + ' 💰';
+    $('ldBonus').textContent = fmt(bonus) + ' 💰';
+    $('ldSquad').textContent = Math.max(0, Math.round(game.sq.count)) + ' جندي';
+    $('ldNext').textContent = state.level >= MAXLVL ? 'ابدأ من الأول ▶' : 'المستوى التالي ▶';
+    levelDone.classList.remove('hidden');
+  }, 480);
+}
+function failLevel(){
+  if(game.finished || game.failed) return;
+  game.failed = true;
+  save();
+  setTimeout(()=>{ levelFail.classList.remove('hidden'); }, 420);
+}
+/* ================= update ================= */
+let lastT = performance.now();
+function update(dt){
+  if(!game) return;
+  game.elapsed += dt;
+  const sq = game.sq;
+  sq.x += (sq.tx - sq.x) * Math.min(1, dt*13);
+  sq.x = Math.max(-0.9, Math.min(0.9, sq.x));
+  if(active.shake > 0) active.shake = Math.max(0, active.shake - dt*22);
+  if(active.muzzle > 0) active.muzzle = Math.max(0, active.muzzle - dt*8);
+  const paused = game.finished || game.failed;
+  if(!paused){
+    if(game.battle){
+      const b = game.battle;
+      b.t += dt; b.tickT += dt;
+      let guard = 0;
+      while(b.tickT >= 0.12 && guard++ < 10){
+        b.tickT -= 0.12;
+        tickBattle(b);
+        if(!game.battle) break;
+      }
+    } else {
+      game.camZ += game.speed * dt;
+    }
+    if(findTarget() || game.battle) shoot();
+    const sz = squadZ();
+    for(const e of game.ents){
+      if(e.type === 'gate' && !e.passed && sz >= e.z){
+        let hitP = null;
+        for(const p of e.panels){ if(Math.abs(sq.x - p.x) <= 0.37){ hitP = p; break; } }
+        if(hitP) applyGate(e, hitP);
+        else { e.passed = true; pop(sq.x, Math.max(1.5, e.z - game.camZ), 'فوتها!', '#cfe0ee', 15); }
+      } else if(e.type === 'ped' && !e.taken && sz >= e.z && Math.abs(sq.x - e.x) <= 0.34){
+        e.taken = true; sq.ped++;
+        pop(e.x, Math.max(1.5, e.z - game.camZ), 'سلاح أقوى!', '#ffd166', 17);
+        showToast('سلاح أقوى! قوة النيران زادت 🔫');
+        blip(900, 0.06, 'triangle');
+      } else if(e.type === 'enemy' && !e.dead && e.count > 0 && !game.battle &&
+                sz >= e.z - 1.6 && Math.abs(sq.x - e.x) <= 0.36){
+        startBattle(e);
+      } else if(e.type === 'finish' && sz >= e.z){
+        completeLevel();
+      }
+    }
+  }
+  /* bullets */
+  for(const bl of game.bullets){
+    if(bl.back){
+      bl.z -= 70*dt;
+      if(bl.z <= bl.tz) bl.dead = true;
+    } else {
+      bl.z += 72*dt;
+      if(bl.z >= bl.tz){
+        if(bl.target && !bl.target.dead){
+          if(bl.target.type === 'barrel') hitBarrel(bl.target, bl.dmg);
+          else if(bl.target.type === 'enemy') hitEnemy(bl.target, bl.dmg);
+        }
+        bl.dead = true;
+      }
+    }
+  }
+  game.bullets = game.bullets.filter(b=>!b.dead);
+  /* particles */
+  for(const p of game.parts){ p.life -= dt; p.vy += p.g*dt; p.x += p.vx*dt; p.y += p.vy*dt; }
+  game.parts = game.parts.filter(p=>p.life > 0);
+  if(game.parts.length > 350) game.parts.splice(0, game.parts.length-350);
+  for(const p of game.pops){ p.t += dt; p.y -= 40*dt; }
+  game.pops = game.pops.filter(p=>p.t < p.life);
+  /* hud */
+  updateHud();
+  if(Math.floor(game.elapsed*3) % 3 === 0) updateSideButtons();
+  if(active.cdUntil > 0) updateAbilityBtn();
+}
+/* ================= rendering ================= */
+function rr(x,y,w,h,r){
+  r = Math.min(r, Math.abs(w)/2, Math.abs(h)/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function drawSky(){
+  const hy = horizonY();
+  const g = ctx.createLinearGradient(0,0,0,hy);
+  g.addColorStop(0,'#2e7fc4'); g.addColorStop(1,'#bfe3f7');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,hy+2);
+  ctx.fillStyle = 'rgba(255,255,255,.6)';
+  for(let i=0;i<4;i++){
+    const cx = ((i*151 + game.elapsed*6) % (W+140)) - 70;
+    const cy = hy*0.24 + i*hy*0.15, r = 14 + i*4;
+    ctx.beginPath(); ctx.ellipse(cx, cy, r*1.8, r*0.72, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx+r*1.1, cy+r*0.2, r*1.2, r*0.55, 0, 0, 7); ctx.fill();
+  }
+  const sg = ctx.createLinearGradient(0,hy,0,H);
+  sg.addColorStop(0,'#1c6fa8'); sg.addColorStop(1,'#0f4a72');
+  ctx.fillStyle = sg; ctx.fillRect(0,hy,W,H-hy);
+  /* distant castle */
+  const cs = W*0.07, cxp = W/2, cyp = hy;
+  ctx.fillStyle = 'rgba(200,220,238,.92)';
+  ctx.fillRect(cxp-cs*1.9, cyp-cs*0.9, cs*3.8, cs*0.95);
+  [-1.6,-0.9,0,0.9,1.6].forEach((o,i)=>{
+    const hh = cs*(1.5 + (i===2?0.9:0.4));
+    ctx.fillRect(cxp + o*cs - cs*0.28, cyp-hh, cs*0.56, hh);
+    ctx.beginPath();
+    ctx.moveTo(cxp + o*cs - cs*0.42, cyp-hh);
+    ctx.lineTo(cxp + o*cs, cyp-hh-cs*0.6);
+    ctx.lineTo(cxp + o*cs + cs*0.42, cyp-hh);
+    ctx.closePath(); ctx.fill();
+  });
+}
+function drawBridge(){
+  const nl = proj(0,-1), nr = proj(0,1), fl = proj(70,-1), fr = proj(70,1);
+  ctx.beginPath();
+  ctx.moveTo(nl.x,nl.y); ctx.lineTo(nr.x,nr.y); ctx.lineTo(fr.x,fr.y); ctx.lineTo(fl.x,fl.y);
+  ctx.closePath();
+  const g = ctx.createLinearGradient(0, fl.y, 0, nl.y);
+  g.addColorStop(0,'#9aa7b3'); g.addColorStop(0.4,'#7f8c98'); g.addColorStop(1,'#5f6b77');
+  ctx.fillStyle = g; ctx.fill();
+  /* planks */
+  ctx.strokeStyle = 'rgba(0,0,0,.16)'; ctx.lineWidth = 1;
+  for(let d=1; d<70; d+=2.4){
+    const a = proj(d,-1), b = proj(d,1);
+    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+  }
+  /* centre line */
+  ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 2;
+  const c0 = proj(0,0), c1 = proj(70,0);
+  ctx.beginPath(); ctx.moveTo(c0.x,c0.y); ctx.lineTo(c1.x,c1.y); ctx.stroke();
+  /* rails + posts */
+  [-1,1].forEach(side=>{
+    const a = proj(0, side*1.03), b = proj(70, side*1.03);
+    ctx.strokeStyle = 'rgba(120,126,132,.95)'; ctx.lineWidth = Math.max(3, W*0.016);
+    ctx.beginPath(); ctx.moveTo(a.x,a.y-8); ctx.lineTo(b.x,b.y); ctx.stroke();
+    for(let d=2; d<66; d+=3.6){
+      const p = proj(d, side*1.03);
+      const hh = 20*scAt(d)*1.5;
+      ctx.strokeStyle = 'rgba(96,102,108,.9)'; ctx.lineWidth = Math.max(1.5, 3*scAt(d));
+      ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p.x,p.y-hh); ctx.stroke();
+      ctx.fillStyle = 'rgba(232,238,244,.9)';
+      ctx.beginPath(); ctx.arc(p.x, p.y-hh, Math.max(1.5, 3.4*scAt(d)), 0, 7); ctx.fill();
+    }
+  });
+}
+function drawSoldier(xn, depth, team, scaleMul, flash){
+  if(depth < 0.8) return;
+  const p = proj(depth, xn);
+  const u = unitPx(depth);
+  const h = u*0.5*(scaleMul||1);
+  const w = h*0.36;
+  ctx.fillStyle = 'rgba(0,0,0,.22)';
+  ctx.beginPath(); ctx.ellipse(p.x, p.y, w*0.85, w*0.3, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = team.body2;
+  ctx.fillRect(p.x-w*0.36, p.y-h*0.44, w*0.3, h*0.44);
+  ctx.fillRect(p.x+w*0.06, p.y-h*0.44, w*0.3, h*0.44);
+  ctx.fillStyle = flash ? '#ffffff' : team.body;
+  rr(p.x-w*0.52, p.y-h*0.84, w*1.04, h*0.46, w*0.26); ctx.fill();
+  ctx.fillStyle = team.head;
+  ctx.beginPath(); ctx.arc(p.x, p.y-h*0.92, w*0.3, 0, 7); ctx.fill();
+  ctx.fillStyle = team.helmet;
+  ctx.beginPath(); ctx.arc(p.x, p.y-h*0.94, w*0.34, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = team.gun;
+  const gw = Math.max(1.4, w*0.16);
+  ctx.fillRect(p.x + w*0.12, p.y-h*0.74, gw, h*0.3);
+}
+function drawSquad(){
+  const sq = game.sq;
+  if(sq.count <= 0) return;
+  const cols = 4;
+  const vis = Math.min(Math.round(sq.count), 20);
+  for(let i=vis-1;i>=0;i--){
+    const row = Math.floor(i/cols), col = i%cols;
+    const off = (col - (cols-1)/2)*0.115;
+    drawSoldier(sq.x + off, 4.5 + row*0.62, TEAM.player, 1, false);
+  }
+  /* leader */
+  drawSoldier(sq.x, 4.0, TEAM.player, 1.4, false);
+  /* health bar over the leader */
+  const lp = proj(4.0, sq.x), lu = unitPx(4.0);
+  const bw = lu*0.75, bh = Math.max(5, lu*0.06);
+  const frac = Math.max(0, Math.min(1, sq.count / Math.max(10, state.squadBest || 10)));
+  ctx.fillStyle = 'rgba(0,0,0,.5)';
+  rr(lp.x-bw/2, lp.y-lu*0.95, bw, bh, bh/2); ctx.fill();
+  ctx.fillStyle = frac > 0.35 ? '#5fd07a' : '#ff6b5e';
+  rr(lp.x-bw/2, lp.y-lu*0.95, Math.max(bh, bw*frac), bh, bh/2); ctx.fill();
+  /* count pill */
+  const py = lp.y + lu*0.16;
+  const txt = String(Math.round(sq.count));
+  ctx.font = '800 ' + Math.round(lu*0.2) + 'px system-ui, Tahoma, sans-serif';
+  const tw = ctx.measureText(txt).width + lu*0.22;
+  ctx.fillStyle = '#1d4b95';
+  rr(lp.x-tw/2, py, tw, lu*0.24, lu*0.12); ctx.fill();
+  ctx.strokeStyle = '#8fc0ff'; ctx.lineWidth = 1.5;
+  rr(lp.x-tw/2, py, tw, lu*0.24, lu*0.12); ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(txt, lp.x, py + lu*0.12);
+  /* muzzle flash */
+  if(active.muzzle > 0.2){
+    const fx = lp.x + lu*0.16, fy = lp.y - lu*0.42;
+    const fg = ctx.createRadialGradient(fx,fy,0,fx,fy,lu*0.16);
+    fg.addColorStop(0,'rgba(255,255,255,.95)');
+    fg.addColorStop(0.45,'rgba(255,209,102,.8)');
+    fg.addColorStop(1,'rgba(255,140,0,0)');
+    ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(fx,fy,lu*0.16,0,7); ctx.fill();
+  }
+}
+function drawEnemySquad(e){
+  const depth = e.z - game.camZ;
+  if(depth < 1.2 || depth > 60) return;
+  const team = e.boss ? TEAM.boss : TEAM.enemy;
+  const cols = 4;
+  const vis = Math.min(Math.max(1, Math.round(e.count)), 20);
+  for(let i=vis-1;i>=0;i--){
+    const row = Math.floor(i/cols), col = i%cols;
+    const off = (col-(cols-1)/2)*0.115;
+    drawSoldier(e.x + off, depth + row*0.62, team, e.boss?1.15:1, e.hitT > 0.08);
+  }
+  const p = proj(depth, e.x), u = unitPx(depth);
+  /* count pill */
+  const txt = String(Math.max(0, Math.round(e.count)));
+  ctx.font = '800 ' + Math.max(9, Math.round(u*0.16)) + 'px system-ui, Tahoma, sans-serif';
+  const tw = ctx.measureText(txt).width + u*0.18;
+  const py = p.y - u*0.85;
+  ctx.fillStyle = e.boss ? '#7c2d12' : '#952222';
+  rr(p.x-tw/2, py, tw, Math.max(14,u*0.2), u*0.1); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(txt, p.x, py + Math.max(7,u*0.1));
+  if(e.boss){
+    ctx.font = Math.round(u*0.22) + 'px serif';
+    ctx.fillText('👑', p.x, py - u*0.16);
+  }
+}
+function drawGate(e){
+  const depth = e.z - game.camZ;
+  if(depth < 0.9 || depth > 66) return;
+  const u = unitPx(depth);
+  e.panels.forEach(pn=>{
+    const p = proj(depth, pn.x);
+    const w = u*0.74, hh = u*0.95;
+    const good = pn.op === '+' || pn.op === '*';
+    const base = pn.op === '*' ? '#d99a1c' : (pn.op === '-' || pn.op === '/') ? '#c9342a' : '#2f7de0';
+    const top = pn.op === '*' ? '#ffd166' : (pn.op === '-' || pn.op === '/') ? '#ff6b5e' : '#5fa8ff';
+    ctx.fillStyle = 'rgba(0,0,0,.22)';
+    ctx.beginPath(); ctx.ellipse(p.x, p.y, w*0.5, w*0.12, 0, 0, 7); ctx.fill();
+    const g = ctx.createLinearGradient(0, p.y-hh, 0, p.y);
+    g.addColorStop(0, top); g.addColorStop(1, base);
+    ctx.fillStyle = g;
+    rr(p.x-w/2, p.y-hh, w, hh, Math.min(8, w*0.12)); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = Math.max(1.2, w*0.02);
+    rr(p.x-w/2, p.y-hh, w, hh, Math.min(8, w*0.12)); ctx.stroke();
+    const label = (pn.op === '*' ? '×' : pn.op === '/' ? '÷' : pn.op) + pn.v;
+    ctx.font = '900 ' + Math.max(10, Math.round(hh*0.42)) + 'px system-ui, Tahoma, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = Math.max(2, hh*0.05); ctx.strokeStyle = 'rgba(0,0,0,.35)';
+    ctx.strokeText(label, p.x, p.y - hh*0.55);
+    ctx.fillStyle = '#fff';
+    ctx.fillText(label, p.x, p.y - hh*0.55);
+  });
+}
+function drawBarrel(e){
+  const depth = e.z - game.camZ;
+  if(depth < 0.9 || depth > 60) return;
+  const p = proj(depth, e.x), u = unitPx(depth);
+  const w = u*0.34, hh = u*0.5;
+  ctx.fillStyle = 'rgba(0,0,0,.22)';
+  ctx.beginPath(); ctx.ellipse(p.x, p.y, w*0.62, w*0.18, 0, 0, 7); ctx.fill();
+  const g = ctx.createLinearGradient(p.x-w/2,0,p.x+w/2,0);
+  g.addColorStop(0,'#6d4620'); g.addColorStop(0.4,'#b57a34'); g.addColorStop(1,'#6d4620');
+  ctx.fillStyle = g;
+  rr(p.x-w/2, p.y-hh, w, hh, w*0.18); ctx.fill();
+  ctx.strokeStyle = 'rgba(60,38,14,.8)'; ctx.lineWidth = Math.max(1, w*0.06);
+  [0.25,0.6].forEach(f=>{
+    ctx.beginPath(); ctx.moveTo(p.x-w/2, p.y-hh*(1-f)); ctx.lineTo(p.x+w/2, p.y-hh*(1-f)); ctx.stroke();
+  });
+  if(e.hitT > 0){
+    ctx.fillStyle = 'rgba(255,255,255,' + Math.min(0.6, e.hitT*3).toFixed(2) + ')';
+    rr(p.x-w/2, p.y-hh, w, hh, w*0.18); ctx.fill();
+  }
+  const txt = String(Math.max(0, Math.ceil(e.hp)));
+  ctx.font = '900 ' + Math.max(9, Math.round(w*0.55)) + 'px system-ui, Tahoma, sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.lineWidth = Math.max(2, w*0.08); ctx.strokeStyle='rgba(0,0,0,.6)';
+  ctx.strokeText(txt, p.x, p.y - hh*0.5);
+  ctx.fillStyle = '#ffe9b0';
+  ctx.fillText(txt, p.x, p.y - hh*0.5);
+  if(e.hp < e.maxHp){
+    const bw = w*1.05, bh = Math.max(2, hh*0.08);
+    ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(p.x-bw/2, p.y-hh-bh-3, bw, bh);
+    ctx.fillStyle = '#ffd166'; ctx.fillRect(p.x-bw/2, p.y-hh-bh-3, bw*(e.hp/e.maxHp), bh);
+  }
+}
+function drawPed(e){
+  const depth = e.z - game.camZ;
+  if(depth < 0.9 || depth > 60) return;
+  const p = proj(depth, e.x), u = unitPx(depth);
+  const rw = u*0.5, rh = u*0.14;
+  const g = ctx.createRadialGradient(p.x, p.y-rh*2, 2, p.x, p.y, rw*1.6);
+  g.addColorStop(0,'rgba(255,209,102,.55)'); g.addColorStop(1,'rgba(255,209,102,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.ellipse(p.x, p.y-rh*1.5, rw*1.5, rw*0.9, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#c9962e';
+  ctx.beginPath(); ctx.ellipse(p.x, p.y, rw, rh, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#f0c04a';
+  ctx.beginPath(); ctx.ellipse(p.x, p.y-rh*0.4, rw*0.92, rh*0.92, 0, 0, 7); ctx.fill();
+  ctx.font = Math.round(u*0.3) + 'px serif';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.globalAlpha = e.taken ? 0.3 : 1;
+  ctx.fillText('🔫', p.x, p.y - rh*2.2);
+  ctx.globalAlpha = 1;
+}
+function drawFinish(e){
+  const depth = e.z - game.camZ;
+  if(depth < 1 || depth > 70) return;
+  const u = unitPx(depth);
+  const p = proj(depth, 0);
+  const w = u*2.0, hh = u*1.5;
+  ctx.fillStyle = '#e8eef4';
+  ctx.fillRect(p.x-w/2, p.y-hh, u*0.16, hh);
+  ctx.fillRect(p.x+w/2-u*0.16, p.y-hh, u*0.16, hh);
+  /* checkered banner */
+  const bw = w, bh = u*0.32, bx = p.x-bw/2, by = p.y-hh;
+  const cells = 8, cw = bw/cells;
+  for(let i=0;i<cells;i++){
+    for(let j=0;j<2;j++){
+      ctx.fillStyle = (i+j)%2 ? '#1b2632' : '#f2f6fa';
+      ctx.fillRect(bx + i*cw, by + j*(bh/2), cw, bh/2);
+    }
+  }
+  ctx.font = '900 ' + Math.max(9, Math.round(u*0.22)) + 'px system-ui, Tahoma, sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillStyle = '#0b1622';
+  ctx.fillText('النهاية', p.x, by + bh*0.5);
+}
+function drawBullets(){
+  for(const bl of game.bullets){
+    const depth = bl.back ? (bl.z - game.camZ) : (bl.z - squadZ() + 4.4);
+    if(depth < 0.5 || depth > 70) continue;
+    const xn = bl.back ? lerp(bl.tx, bl.x, 0.5) : bl.x;
+    const a = proj(depth, xn);
+    const a2 = proj(Math.max(0.6, depth - (bl.back ? -2.4 : 2.4)), xn);
+    const grd = ctx.createLinearGradient(a2.x,a2.y,a.x,a.y);
+    grd.addColorStop(0,'rgba(255,209,102,0)'); grd.addColorStop(1,'#fff3c4');
+    ctx.strokeStyle = grd; ctx.lineWidth = Math.max(1.2, 3.4*scAt(depth)); ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(a2.x,a2.y); ctx.lineTo(a.x,a.y); ctx.stroke();
+  }
+}
+function drawParticles(){
+  for(const p of game.parts){
+    ctx.globalAlpha = Math.max(0, Math.min(1, p.life/(p.max||1)));
+    ctx.fillStyle = p.c;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+function drawPops(){
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  for(const p of game.pops){
+    ctx.globalAlpha = Math.max(0, 1 - p.t/p.life);
+    ctx.font = '900 ' + p.size + 'px system-ui, Tahoma, sans-serif';
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.55)';
+    ctx.strokeText(p.txt, p.x, p.y);
+    ctx.fillStyle = p.color;
+    ctx.fillText(p.txt, p.x, p.y);
+  }
+  ctx.globalAlpha = 1;
+}
+function render(){
+  if(!game) return;
+  ctx.save();
+  if(active.shake > 0.1) ctx.translate(rand(-active.shake,active.shake), rand(-active.shake,active.shake));
+  drawSky();
+  drawBridge();
+  const ents = game.ents.slice().sort((a,b)=> b.z - a.z);
+  for(const e of ents){
+    if(e.dead) continue;
+    if(e.type === 'gate') drawGate(e);
+    else if(e.type === 'barrel') drawBarrel(e);
+    else if(e.type === 'enemy') drawEnemySquad(e);
+    else if(e.type === 'ped') drawPed(e);
+    else if(e.type === 'finish') drawFinish(e);
+  }
+  drawSquad();
+  drawBullets();
+  drawParticles();
+  drawPops();
+  ctx.restore();
+  const vg = ctx.createRadialGradient(W/2,H*0.55,H*0.35,W/2,H*0.55,H*0.85);
+  vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.34)');
+  ctx.fillStyle = vg; ctx.fillRect(0,0,W,H);
+}
+function loop(){
+  const t = now();
+  let dt = (t - lastT)/1000;
+  lastT = t;
+  if(dt > 0.08) dt = 0.08;
+  if(!levelDone.classList.contains('hidden') || !levelFail.classList.contains('hidden') || !$('camp').classList.contains('hidden')) dt = 0;
+  update(dt);
+  render();
+  requestAnimationFrame(loop);
+}
+/* ================= shop ui ================= */
+let uiHost = null;
+function pipsHtml(lvl){
+  let s = '';
+  for(let i=1;i<=MAXWLVL;i++) s += '<i class="' + (i<=lvl?'on':'') + '"></i>';
+  return s;
+}
+function renderWeapons(host){
+  host = host || sheetBody; uiHost = host;
+  host.innerHTML = '';
+  WEAPONS.forEach(d=>{
+    const st = state.weapons[d.id];
+    const lvl = st.lvl;
+    const dmg = (d.dmg + d.dmgUp*(lvl-1)).toFixed(1);
+    const rate = (d.rate + d.rateUp*(lvl-1)).toFixed(1);
+    const item = document.createElement('div');
+    item.className = 'item' + (state.curWeapon===d.id?' equipped':'') + (st.unlocked?'':' locked');
+    item.innerHTML =
+      '<div class="ico">' + d.emoji + '</div>' +
+      '<div class="mid">' +
+        '<div class="nm"><span>' + d.name + '</span><small>' +
+          (st.unlocked ? ('مستوى ' + lvl + '/' + MAXWLVL) : 'مقفول 🔒') + '</small></div>' +
+        '<div class="sub">ضرر ' + dmg + ' • ' + rate + ' طلقة/ثانية</div>' +
+        '<div class="pips">' + pipsHtml(lvl) + '</div>' +
+      '</div>';
+    const btn = document.createElement('button');
+    btn.className = 'act';
+    if(!st.unlocked){
+      btn.textContent = 'فتح ' + fmt(d.unlock);
+      btn.disabled = state.coins < d.unlock;
+      btn.onclick = ()=>{
+        if(state.coins < d.unlock) return;
+        state.coins -= d.unlock; st.unlocked = true; state.curWeapon = d.id;
+        save(); updateHud(); renderWeapons(uiHost); blip(660,0.06,'triangle');
+      };
+    } else if(state.curWeapon !== d.id){
+      btn.textContent = 'تجهيز';
+      btn.classList.add('eq');
+      btn.onclick = ()=>{ state.curWeapon = d.id; save(); renderWeapons(uiHost); updateAbilityBtn(); blip(520,0.05,'sine'); };
+    } else {
+      const cost = upgradeCost(d.id);
+      btn.textContent = lvl >= MAXWLVL ? 'ماكس' : ('ترقية ' + fmt(cost));
+      btn.disabled = lvl >= MAXWLVL || state.coins < cost;
+      btn.onclick = ()=>{
+        if(lvl >= MAXWLVL || state.coins < cost) return;
+        state.coins -= cost; st.lvl++;
+        save(); updateHud(); renderWeapons(uiHost); blip(760,0.06,'triangle');
+        showToast('ترقية! ' + d.name + ' بقى مستوى ' + st.lvl);
+      };
+    }
+    item.appendChild(btn);
+    host.appendChild(item);
+  });
+  const foot = document.createElement('div');
+  foot.style.cssText = 'font-size:11.5px;color:#8ea3b6;text-align:center;padding:6px 0 2px';
+  foot.textContent = '💰 رصيدك: ' + fmt(state.coins) + ' عملة';
+  host.appendChild(foot);
+}
+function renderLeaders(host){
+  host = host || sheetBody; uiHost = host;
+  host.innerHTML = '';
+  LEADERS.forEach(L=>{
+    const st = state.leaders[L.id];
+    const item = document.createElement('div');
+    item.className = 'item' + (state.curLeader===L.id?' equipped':'') + (st.unlocked?'':' locked');
+    item.innerHTML =
+      '<div class="ico">' + L.emoji + '</div>' +
+      '<div class="mid">' +
+        '<div class="nm"><span>' + L.name + '</span><small>' +
+          (st.unlocked ? (state.curLeader===L.id?'مُجهّز ✔':'مفتوح') : 'مقفول 🔒') + '</small></div>' +
+        '<div class="sub">' + L.desc + '<br>كولداون ' + (L.cd/1000) + ' ثانية</div>' +
+      '</div>';
+    const btn = document.createElement('button');
+    btn.className = 'act';
+    if(!st.unlocked){
+      btn.textContent = 'فتح ' + fmt(L.cost);
+      btn.disabled = state.coins < L.cost;
+      btn.onclick = ()=>{
+        if(state.coins < L.cost) return;
+        state.coins -= L.cost; st.unlocked = true; state.curLeader = L.id;
+        save(); updateHud(); renderLeaders(uiHost); updateAbilityBtn(); blip(700,0.07,'triangle');
+        showToast('القائد ' + L.name + ' انضم لفريقك!');
+      };
+    } else if(state.curLeader !== L.id){
+      btn.textContent = 'تجهيز';
+      btn.classList.add('eq');
+      btn.onclick = ()=>{ state.curLeader = L.id; save(); renderLeaders(uiHost); updateAbilityBtn(); };
+    } else {
+      btn.textContent = 'مُجهّز'; btn.disabled = true;
+    }
+    item.appendChild(btn);
+    host.appendChild(item);
+  });
+  const foot = document.createElement('div');
+  foot.style.cssText = 'font-size:11.5px;color:#8ea3b6;text-align:center;padding:6px 0 2px';
+  foot.textContent = 'زرار القدرة في يمين الشاشة وقت اللعب';
+  host.appendChild(foot);
+}
+function todayKey(){
+  const d = new Date();
+  return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+}
+function giftAmount(){ return 400 + state.level*120; }
+function renderGift(host){
+  host = host || sheetBody; uiHost = host;
+  host.innerHTML = '';
+  const claimed = state.lastGift === todayKey();
+  const box = document.createElement('div');
+  box.style.cssText = 'text-align:center;padding:6px 4px 2px';
+  box.innerHTML =
+    '<div style="font-size:52px;line-height:1">🎁</div>' +
+    '<div style="font-size:15px;font-weight:800;color:#ffd166;margin-top:6px">هدية النهاردة: ' + fmt(giftAmount()) + ' عملة</div>' +
+    '<div style="font-size:11.5px;color:#8ea3b6;margin:6px 0 12px">هدية واحدة كل يوم — بتزيد كل ما تعلى مستوى</div>';
+  const btn = document.createElement('button');
+  btn.className = 'act';
+  btn.style.cssText = 'width:100%;padding:13px;font-size:15px;border-radius:14px';
+  btn.textContent = claimed ? 'استلمتها النهاردة ✔' : 'استلم الهدية 🎁';
+  btn.disabled = claimed;
+  btn.onclick = claimGift;
+  box.appendChild(btn);
+  host.appendChild(box);
+}
+function claimGift(){
+  if(state.lastGift === todayKey()){ showToast('استلمت هدية النهاردة، ارجع بكرة'); return; }
+  const amt = giftAmount();
+  state.coins += amt; state.totalCoins += amt; state.lastGift = todayKey();
+  save(); updateHud(); renderGift(uiHost);
+  showToast('+' + fmt(amt) + ' عملة هدية 🎁');
+  blip(880,0.07,'sine');
+}
+function openSheet(kind){
+  sheet.classList.add('open');
+  if(kind==='weapons'){ sheetTitle.textContent = '🔫 الأسلحة والترقية'; renderWeapons(sheetBody); }
+  if(kind==='leaders'){ sheetTitle.textContent = '👑 القادة والقدرات'; renderLeaders(sheetBody); }
+  if(kind==='gift'){ sheetTitle.textContent = '🎁 الهدية اليومية'; renderGift(sheetBody); }
+}
+function closeSheet(){ sheet.classList.remove('open'); }
+/* ================= camp ================= */
+let campTab = 'weapons', selectedLevel = 1;
+function openCamp(){
+  selectedLevel = Math.min(MAXLVL, Math.max(1, state.level));
+  campTab = 'weapons';
+  levelFail.classList.add('hidden');
+  levelDone.classList.add('hidden');
+  $('camp').classList.remove('hidden');
+  renderCamp();
+  blip(520,0.05,'sine');
+}
+function closeCamp(){
+  $('camp').classList.add('hidden');
+  if(game && (game.finished || game.failed)) startLevel(selectedLevel);
+}
+function renderCamp(){
+  $('campCoins').textContent = fmt(state.coins);
+  $('campLvl').textContent = selectedLevel;
+  document.querySelectorAll('.campTabs button').forEach(b=>{
+    b.classList.toggle('on', b.dataset.tab === campTab);
+  });
+  const body = $('campBody');
+  if(campTab === 'weapons') renderWeapons(body);
+  else if(campTab === 'leaders') renderLeaders(body);
+  else renderLevels(body);
+}
+function renderLevels(host){
+  host.innerHTML = '';
+  const head = document.createElement('div');
+  head.style.cssText = 'font-size:11.5px;color:#8ea3b6;padding:2px 2px 8px;line-height:1.6';
+  head.textContent = 'اختار المستوى اللي عايز تلعبه. مستواك الحالي: ' + state.level +
+    ' • أفضل فريق: ' + fmt(state.squadBest) + ' جندي • إجمالي اللي كسبته: ' + fmt(state.totalCoins) + ' عملة';
+  host.appendChild(head);
+  const grid = document.createElement('div');
+  grid.className = 'lvlGrid';
+  for(let i=1;i<=MAXLVL;i++){
+    const b = document.createElement('button');
+    b.textContent = i;
+    if(i > state.best) b.classList.add('lock');
+    if(i === selectedLevel) b.classList.add('on');
+    b.onclick = ()=>{
+      if(i > state.best){ showToast('المستوى ده لسه مقفول — خلّص اللي قبله'); return; }
+      selectedLevel = i;
+      $('campLvl').textContent = i;
+      document.querySelectorAll('.lvlGrid button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      blip(600,0.04,'sine');
+    };
+    grid.appendChild(b);
+  }
+  host.appendChild(grid);
+}
+/* ================= boosts ================= */
+function mmss(ms){
+  const s = Math.max(0, Math.ceil(ms/1000));
+  return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+}
+function doSpin(){
+  const t = now();
+  if(state.spinAt + 240000 > t){ showToast('العجلة هتفتح تاني بعد ' + mmss(state.spinAt + 240000 - t)); return; }
+  const prize = pick([200,300,500,800,1200,2000,3000]);
+  state.coins += prize; state.totalCoins += prize; state.spinAt = t;
+  save(); updateHud(); updateSideButtons();
+  if(!$('camp').classList.contains('hidden')) renderCamp();
+  showToast('🎡 العجلة وقفت على ' + fmt(prize) + ' عملة!');
+  blip(1000,0.07,'triangle');
+}
+function doBoost(){
+  const t = now();
+  if(state.boostUntil > t){ showToast('البوست شغال بالفعل ⚡'); return; }
+  if(state.boostAt + 120000 > t){ showToast('البوست جاهز بعد ' + mmss(state.boostAt + 120000 - t)); return; }
+  state.boostAt = t; state.boostUntil = t + 20000;
+  save(); updateSideButtons();
+  showToast('العملات ×2 لمدة 20 ثانية ⚡');
+  blip(820,0.06,'square');
+}
+/* ================= ability ================= */
+function useAbility(){
+  const L = lDef(state.curLeader);
+  if(!state.leaders[state.curLeader] || !state.leaders[state.curLeader].unlocked) return;
+  const t = now();
+  if(active.cdUntil > t){ showToast('القدرة جاهزة بعد ' + Math.ceil((active.cdUntil-t)/1000) + ' ثانية'); return; }
+  active.cdUntil = t + L.cd;
+  if(L.kind === 'dmg'){ active.dmgUntil = t + L.dur; showToast('قوة النيران ×2 لمدة 8 ثواني 🔥'); }
+  else if(L.kind === 'coin'){ active.coinUntil = t + L.dur; showToast('العملات ×2 لمدة 10 ثواني 💰'); }
+  else if(L.kind === 'rate'){ active.rateUntil = t + L.dur; showToast('سرعة النيران ×3 لمدة 8 ثواني 🤖'); }
+  else if(L.kind === 'bomb'){
+    let best = null, bd = 1e9;
+    for(const e of game.ents){
+      if(e.type !== 'enemy' || e.dead || e.count <= 0) continue;
+      const d = e.z - squadZ();
+      if(d > 0 && d < 46 && d < bd){ bd = d; best = e; }
+    }
+    if(best){
+      const kill = Math.max(1, Math.ceil(best.count * L.mult));
+      best.count = Math.max(0, best.count - kill);
+      pop(best.x, Math.max(1.5, best.z - game.camZ), '-' + kill, '#ff8f80', 24);
+      shards(best.x, Math.max(1.5, best.z - game.camZ), ['#d13b3b','#ffb4a8','#ffd166'], 26);
+      if(best.count <= 0 && !best.dead){
+        best.dead = true;
+        const gain = addCoins(60 + best.maxCount*8 + (best.boss?300:0));
+        pop(best.x, Math.max(1.5, best.z - game.camZ), '+' + fmt(gain), '#ffd166', 24);
+      }
+    }
+    for(const e of game.ents){
+      if(e.type !== 'barrel' || e.dead) continue;
+      const d = e.z - squadZ();
+      if(d > 0 && d < 34) hitBarrel(e, 9999);
+    }
+    active.shake = 11;
+    showToast('قنبلة! 💥');
+    blip(140,0.09,'sawtooth');
+  }
+  updateAbilityBtn(); save();
+}
+/* ================= input & boot ================= */
+let dragging = false;
+function steerTo(clientX){
+  const u = unitPx(4.4);
+  let tx = (clientX - W/2) / u;
+  game.sq.tx = Math.max(-0.9, Math.min(0.9, tx));
+}
+function pressStart(e){
+  if(e && e.cancelable) e.preventDefault();
+  audioReady();
+  dragging = true;
+  active.firing = true;
+  if(game) steerTo(e.clientX);
+  const t = now();
+  const interval = 1000/fireRate();
+  if(t - active.lastShot > interval*0.4) active.lastShot = t - interval;
+  shoot();
+}
+function pressMove(e){
+  if(!dragging || !game) return;
+  if(e && e.cancelable) e.preventDefault();
+  steerTo(e.clientX);
+}
+function pressEnd(e){
+  dragging = false;
+  active.firing = false;
+}
+cv.addEventListener('pointerdown', pressStart, {passive:false});
+window.addEventListener('pointermove', pressMove, {passive:false});
+window.addEventListener('pointerup', pressEnd, {passive:false});
+window.addEventListener('pointercancel', pressEnd, {passive:false});
+cv.addEventListener('contextmenu', e=>e.preventDefault());
+abilityBtn.addEventListener('pointerdown', e=>{ e.preventDefault(); e.stopPropagation(); useAbility(); });
+$('btnWeapons').addEventListener('click', ()=>openSheet('weapons'));
+$('btnLeaders').addEventListener('click', ()=>openSheet('leaders'));
+$('btnGift').addEventListener('click', ()=>openSheet('gift'));
+$('sheetClose').addEventListener('click', closeSheet);
+sheet.addEventListener('click', e=>{ if(e.target === sheet) closeSheet(); });
+btnSpin.addEventListener('click', doSpin);
+btnBoost.addEventListener('click', doBoost);
+$('campGift').addEventListener('click', ()=>{ openSheet('gift'); });
+$('campClose').addEventListener('click', closeCamp);
+$('campPlay').addEventListener('click', ()=>{ $('camp').classList.add('hidden'); startLevel(selectedLevel); });
+document.querySelectorAll('.campTabs button').forEach(b=>{
+  b.addEventListener('click', ()=>{ campTab = b.dataset.tab; renderCamp(); });
+});
+$('ldNext').addEventListener('click', ()=>{
+  levelDone.classList.add('hidden');
+  const next = state.level >= MAXLVL ? 1 : state.level + 1;
+  startLevel(next);
+});
+$('ldReplay').addEventListener('click', ()=>{ levelDone.classList.add('hidden'); startLevel(state.level); });
+$('ldCamp').addEventListener('click', openCamp);
+$('defRetry').addEventListener('click', ()=>{ levelFail.classList.add('hidden'); startLevel(state.level); });
+$('defMenu').addEventListener('click', openCamp);
+$('defCamp').addEventListener('click', openCamp);
+window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', ()=>{ setTimeout(resize, 260); });
+document.addEventListener('visibilitychange', ()=>{ lastT = performance.now(); });
+/* ================= audio ================= */
+let actx = null;
+function audioReady(){
+  if(actx) return;
+  try{ actx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ actx = null; }
+}
+function blip(freq, vol, type){
+  if(!actx) return;
+  try{
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.value = vol || 0.04;
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.09);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + 0.1);
+  }catch(e){}
+}
+/* ================= boot ================= */
+loadState();
+resize();
+startLevel(state.level);
+updateAbilityBtn();
+updateSideButtons();
+lastT = performance.now();
+requestAnimationFrame(loop);
+setTimeout(()=>showToast('اسحب يمين وشمال تختار البوابة — والمس لتضرب أسرع 🔫'), 700);
+</script>
+</body>
+</html>
