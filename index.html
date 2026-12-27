@@ -218,6 +218,14 @@ body:not(.ingame) #hud,body:not(.ingame) #bottomBar,body:not(.ingame) #sidecol,b
   display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 20px rgba(90,40,180,.45)}
 .castleTop{display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding:calc(env(safe-area-inset-top) + 10px) 10px 0}
+.buildStrip{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;width:100%}
+.buildStrip button{aspect-ratio:1;border-radius:10px;background:#24365a;border:1px solid rgba(255,255,255,.2);
+  font-size:17px;font-family:inherit;display:flex;align-items:center;justify-content:center}
+.buildStrip button.on{background:linear-gradient(180deg,#ffd166,#f0a52a);border-color:#fff3c4}
+.buildStrip button.locked{opacity:.4}
+.buildInfo{display:flex;align-items:center;gap:8px;width:100%;padding-top:6px;border-top:1px solid rgba(255,255,255,.12)}
+.biName{font-size:13px;font-weight:900;color:#ffd166;flex:1}
+.biSub{font-size:10.5px;color:#9fb4c7;flex:1;text-align:center}
 .castlePanel{width:100%;max-width:440px;margin:0 auto;background:linear-gradient(180deg,rgba(22,38,62,.97),rgba(10,20,34,.97));
   border:2px solid #4b8fd6;border-radius:20px 20px 0 0;padding:12px 12px calc(env(safe-area-inset-bottom) + 12px);
   display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -426,6 +434,12 @@ body:not(.ingame) #hud,body:not(.ingame) #bottomBar,body:not(.ingame) #sidecol,b
       <span>⏱ <b id="castleTimeTxt">0:00</b></span>
     </div>
     <button id="castleUp" class="upBtn">⬆ <span id="castleUpTxt">ترقية</span></button>
+    <div class="buildStrip" id="buildStrip"></div>
+    <div class="buildInfo">
+      <div class="biName" id="buildName">مخزن الخشب</div>
+      <div class="biSub" id="buildSub"></div>
+      <button id="buildBtn" class="upBtn">بناء</button>
+    </div>
   </div>
 </div>
 <div id="camp" class="overlay hidden">
@@ -551,6 +565,16 @@ const BOSSES = [
   {id:'b10', level:6, name:'الشيطان',       emoji:'😈', str:4.5, count:36},
   {id:'b11', level:0, name:'؟',             emoji:'?',  str:0,   count:0, soon:true}
 ];
+const BUILDINGS = [
+  {id:'wood',  emoji:'🪵', name:'مخزن الخشب',  unlock:1, coins:300, stone:60,  cap:1300, prod:{stone:2}},
+  {id:'stone', emoji:'🪨', name:'مخزن الحجر',  unlock:1, coins:350, stone:70,  cap:1200, prod:{stone:3}},
+  {id:'mine',  emoji:'⛏️', name:'منجم الحجر',  unlock:2, coins:600, stone:120, cap:0,    prod:{stone:5}},
+  {id:'farm',  emoji:'🌾', name:'مزرعة الذهب', unlock:2, coins:700, stone:140, cap:0,    prod:{coins:60}},
+  {id:'shop',  emoji:'🏪', name:'ورشة السلاح', unlock:3, coins:900, stone:180, cap:0,    prod:{coins:90}},
+  {id:'tower', emoji:'🏹', name:'برج الرماية', unlock:3, coins:1100,stone:220, cap:0,    prod:{coins:120}},
+  {id:'house', emoji:'🏠', name:'بيت القائد',  unlock:4, coins:1500,stone:300, cap:0,    prod:{coins:150}},
+  {id:'temple',emoji:'⛪', name:'المعبد',      unlock:5, coins:2200,stone:450, cap:0,    prod:{coins:200}}
+];
 const TEAM = {
   player: {body:'#2f6fd0', body2:'#1d4b95', head:'#f4c9a3', helmet:'#3b8ad9', gun:'#20272e'},
   enemy:  {body:'#d13b3b', body2:'#952222', head:'#f4c9a3', helmet:'#e05a4a', gun:'#20272e'},
@@ -567,7 +591,7 @@ function freshState(){
   return {coins:0, stone:0, gems:0, level:1, best:1, squadBest:0, weapons:w, leaders:l,
           curWeapon:'m4', curLeader:'l1', totalCoins:0, spinAt:0, boostAt:0, boostUntil:0,
           lang:'ar', startBonus:0, giftDay:1, giftAt:0,
-          castle:{level:1, upUntil:0},
+          castle:{level:1, upUntil:0, buildings:{}, lastTick:0},
           missions:{barrels:0, kills:0, levels:0}, missionsClaimed:{}, bossesBeaten:[]};
 }
 let state = freshState();
@@ -591,6 +615,8 @@ function loadState(){
     if(s.castle && typeof s.castle === 'object'){
       state.castle.level = Math.min(10, Math.max(1, Number(s.castle.level)||1));
       state.castle.upUntil = Number(s.castle.upUntil)||0;
+      state.castle.lastTick = Number(s.castle.lastTick)||0;
+      if(s.castle.buildings && typeof s.castle.buildings === 'object') state.castle.buildings = s.castle.buildings;
     }
     if(s.missions && typeof s.missions === 'object'){
       ['barrels','kills','levels'].forEach(k=>{ state.missions[k] = Math.max(0, Number(s.missions[k])||0); });
@@ -1533,7 +1559,8 @@ ar:{
  upgrade:'ترقية', unlock:'فتح', max:'ماكس', locked:'مقفول', dmg:'ضرر', rate:'طلقة/ثانية',
  cooldown:'كولداون', balance:'رصيدك', sec:'ث', hintStart:'اسحب يمين وشمال تختار البوابة — والمس لتضرب أسرع',
  giftHint:'هدية كل يوم — كمّل 7 أيام وخد القائد الحصري', castleLvl:'مستوى القلعة',
- castleBonus:'+{n} جندي في البداية', upgradeIn:'هتخلص بعد', upgrading:'جاري الترقية',
+ castleBonus:'+{n} جندي في البداية', capacity:'السعة', build:'بناء', built:'اتبنى', min:'دقيقة',
+ needCastle:'تحتاج القلعة مستوى {n}', upgradeIn:'هتخلص بعد', upgrading:'جاري الترقية',
  notEnough:'معاكش موارد كفاية', rankNote:'إحصائياتك على الجهاز ده', spin:'العجلة', boost:'×2',
  w1:'M4', w2:'AK-47', w3:'AWM قناص', w4:'ميني جن', w5:'مدفع ليزر',
  l1:'الجندي', l2:'الفارس الحديدي', l3:'الفايكنغ', l4:'الإسبرطي', l5:'زي التنين',
@@ -1566,7 +1593,8 @@ en:{
  upgrade:'Upgrade', unlock:'Unlock', max:'Max', locked:'Locked', dmg:'Damage', rate:'shots/sec',
  cooldown:'Cooldown', balance:'Your balance', sec:'s', hintStart:'Drag left and right to pick a gate — tap to fire faster',
  giftHint:'A prize every day — finish 7 days for the exclusive leader', castleLvl:'Castle level',
- castleBonus:'+{n} soldiers at the start', upgradeIn:'ready in', upgrading:'Upgrading',
+ castleBonus:'+{n} soldiers at the start', capacity:'Capacity', build:'Build', built:'Built', min:'min',
+ needCastle:'Needs castle level {n}', upgradeIn:'ready in', upgrading:'Upgrading',
  notEnough:'Not enough resources', rankNote:'Your stats on this device', spin:'Wheel', boost:'x2',
  w1:'M4', w2:'AK-47', w3:'AWM Sniper', w4:'Minigun', w5:'Laser cannon',
  l1:'The Soldier', l2:'Iron Knight', l3:'Viking', l4:'Spartan', l5:'Dragon Zee',
@@ -1599,7 +1627,8 @@ tr:{
  upgrade:'Yükselt', unlock:'Aç', max:'Maks', locked:'Kilitli', dmg:'Hasar', rate:'atış/sn',
  cooldown:'Bekleme', balance:'Bakiyen', sec:'sn', hintStart:'Sağa sola sürükle, kapıyı seç — dokun ve daha hızlı ateş et',
  giftHint:'Her gün ödül — 7 günü tamamla, özel komutanı al', castleLvl:'Kale seviyesi',
- castleBonus:'Başlangıçta +{n} asker', upgradeIn:'bitiş', upgrading:'Yükseltiliyor',
+ castleBonus:'Başlangıçta +{n} asker', capacity:'Kapasite', build:'İnşa et', built:'İnşa edildi', min:'dk',
+ needCastle:'Kale seviye {n} gerekli', upgradeIn:'bitiş', upgrading:'Yükseltiliyor',
  notEnough:'Yeterli kaynak yok', rankNote:'Bu cihazdaki istatistiklerin', spin:'Çark', boost:'x2',
  w1:'M4', w2:'AK-47', w3:'AWM Nişancı', w4:'Makineli', w5:'Lazer topu',
  l1:'Asker', l2:'Demir Şövalye', l3:'Viking', l4:'Spartalı', l5:'Dragon Zee',
@@ -1632,7 +1661,8 @@ fr:{
  upgrade:'Améliorer', unlock:'Débloquer', max:'Max', locked:'Verrouillé', dmg:'Dégâts', rate:'tirs/s',
  cooldown:'Recharge', balance:'Ton solde', sec:'s', hintStart:'Glisse à gauche et à droite pour choisir une porte — touche pour tirer plus vite',
  giftHint:'Un cadeau chaque jour — 7 jours pour le chef exclusif', castleLvl:'Niveau du château',
- castleBonus:'+{n} soldats au départ', upgradeIn:'prêt dans', upgrading:'Amélioration',
+ castleBonus:'+{n} soldats au départ', capacity:'Capacité', build:'Construire', built:'Construit', min:'min',
+ needCastle:'Château niveau {n} requis', upgradeIn:'prêt dans', upgrading:'Amélioration',
  notEnough:'Pas assez de ressources', rankNote:'Tes stats sur cet appareil', spin:'Roue', boost:'x2',
  w1:'M4', w2:'AK-47', w3:'AWM Sniper', w4:'Minigun', w5:'Canon laser',
  l1:'Le Soldat', l2:'Chevalier de fer', l3:'Viking', l4:'Spartiate', l5:'Dragon Zee',
@@ -1665,7 +1695,8 @@ ru:{
  upgrade:'Улучшить', unlock:'Открыть', max:'Макс', locked:'Закрыто', dmg:'Урон', rate:'выстр/с',
  cooldown:'Перезарядка', balance:'Твой баланс', sec:'с', hintStart:'Тяни влево-вправо, выбирай ворота — тапни для быстрой стрельбы',
  giftHint:'Подарок каждый день — 7 дней и эксклюзивный лидер', castleLvl:'Уровень замка',
- castleBonus:'+{n} бойцов на старте', upgradeIn:'готово через', upgrading:'Улучшается',
+ castleBonus:'+{n} бойцов на старте', capacity:'Вместимость', build:'Построить', built:'Построено', min:'мин',
+ needCastle:'Нужен замок уровня {n}', upgradeIn:'готово через', upgrading:'Улучшается',
  notEnough:'Не хватает ресурсов', rankNote:'Твоя статистика на этом устройстве', spin:'Колесо', boost:'x2',
  w1:'M4', w2:'AK-47', w3:'AWM Снайпер', w4:'Миниган', w5:'Лазерная пушка',
  l1:'Солдат', l2:'Железный рыцарь', l3:'Викинг', l4:'Спартанец', l5:'Дракон Зи',
@@ -1698,7 +1729,8 @@ zh:{
  upgrade:'升级', unlock:'解锁', max:'满级', locked:'未解锁', dmg:'伤害', rate:'发/秒',
  cooldown:'冷却', balance:'你的余额', sec:'秒', hintStart:'左右拖动选择大门，点击可以加快射击',
  giftHint:'每天一份奖励，连续7天得专属首领', castleLvl:'城堡等级',
- castleBonus:'开局 +{n} 名士兵', upgradeIn:'完成于', upgrading:'升级中',
+ castleBonus:'开局 +{n} 名士兵', capacity:'容量', build:'建造', built:'已建造', min:'分钟',
+ needCastle:'需要城堡等级 {n}', upgradeIn:'完成于', upgrading:'升级中',
  notEnough:'资源不足', rankNote:'本机战绩', spin:'转盘', boost:'×2',
  w1:'M4', w2:'AK-47', w3:'AWM 狙击枪', w4:'加特林', w5:'激光炮',
  l1:'士兵', l2:'铁骑士', l3:'维京人', l4:'斯巴达', l5:'龙子',
@@ -1796,7 +1828,65 @@ function renderCastle(){
   $('castleTimeTxt').textContent = lv >= 10 ? '—' : (up ? mmss(state.castle.upUntil - now()) : mmss(c.time*1000));
   $('castleUpTxt').textContent = lv >= 10 ? t('max') : (up ? t('upgrading') : t('upgrade'));
   $('castleUp').disabled = lv >= 10 || up || state.coins < c.coins || state.stone < c.stone;
+  const strip = $('buildStrip');
+  if(strip){
+    strip.innerHTML = '';
+    BUILDINGS.forEach(b=>{
+      const bl = bLevel(b.id);
+      const btn = document.createElement('button');
+      btn.textContent = b.emoji;
+      if(bl > 0) btn.classList.add('on');
+      if(lv < b.unlock) btn.classList.add('locked');
+      if(b.id === selectedBuild) btn.style.outline = '2px solid #fff';
+      btn.onclick = ()=>{ selectedBuild = b.id; renderCastle(); };
+      strip.appendChild(btn);
+    });
+  }
+  const sb = BUILDINGS.find(x=>x.id===selectedBuild);
+  if(sb){
+    const bl = bLevel(sb.id);
+    const bc = bCost(sb);
+    $('buildName').textContent = sb.name + (bl ? ' • ' + t('level') + ' ' + bl : '');
+    const capTxt = sb.cap ? (t('capacity') + ' ' + fmt(sb.cap*Math.max(1,bl))) : '';
+    const prodTxt = Object.keys(sb.prod).map(k=>('+' + sb.prod[k]*Math.max(1,bl) + (k==='coins'?' 💰':' 🪨') + '/' + t('min'))).join(' ');
+    $('buildSub').textContent = lv < sb.unlock ? t('needCastle', {n: sb.unlock}) : (capTxt ? capTxt + ' • ' + prodTxt : prodTxt);
+    const bb = $('buildBtn');
+    bb.textContent = lv < sb.unlock ? t('needCastle', {n: sb.unlock}) : ((bl ? t('upgrade') : t('build')) + ' ' + fmt(bc.coins) + '💰 ' + fmt(bc.stone) + '🪨');
+    bb.disabled = lv < sb.unlock || state.coins < bc.coins || state.stone < bc.stone;
+  }
   applyLangLabels();
+}
+let selectedBuild = 'wood';
+function bLevel(id){ return (state.castle.buildings && state.castle.buildings[id]) || 0; }
+function bCost(b){
+  const lv = bLevel(b.id);
+  return { coins: Math.round(b.coins * Math.pow(1.6, lv)), stone: Math.round(b.stone * Math.pow(1.6, lv)) };
+}
+function capacity(){
+  let cap = 0;
+  BUILDINGS.forEach(b=>{ if(b.cap) cap += b.cap * Math.max(0, bLevel(b.id)); });
+  return cap;
+}
+function production(){
+  const out = {coins:0, stone:0};
+  BUILDINGS.forEach(b=>{
+    const lv = bLevel(b.id);
+    if(!lv) return;
+    for(const k in b.prod) out[k] = (out[k]||0) + b.prod[k]*lv;
+  });
+  return out;
+}
+function buildSelected(){
+  const b = BUILDINGS.find(x=>x.id===selectedBuild);
+  if(!b) return;
+  if(state.castle.level < b.unlock){ showToast(t('needCastle', {n:b.unlock})); return; }
+  const c = bCost(b);
+  if(state.coins < c.coins || state.stone < c.stone){ showToast(t('notEnough')); return; }
+  state.coins -= c.coins; state.stone -= c.stone;
+  state.castle.buildings[b.id] = bLevel(b.id) + 1;
+  save(); updateHud(); renderCastle();
+  showToast(t('built') + ' ' + b.name);
+  blip(700, 0.06, 'triangle');
 }
 function upgradeCastle(){
   const lv = state.castle.level, c = castleCost();
@@ -1810,6 +1900,17 @@ function upgradeCastle(){
   blip(560, 0.06, 'triangle');
 }
 function tickCastle(){
+  const tt = now();
+  if(!state.castle.lastTick) state.castle.lastTick = tt;
+  let ticks = 0;
+  while(tt - state.castle.lastTick >= 60000 && ticks < 120){
+    state.castle.lastTick += 60000; ticks++;
+    const p = production();
+    state.coins += p.coins;
+    state.stone = Math.min(capacity() || state.stone + p.stone, state.stone + p.stone);
+    state.totalCoins += p.coins;
+  }
+  if(ticks > 0){ save(); updateHud(); if(screen === 'castle') renderCastle(); }
   if(state.castle.upUntil && now() >= state.castle.upUntil){
     state.castle.upUntil = 0;
     state.castle.level = Math.min(10, state.castle.level + 1);
@@ -2597,6 +2698,7 @@ $('winChest').addEventListener('click', openWinChest);
 /* castle */
 $('castleClose').addEventListener('click', ()=>{ setScreen('home'); });
 $('castleUp').addEventListener('click', ()=>{ upgradeCastle(); });
+$('buildBtn').addEventListener('click', buildSelected);
 /* camp */
 $('campClose').addEventListener('click', closeCamp);
 $('campPlay').addEventListener('click', ()=>{ closeCamp(); startGame(selectedLevel); });
