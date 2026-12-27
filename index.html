@@ -1052,7 +1052,7 @@ function hitEnemy(e, dmg, quiet){
   const kill = quiet ? amount : Math.max(1, Math.round(amount));
   e.count = Math.max(0, e.count - kill);
   e.hitT = 0.16;
-  if(!quiet) pop(e.x + rand(-0.15,0.15), e.z - game.camZ, '-' + kill, '#ff8f80', 15);
+  if(!quiet) pop(e.x + rand(-0.15,0.15), e.z - game.camZ, '-' + kill, '#ff8f80', 18);
   if(e.count <= 0){
     e.dead = true;
     const gain = addCoins(45 + (e.maxCount||e.count)*7 + (e.boss?250:0));
@@ -1072,7 +1072,7 @@ function applyGate(gate, panel){
   game.sq.count = after;
   const diff = after - before;
   const good = diff > 0;
-  pop(panel.x, gate.z - game.camZ, (good?'+':'') + diff, good?'#7ee787':'#ff6b5e', 26);
+  pop(panel.x, gate.z - game.camZ, (good?'+':'') + diff, good?'#7ee787':'#ff6b5e', 29);
   gate.passed = true;
   game.gatesPassed++;
   active.shake = Math.min(6, active.shake + (good?1:2));
@@ -1100,8 +1100,8 @@ function tickBattle(b){
   active.hurt = 1;
   active.shake = Math.min(10, active.shake + 2.4);
   e.hitT = 0.12;
-  pop(e.x, Math.max(1.5, e.z - game.camZ), '-' + dmgE, '#ffd166', 14);
-  pop(game.sq.x + 0.3, 4.6, '-' + dmgP, '#ff6b5e', 20);
+  pop(e.x, Math.max(1.5, e.z - game.camZ), '-' + dmgE, '#ffd166', 18);
+  pop(game.sq.x + 0.3, 4.6, '-' + dmgP, '#ff6b5e', 25);
   game.bullets.push({ z: squadZ(), x: game.sq.x, tx: e.x, tz: e.z, target: null, dmg: 0, dead:false });
   game.bullets.push({ z: e.z, x: e.x, tx: game.sq.x, tz: squadZ(), target: null, dmg: 0, dead:false, back:true });
   if(e.count <= 0){
@@ -1713,12 +1713,17 @@ function drawGate(e){
     rr(p.x-w/2, p.y-hh, w, hh, Math.min(8, w*0.12)); ctx.stroke();
     const label = gateLabel(pn.op, pn.v, game.sq.count);
     ctx.direction = 'ltr';
-    ctx.font = '900 ' + Math.max(10, Math.round(hh*0.42)) + 'px system-ui, Tahoma, sans-serif';
+    const fs = Math.max(12, Math.round(hh*0.44));
+    ctx.font = '900 ' + fs + 'px system-ui, Tahoma, sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.lineWidth = Math.max(2, hh*0.05); ctx.strokeStyle = 'rgba(0,0,0,.35)';
-    ctx.strokeText(label, p.x, p.y - hh*0.55);
+    const ly = p.y - hh*0.55;
+    const tw = ctx.measureText(label).width;
+    ctx.fillStyle = 'rgba(8,14,28,.74)';
+    rr(p.x - tw/2 - fs*0.42, ly - fs*0.66, tw + fs*0.84, fs*1.32, fs*0.38); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = Math.max(1, fs*0.07);
+    rr(p.x - tw/2 - fs*0.42, ly - fs*0.66, tw + fs*0.84, fs*1.32, fs*0.38); ctx.stroke();
     ctx.fillStyle = '#fff';
-    ctx.fillText(label, p.x, p.y - hh*0.55);
+    ctx.fillText(label, p.x, ly);
   });
 }
 function drawBarrel(e){
