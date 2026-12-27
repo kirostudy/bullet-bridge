@@ -67,6 +67,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b1622;color:#fff;
 .pips{display:flex;gap:2px;margin-top:5px}
 .pips i{flex:1;height:5px;border-radius:2px;background:rgba(255,255,255,.13)}
 .pips i.on{background:linear-gradient(90deg,#ffd166,#ff9f1c)}
+.gRow{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:6px 0 2px}
+.gCard2{background:linear-gradient(180deg,#1d3050,#101c2e);border:2px solid rgba(120,160,220,.45);
+  border-radius:14px;padding:8px 6px;text-align:center;display:flex;flex-direction:column;gap:3px;align-items:center}
+.gCard2 .gi{font-size:22px;line-height:1}
+.gCard2 .gn{font-size:10.5px;font-weight:800;color:#cfe0ee}
+.gCard2 .gv{font-size:10.5px;font-weight:900;color:#ffd166}
+.gCard2 .act{width:100%;min-width:0;margin-top:2px;padding:6px 2px;font-size:10px}
 .item .act{flex:0 0 auto;background:linear-gradient(180deg,#ffd166,#f0a52a);color:#20160a;border:none;
   border-radius:11px;padding:8px 10px;font-size:11.5px;font-weight:800;font-family:inherit;min-width:80px}
 .item .act[disabled]{background:#2b3a49;color:#7d8fa0}
@@ -287,8 +294,22 @@ body:not(.ingame) #hud,body:not(.ingame) #bottomBar,body:not(.ingame) #sidecol,b
 #confetti i{position:absolute;top:-20px;width:7px;height:12px;border-radius:2px;opacity:.95;
   animation:fall linear infinite}
 @keyframes fall{0%{transform:translateY(-30px) rotate(0)}100%{transform:translateY(110vh) rotate(540deg)}}
-.winInner{position:relative;z-index:2;width:100%;max-width:360px;display:flex;flex-direction:column;
-  align-items:center;gap:8px;text-align:center}
+
+.winPanel{position:relative;z-index:2;width:100%;max-width:340px;background:linear-gradient(180deg,rgba(24,44,78,.97),rgba(12,22,40,.97));
+  border:2px solid #4b8fd6;border-radius:22px;padding:16px 14px 12px;text-align:center;
+  box-shadow:0 18px 50px rgba(0,0,0,.65)}
+.winStars{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 10px}
+.winStars span{font-size:30px;color:#ffd166;text-shadow:0 3px 0 #a86b00;opacity:.55}
+.winStars span.big{font-size:44px;opacity:1}
+.winStars span.on{opacity:1}
+.winRewards{display:flex;justify-content:center;gap:14px;margin:8px 0 12px}
+.winRewards div{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:900;color:#ffd166}
+.winRewards i{font-style:normal;font-size:17px}
+.winBtns{display:flex;gap:10px;margin-top:10px}
+.winBtns button{flex:1;padding:13px;border-radius:999px;font-size:16px;font-weight:900;color:#fff;font-family:inherit}
+.winBlue{background:linear-gradient(180deg,#3f8ce8,#1f5fb0);border:2px solid #7db8ff}
+.winGreen{background:linear-gradient(180deg,#4fc46a,#1f8f42);border:2px solid #8bf0a4}
+
 .winTitle{font-size:34px;font-weight:900;color:#ffd166;text-shadow:0 3px 0 #a86b00,0 0 22px rgba(255,209,102,.6)}
 .winCoin{width:118px;height:118px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(circle at 35% 30%,#a5b4fc,#6d28d9 70%);
@@ -351,16 +372,22 @@ body:not(.ingame) #hud,body:not(.ingame) #bottomBar,body:not(.ingame) #sidecol,b
 <div id="levelDone" class="overlay hidden winOverlay">
   <div class="winRays"></div>
   <div id="confetti"></div>
-  <div class="winInner">
-    <div class="winTitle" id="ldTitle">أحسنت!</div>
-    <div class="winCoin"><span id="winCoinEmoji">🪙</span></div>
-    <div class="ribbon"><span id="ldCoins">+40</span></div>
+  <div class="winPanel">
+    <div class="winTitle" id="ldTitle">انتصار!</div>
+    <div class="winStars" id="winStars"><span>★</span><span class="big">★</span><span>★</span></div>
+    <div class="winRewards">
+      <div><i>🏅</i><b id="ldMedals">+0</b></div>
+      <div><i>💰</i><b id="ldCoins">+0</b></div>
+      <div><i>🪨</i><b id="ldStone">+0</b></div>
+    </div>
     <button class="chest" id="winChest"><span id="winChestIco">🎁</span><b>?</b></button>
     <div class="chestHint" id="winChestHint">افتح الصندوق وخد البونص</div>
-    <button class="winGo" id="ldNext">متابعة</button>
-    <div class="winSub" id="ldSub"></div>
+    <div class="winBtns">
+      <button id="ldCamp" class="winBlue">القائمة</button>
+      <button id="ldNext" class="winGreen">التالي</button>
+    </div>
     <button class="winGhost" id="ldReplay">أعد نفس المستوى</button>
-    <button class="winGhost" id="ldCamp">المعسكر</button>
+    <div class="winSub" id="ldSub"></div>
   </div>
 </div>
 <div id="levelFail" class="overlay hidden">
@@ -534,11 +561,11 @@ body:not(.ingame) #hud,body:not(.ingame) #bottomBar,body:not(.ingame) #sidecol,b
 /* ================= constants ================= */
 const MAXLVL = 50, MAXWLVL = 10;
 const WEAPONS = [
-  {id:'m4',    name:'M4',        emoji:'🔫', unlock:0,     dmg:1,  dmgUp:0.9,  rate:3.4, rateUp:0.34, upCost:140},
-  {id:'ak',    name:'AK-47',     emoji:'🪖', unlock:800,   dmg:2,  dmgUp:1.4,  rate:4.2, rateUp:0.40, upCost:400},
-  {id:'awm',   name:'AWM قناص',  emoji:'🎯', unlock:3200,  dmg:7,  dmgUp:4.6,  rate:1.5, rateUp:0.14, upCost:950},
-  {id:'mini',  name:'ميني جن',   emoji:'⚙️', unlock:7500,  dmg:3,  dmgUp:2.2,  rate:6.5, rateUp:0.50, upCost:1600},
-  {id:'laser', name:'مدفع ليزر', emoji:'⚡', unlock:18000, dmg:11, dmgUp:8.0,  rate:2.4, rateUp:0.22, upCost:3400}
+  {id:'m4',    name:'P1911',     emoji:'🔫', unlock:0,     dmg:1,  dmgUp:0.9,  rate:3.4, rateUp:0.34, upCost:140},
+  {id:'ak',    name:'UMP45',     emoji:'🪖', unlock:800,   dmg:2,  dmgUp:1.4,  rate:4.2, rateUp:0.40, upCost:400},
+  {id:'awm',   name:'M416',      emoji:'🎯', unlock:3200,  dmg:7,  dmgUp:4.6,  rate:1.5, rateUp:0.14, upCost:950},
+  {id:'mini',  name:'AKM',       emoji:'⚙️', unlock:7500,  dmg:3,  dmgUp:2.2,  rate:6.5, rateUp:0.50, upCost:1600},
+  {id:'laser', name:'RPG-7',     emoji:'⚡', unlock:18000, dmg:11, dmgUp:8.0,  rate:2.4, rateUp:0.22, upCost:3400}
 ];
 const LEADERS = [
   {id:'l1', name:'الجندي', emoji:'🪖', unlockLevel:1,  power:3.0, health:10, kind:'revive',
@@ -592,7 +619,8 @@ function freshState(){
           curWeapon:'m4', curLeader:'l1', totalCoins:0, spinAt:0, boostAt:0, boostUntil:0,
           lang:'ar', startBonus:0, giftDay:1, giftAt:0,
           castle:{level:1, upUntil:0, buildings:{}, lastTick:0},
-          missions:{barrels:0, kills:0, levels:0}, missionsClaimed:{}, bossesBeaten:[]};
+          missions:{barrels:0, kills:0, levels:0}, missionsClaimed:{}, bossesBeaten:[],
+          globals:{power:0, start:0, coins:0}};
 }
 let state = freshState();
 function loadState(){
@@ -623,6 +651,9 @@ function loadState(){
     }
     if(s.missionsClaimed && typeof s.missionsClaimed === 'object') state.missionsClaimed = s.missionsClaimed;
     if(Array.isArray(s.bossesBeaten)) state.bossesBeaten = s.bossesBeaten.filter(x=>typeof x === 'string');
+    if(s.globals && typeof s.globals === 'object'){
+      ['power','start','coins'].forEach(k=>{ state.globals[k] = Math.max(0, Math.min(20, Number(s.globals[k])||0)); });
+    }
     state.spinAt = Number(s.spinAt)||0;
     state.boostAt = Number(s.boostAt)||0;
     state.boostUntil = Number(s.boostUntil)||0;
@@ -681,12 +712,16 @@ function lerp(a,b,t){ return a + (b-a)*t; }
 function wDef(id){ return WEAPONS.find(w=>w.id===id) || WEAPONS[0]; }
 function lDef(id){ return LEADERS.find(l=>l.id===id) || LEADERS[0]; }
 function weaponLevel(id){ return (state.weapons[id] && state.weapons[id].lvl) || 1; }
-function baseDamage(){ const d = wDef(state.curWeapon); return d.dmg + d.dmgUp*(weaponLevel(d.id)-1); }
+function baseDamage(){
+  const d = wDef(state.curWeapon);
+  const g = 1 + (state.globals.power||0)*0.10;
+  return (d.dmg + d.dmgUp*(weaponLevel(d.id)-1)) * g;
+}
 function baseRate(){ const d = wDef(state.curWeapon); return d.rate + d.rateUp*(weaponLevel(d.id)-1); }
 function upgradeCost(id){ const d = wDef(id); return Math.round(d.upCost * Math.pow(1.5, weaponLevel(id)-1)); }
 function now(){ return performance.now(); }
 function coinMult(){
-  let m = 1;
+  let m = 1 + (state.globals.coins||0)*0.10;
   if(active.coinUntil > now()) m *= lDef(state.curLeader).kind==='coin' ? lDef(state.curLeader).mult : 1;
   if(state.boostUntil > now()) m *= 2;
   return m;
@@ -1011,13 +1046,20 @@ function completeLevel(){
   save(); updateHud();
   setTimeout(()=>{
     const total = active.levelCoins + bonus;
-    $('ldTitle').textContent = '🎉 ' + t('levelDone');
+    const stars = Math.min(3, 1 + (game.sq.count >= 10 ? 1 : 0) + (game.chestFound ? 1 : 0));
+    const medals = stars * 12;
+    const stoneGain = 6 + Math.floor(state.level/2);
+    $('ldTitle').textContent = t('win');
+    const starEls = $('winStars').children;
+    for(let i=0;i<3;i++) starEls[i].className = (i < stars ? 'on' : '') + (i===1 ? ' big' : '');
+    $('ldMedals').textContent = '+' + medals;
     $('ldCoins').textContent = '+' + fmt(total);
+    $('ldStone').textContent = '+' + stoneGain;
     $('ldSub').textContent = t('stage') + ' ' + state.level + ' • ' + t('squadLeft') + ' ' +
       Math.max(0, Math.round(game.sq.count)) + ' ' + t('soldier');
-    $('ldNext').textContent = state.level >= MAXLVL ? t('start') : t('nextLevel');
+    $('ldNext').textContent = state.level >= MAXLVL ? t('start') : t('next');
+    $('ldCamp').textContent = t('list');
     $('ldReplay').textContent = t('replay');
-    $('ldCamp').textContent = t('camp');
     const chest = $('winChest');
     chest.className = 'chest' + (game.chestFound ? '' : ' locked') + (game.chestOpened ? ' opened' : '');
     $('winChestIco').textContent = game.chestOpened ? '✅' : '🎁';
@@ -1550,7 +1592,7 @@ ar:{
  camp:'المعسكر', weapons:'الأسلحة', leaders:'القادة', levels:'المستويات', castle:'القلعة',
  gift:'الهدية', missions:'المهام', language:'اللغة', dailyGift:'جائزة اليوم', takeGift:'خذ الجائزة',
  claimIn:'بعد', day:'يوم', exclusive:'حصري', defeat:'Defeat', menu:'القائمة', retry:'إعادة',
- nextLevel:'المستوى التالي', replay:'أعد نفس المستوى', levelDone:'أكملت المستوى',
+ nextLevel:'المستوى التالي', replay:'أعد نفس المستوى', levelDone:'أكملت المستوى', win:'انتصار!', next:'التالي', list:'القائمة',
  levelDoneSub:'الجسر خلص — يلا للمستوى اللي بعده', levelCoins:'عملات المستوى',
  finishBonus:'مكافأة الإنهاء', squadLeft:'الفريق الباقي', soldier:'جندي', bestSquad:'أفضل فريق',
  totalEarned:'إجمالي اللي كسبته', selectHint:'اختار المستوى اللي عايز تلعبه',
@@ -1560,9 +1602,10 @@ ar:{
  cooldown:'كولداون', balance:'رصيدك', sec:'ث', hintStart:'اسحب يمين وشمال تختار البوابة — والمس لتضرب أسرع',
  giftHint:'هدية كل يوم — كمّل 7 أيام وخد القائد الحصري', castleLvl:'مستوى القلعة',
  castleBonus:'+{n} جندي في البداية', capacity:'السعة', build:'بناء', built:'اتبنى', min:'دقيقة',
- needCastle:'تحتاج القلعة مستوى {n}', upgradeIn:'هتخلص بعد', upgrading:'جاري الترقية',
+ needCastle:'تحتاج القلعة مستوى {n}', gPower:'قوة الطلقة', gStart:'جنود البداية', gCoins:'عملات أكثر',
+ wsHint:'كل ترقية تجعل السلاح يطلق أسرع', upgradeIn:'هتخلص بعد', upgrading:'جاري الترقية',
  notEnough:'معاكش موارد كفاية', rankNote:'إحصائياتك على الجهاز ده', spin:'العجلة', boost:'×2',
- w1:'M4', w2:'AK-47', w3:'AWM قناص', w4:'ميني جن', w5:'مدفع ليزر',
+ w1:'P1911', w2:'UMP45', w3:'M416', w4:'AKM', w5:'RPG-7',
  l1:'الجندي', l2:'الفارس الحديدي', l3:'الفايكنغ', l4:'الإسبرطي', l5:'زي التنين',
  d1:'العودة: إذا سقط جيشك عاد 60% منه، مرة في المرحلة', d2:'درع: خسائر الجيش تنقص 40% لمدة 8 ثواني',
  d3:'غضب: قوة النيران ×2 لمدة 8 ثواني', d4:'رمح: يقضي على نص أقرب فرقة عدو',
@@ -1584,7 +1627,7 @@ en:{
  camp:'Camp', weapons:'Weapons', leaders:'Leaders', levels:'Levels', castle:'Castle',
  gift:'Gift', missions:'Missions', language:'Language', dailyGift:"Today's prize", takeGift:'Take the prize',
  claimIn:'in', day:'Day', exclusive:'EXCLUSIVE', defeat:'Defeat', menu:'Menu', retry:'Retry',
- nextLevel:'Next level', replay:'Replay this level', levelDone:'Level complete',
+ nextLevel:'Next level', replay:'Replay this level', levelDone:'Level complete', win:'Victory!', next:'Next', list:'Menu',
  levelDoneSub:'Bridge cleared — on to the next one', levelCoins:'Level coins',
  finishBonus:'Finish bonus', squadLeft:'Squad left', soldier:'soldiers', bestSquad:'Best squad',
  totalEarned:'Total earned', selectHint:'Pick the level you want to play',
@@ -1594,9 +1637,10 @@ en:{
  cooldown:'Cooldown', balance:'Your balance', sec:'s', hintStart:'Drag left and right to pick a gate — tap to fire faster',
  giftHint:'A prize every day — finish 7 days for the exclusive leader', castleLvl:'Castle level',
  castleBonus:'+{n} soldiers at the start', capacity:'Capacity', build:'Build', built:'Built', min:'min',
- needCastle:'Needs castle level {n}', upgradeIn:'ready in', upgrading:'Upgrading',
+ needCastle:'Needs castle level {n}', gPower:'Bullet power', gStart:'Starting squad', gCoins:'More coins',
+ wsHint:'Every upgrade makes the weapon fire faster', upgradeIn:'ready in', upgrading:'Upgrading',
  notEnough:'Not enough resources', rankNote:'Your stats on this device', spin:'Wheel', boost:'x2',
- w1:'M4', w2:'AK-47', w3:'AWM Sniper', w4:'Minigun', w5:'Laser cannon',
+ w1:'P1911', w2:'UMP45', w3:'AWM Sniper', w4:'Minigun', w5:'Laser cannon',
  l1:'The Soldier', l2:'Iron Knight', l3:'Viking', l4:'Spartan', l5:'Dragon Zee',
  d1:'Return: if your army falls, 60% comes back once per level', d2:'Shield: army losses cut by 40% for 8s',
  d3:'Rage: fire power x2 for 8s', d4:'Spear: wipes half of the nearest enemy squad',
@@ -1618,7 +1662,7 @@ tr:{
  camp:'Kamp', weapons:'Silahlar', leaders:'Komutanlar', levels:'Bölümler', castle:'Kale',
  gift:'Ödül', missions:'Görevler', language:'Dil', dailyGift:'Günün ödülü', takeGift:'Ödülü al',
  claimIn:'kaldı', day:'Gün', exclusive:'ÖZEL', defeat:'Defeat', menu:'Menü', retry:'Tekrar',
- nextLevel:'Sonraki bölüm', replay:'Bölümü tekrar oyna', levelDone:'Bölüm bitti',
+ nextLevel:'Sonraki bölüm', replay:'Bölümü tekrar oyna', levelDone:'Bölüm bitti', win:'Zafer!', next:'Sonraki', list:'Menü',
  levelDoneSub:'Köprü temiz — sıradaki bölüme', levelCoins:'Bölüm altını',
  finishBonus:'Bitiş bonusu', squadLeft:'Kalan ordu', soldier:'asker', bestSquad:'En iyi ordu',
  totalEarned:'Toplam kazanç', selectHint:'Oynamak istediğin bölümü seç',
@@ -1628,9 +1672,10 @@ tr:{
  cooldown:'Bekleme', balance:'Bakiyen', sec:'sn', hintStart:'Sağa sola sürükle, kapıyı seç — dokun ve daha hızlı ateş et',
  giftHint:'Her gün ödül — 7 günü tamamla, özel komutanı al', castleLvl:'Kale seviyesi',
  castleBonus:'Başlangıçta +{n} asker', capacity:'Kapasite', build:'İnşa et', built:'İnşa edildi', min:'dk',
- needCastle:'Kale seviye {n} gerekli', upgradeIn:'bitiş', upgrading:'Yükseltiliyor',
+ needCastle:'Kale seviye {n} gerekli', gPower:'Mermi gücü', gStart:'Başlangıç askeri', gCoins:'Daha çok altın',
+ wsHint:'Her yükseltme silahı daha hızlı ateşletir', upgradeIn:'bitiş', upgrading:'Yükseltiliyor',
  notEnough:'Yeterli kaynak yok', rankNote:'Bu cihazdaki istatistiklerin', spin:'Çark', boost:'x2',
- w1:'M4', w2:'AK-47', w3:'AWM Nişancı', w4:'Makineli', w5:'Lazer topu',
+ w1:'P1911', w2:'UMP45', w3:'AWM Nişancı', w4:'Makineli', w5:'Lazer topu',
  l1:'Asker', l2:'Demir Şövalye', l3:'Viking', l4:'Spartalı', l5:'Dragon Zee',
  d1:'Dönüş: ordun düşerse %60 geri gelir, bölümde bir kez', d2:'Kalkan: ordu kaybı %40 azalır, 8 sn',
  d3:'Öfke: ateş gücü x2, 8 sn', d4:'Mızrak: en yakın düşman grubunun yarısını yok eder',
@@ -1652,7 +1697,7 @@ fr:{
  camp:'Camp', weapons:'Armes', leaders:'Chefs', levels:'Niveaux', castle:'Château',
  gift:'Cadeau', missions:'Missions', language:'Langue', dailyGift:'Prix du jour', takeGift:'Prendre le prix',
  claimIn:'dans', day:'Jour', exclusive:'EXCLUSIF', defeat:'Defeat', menu:'Menu', retry:'Rejouer',
- nextLevel:'Niveau suivant', replay:'Rejouer ce niveau', levelDone:'Niveau terminé',
+ nextLevel:'Niveau suivant', replay:'Rejouer ce niveau', levelDone:'Niveau terminé', win:'Victoire !', next:'Suivant', list:'Menu',
  levelDoneSub:'Pont nettoyé — au suivant', levelCoins:'Pièces du niveau',
  finishBonus:'Bonus de fin', squadLeft:'Escouade restante', soldier:'soldats', bestSquad:'Meilleure escouade',
  totalEarned:'Total gagné', selectHint:'Choisis le niveau à jouer',
@@ -1662,9 +1707,10 @@ fr:{
  cooldown:'Recharge', balance:'Ton solde', sec:'s', hintStart:'Glisse à gauche et à droite pour choisir une porte — touche pour tirer plus vite',
  giftHint:'Un cadeau chaque jour — 7 jours pour le chef exclusif', castleLvl:'Niveau du château',
  castleBonus:'+{n} soldats au départ', capacity:'Capacité', build:'Construire', built:'Construit', min:'min',
- needCastle:'Château niveau {n} requis', upgradeIn:'prêt dans', upgrading:'Amélioration',
+ needCastle:'Château niveau {n} requis', gPower:'Puissance balle', gStart:'Escouade de départ', gCoins:'Plus de pièces',
+ wsHint:'Chaque amélioration fait tirer plus vite', upgradeIn:'prêt dans', upgrading:'Amélioration',
  notEnough:'Pas assez de ressources', rankNote:'Tes stats sur cet appareil', spin:'Roue', boost:'x2',
- w1:'M4', w2:'AK-47', w3:'AWM Sniper', w4:'Minigun', w5:'Canon laser',
+ w1:'P1911', w2:'UMP45', w3:'AWM Sniper', w4:'Minigun', w5:'Canon laser',
  l1:'Le Soldat', l2:'Chevalier de fer', l3:'Viking', l4:'Spartiate', l5:'Dragon Zee',
  d1:'Retour : si ton armée tombe, 60% revient une fois par niveau', d2:'Bouclier : pertes réduites de 40% pendant 8s',
  d3:'Rage : puissance de feu x2 pendant 8s', d4:'Lance : élimine la moitié de l’escouade ennemie la plus proche',
@@ -1686,7 +1732,7 @@ ru:{
  camp:'Лагерь', weapons:'Оружие', leaders:'Лидеры', levels:'Уровни', castle:'Замок',
  gift:'Подарок', missions:'Задания', language:'Язык', dailyGift:'Приз дня', takeGift:'Забрать приз',
  claimIn:'через', day:'День', exclusive:'ЭКСКЛЮЗИВ', defeat:'Defeat', menu:'Меню', retry:'Ещё раз',
- nextLevel:'Следующий уровень', replay:'Пройти снова', levelDone:'Уровень пройден',
+ nextLevel:'Следующий уровень', replay:'Пройти снова', levelDone:'Уровень пройден', win:'Победа!', next:'Далее', list:'Меню',
  levelDoneSub:'Мост чист — вперёд дальше', levelCoins:'Монеты уровня',
  finishBonus:'Бонус за финиш', squadLeft:'Осталось бойцов', soldier:'бойцов', bestSquad:'Лучший отряд',
  totalEarned:'Всего заработано', selectHint:'Выбери уровень для игры',
@@ -1696,9 +1742,10 @@ ru:{
  cooldown:'Перезарядка', balance:'Твой баланс', sec:'с', hintStart:'Тяни влево-вправо, выбирай ворота — тапни для быстрой стрельбы',
  giftHint:'Подарок каждый день — 7 дней и эксклюзивный лидер', castleLvl:'Уровень замка',
  castleBonus:'+{n} бойцов на старте', capacity:'Вместимость', build:'Построить', built:'Построено', min:'мин',
- needCastle:'Нужен замок уровня {n}', upgradeIn:'готово через', upgrading:'Улучшается',
+ needCastle:'Нужен замок уровня {n}', gPower:'Сила пули', gStart:'Стартовый отряд', gCoins:'Больше монет',
+ wsHint:'Каждое улучшение ускоряет стрельбу', upgradeIn:'готово через', upgrading:'Улучшается',
  notEnough:'Не хватает ресурсов', rankNote:'Твоя статистика на этом устройстве', spin:'Колесо', boost:'x2',
- w1:'M4', w2:'AK-47', w3:'AWM Снайпер', w4:'Миниган', w5:'Лазерная пушка',
+ w1:'P1911', w2:'UMP45', w3:'AWM Снайпер', w4:'Миниган', w5:'Лазерная пушка',
  l1:'Солдат', l2:'Железный рыцарь', l3:'Викинг', l4:'Спартанец', l5:'Дракон Зи',
  d1:'Возврат: если армия пала, 60% вернётся один раз за уровень', d2:'Щит: потери армии меньше на 40% на 8с',
  d3:'Ярость: сила огня x2 на 8с', d4:'Копьё: уничтожает половину ближайшего отряда',
@@ -1720,7 +1767,7 @@ zh:{
  camp:'营地', weapons:'武器', leaders:'首领', levels:'关卡', castle:'城堡',
  gift:'奖励', missions:'任务', language:'语言', dailyGift:'今日奖励', takeGift:'领取奖励',
  claimIn:'剩余', day:'第', exclusive:'专属', defeat:'Defeat', menu:'菜单', retry:'重试',
- nextLevel:'下一关', replay:'重玩本关', levelDone:'通关',
+ nextLevel:'下一关', replay:'重玩本关', levelDone:'通关', win:'胜利！', next:'下一个', list:'菜单',
  levelDoneSub:'桥面清空，继续前进', levelCoins:'本关金币',
  finishBonus:'通关奖励', squadLeft:'剩余士兵', soldier:'名士兵', bestSquad:'最佳小队',
  totalEarned:'总收益', selectHint:'选择要玩的关卡',
@@ -1730,9 +1777,10 @@ zh:{
  cooldown:'冷却', balance:'你的余额', sec:'秒', hintStart:'左右拖动选择大门，点击可以加快射击',
  giftHint:'每天一份奖励，连续7天得专属首领', castleLvl:'城堡等级',
  castleBonus:'开局 +{n} 名士兵', capacity:'容量', build:'建造', built:'已建造', min:'分钟',
- needCastle:'需要城堡等级 {n}', upgradeIn:'完成于', upgrading:'升级中',
+ needCastle:'需要城堡等级 {n}', gPower:'子弹威力', gStart:'开局士兵', gCoins:'更多金币',
+ wsHint:'每次升级都会让武器射得更快', upgradeIn:'完成于', upgrading:'升级中',
  notEnough:'资源不足', rankNote:'本机战绩', spin:'转盘', boost:'×2',
- w1:'M4', w2:'AK-47', w3:'AWM 狙击枪', w4:'加特林', w5:'激光炮',
+ w1:'P1911', w2:'UMP45', w3:'AWM 狙击枪', w4:'加特林', w5:'激光炮',
  l1:'士兵', l2:'铁骑士', l3:'维京人', l4:'斯巴达', l5:'龙子',
  d1:'回归：全军覆没时恢复60%，每关一次', d2:'护盾：士兵损失减少40%，持续8秒',
  d3:'狂怒：火力×2，持续8秒', d4:'长矛：消灭最近的敌军一半',
@@ -1772,7 +1820,7 @@ function leaderHealthBonus(){
 }
 function castleBonus(){ return Math.max(0, (state.castle.level - 1) * 2); }
 function startSquad(){
-  return 5 + (state.startBonus||0) + leaderHealthBonus() + castleBonus();
+  return 5 + (state.startBonus||0) + (state.globals.start||0) + leaderHealthBonus() + castleBonus();
 }
 function castleCost(){
   const lv = state.castle.level;
@@ -1977,9 +2025,40 @@ function renderWeapons(host){
     item.appendChild(btn);
     host.appendChild(item);
   });
+  const row = document.createElement('div');
+  row.className = 'gRow';
+  const G = [
+    {k:'power', ico:'💥', label:t('gPower'),  now:(state.globals.power||0)*10,  step:10, suffix:'%'},
+    {k:'start', ico:'🪖', label:t('gStart'),  now:(state.globals.start||0),     step:1,  suffix:''},
+    {k:'coins', ico:'💰', label:t('gCoins'),  now:(state.globals.coins||0)*10,  step:10, suffix:'%'}
+  ];
+  G.forEach(g=>{
+    const lvl = state.globals[g.k]||0;
+    const cost = Math.round(500 * Math.pow(1.7, lvl));
+    const card = document.createElement('div');
+    card.className = 'gCard2';
+    card.innerHTML =
+      '<div class="gi">' + g.ico + '</div>' +
+      '<div class="gn">' + g.label + '</div>' +
+      '<div class="gv">+' + g.now + g.suffix + ' (+' + g.step + g.suffix + ')</div>' +
+      '<div class="pips">' + pipsHtml(Math.min(MAXWLVL, lvl)) + '</div>';
+    const btn = document.createElement('button');
+    btn.className = 'act';
+    btn.textContent = lvl >= 20 ? t('max') : (t('upgrade') + ' ' + fmt(cost));
+    btn.disabled = lvl >= 20 || state.coins < cost;
+    btn.onclick = ()=>{
+      if(lvl >= 20 || state.coins < cost) return;
+      state.coins -= cost; state.globals[g.k] = lvl + 1;
+      save(); updateHud(); renderWeapons(uiHost); blip(780,0.06,'triangle');
+      showToast(t('upgradeDone'));
+    };
+    card.appendChild(btn);
+    row.appendChild(card);
+  });
+  host.appendChild(row);
   const foot = document.createElement('div');
   foot.style.cssText = 'font-size:11.5px;color:#8ea3b6;text-align:center;padding:6px 0 2px';
-  foot.textContent = t('balance') + ': ' + fmt(state.coins) + ' 💰';
+  foot.textContent = t('balance') + ': ' + fmt(state.coins) + ' 💰 • ' + t('wsHint');
   host.appendChild(foot);
 }
 function renderLeaders(host){
