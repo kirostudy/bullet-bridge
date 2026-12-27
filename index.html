@@ -239,8 +239,75 @@ body:not(.ingame) #hud,body:not(.ingame) #bottomBar,body:not(.ingame) #sidecol,b
   background:rgba(255,255,255,.06);color:#cfe0ee;font-family:inherit;font-weight:800;font-size:11px}
 .campTabs button.on{background:linear-gradient(180deg,#ffd166,#f0a52a);color:#1b1207;border-color:#ffd166}
 .campBody{flex:1;overflow:auto;padding:0 2px}
+.spinPanelBox{max-width:460px}
+.spinWrap{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.wheelCol{flex:0 0 auto}
+#wheelCv{width:min(52vw,230px);height:min(52vw,230px)}
+.mysteryCol{flex:1;min-width:130px;background:linear-gradient(180deg,#8b5cf6,#5b21b6);
+  border:2px solid #ffd166;border-radius:14px;padding:8px 6px;text-align:center}
+.mysteryTitle{font-size:12px;font-weight:900;color:#ffd166;margin-bottom:6px}
+.mysteryChest{position:relative;display:inline-flex;flex-direction:column;align-items:center;
+  font-size:34px;line-height:1}
+.mysteryChest b{font-size:22px;color:#ffd166;margin-top:-26px}
+.mysteryRow{font-size:16px;letter-spacing:2px;margin-top:6px;filter:brightness(0) invert(.85)}
+.mysteryCap{font-size:9.5px;color:#f3e8ff;margin-top:4px}
+.spinClock{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;
+  background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.25);border-radius:999px;
+  padding:8px 14px;font-size:18px;font-weight:900;color:#fff}
+.spinHint{font-size:11.5px;color:#9fb4c7;text-align:center;margin-top:6px}
+.bossGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.bossCard{position:relative;border-radius:12px;background:linear-gradient(180deg,#243a5c,#141f33);
+  border:2px solid rgba(120,160,220,.35);padding:6px 3px;text-align:center;min-height:78px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bossCard .bico{font-size:26px;line-height:1;filter:brightness(0)}
+.bossCard.beat{background:linear-gradient(180deg,#3a2c66,#221545);border-color:#b48cff}
+.bossCard.beat .bico{filter:none}
+.bossCard .blvl{font-size:9.5px;font-weight:800;color:#9fb4c7}
+.bossCard .bname{font-size:9.5px;font-weight:800;color:#ffd166}
+.bossCard.soon{background:linear-gradient(180deg,#6d28d9,#4c1d95);border-color:#c4b5fd}
+.bossCard.soon .bico{filter:none;color:#fff;font-size:30px;font-weight:900}
+.bossHint{font-size:11.5px;color:#9fb4c7;text-align:center;padding:8px 2px 2px}
 .primaryBtn{width:100%;margin-top:10px;padding:13px;border-radius:14px;border:none;font-size:16px;
   font-weight:900;font-family:inherit;color:#1b1207;background:linear-gradient(180deg,#ffd166,#f0a52a)}
+
+.winOverlay{overflow:hidden}
+.winRays{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg,
+  rgba(255,226,120,.22) 0deg 7deg, rgba(255,226,120,0) 7deg 16deg);
+  animation:spinRays 18s linear infinite}
+@keyframes spinRays{to{transform:rotate(360deg)}}
+#confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#confetti i{position:absolute;top:-20px;width:7px;height:12px;border-radius:2px;opacity:.95;
+  animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0)}100%{transform:translateY(110vh) rotate(540deg)}}
+.winInner{position:relative;z-index:2;width:100%;max-width:360px;display:flex;flex-direction:column;
+  align-items:center;gap:8px;text-align:center}
+.winTitle{font-size:34px;font-weight:900;color:#ffd166;text-shadow:0 3px 0 #a86b00,0 0 22px rgba(255,209,102,.6)}
+.winCoin{width:118px;height:118px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#a5b4fc,#6d28d9 70%);
+  border:6px solid #c4b5fd;box-shadow:0 0 40px rgba(167,139,250,.7), inset 0 0 20px rgba(0,0,0,.35);
+  animation:coinSpin 3.4s ease-in-out infinite}
+.winCoin span{font-size:52px}
+@keyframes coinSpin{0%,100%{transform:rotateY(0) scale(1)}50%{transform:rotateY(35deg) scale(1.04)}}
+.ribbon{position:relative;background:linear-gradient(180deg,#f2544b,#c62b20);color:#fff;
+  font-size:22px;font-weight:900;padding:8px 40px;border-radius:4px;border:2px solid #ff8f80;
+  box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.ribbon::before,.ribbon::after{content:'';position:absolute;top:6px;width:22px;height:26px;
+  background:#a11d15;border:2px solid #ff8f80}
+.ribbon::before{left:-22px;clip-path:polygon(100% 0,100% 100%,0 50%)}
+.ribbon::after{right:-22px;clip-path:polygon(0 0,0 100%,100% 50%)}
+.chest{width:104px;height:88px;border-radius:14px;border:3px solid #ffd166;
+  background:linear-gradient(180deg,#8b5cf6,#5b21b6);color:#ffd166;font-size:34px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.chest b{font-size:26px;color:#ffd166;line-height:.7}
+.chest.opened{background:linear-gradient(180deg,#4fc46a,#1f8f42);border-color:#8bf0a4;color:#fff}
+.chest.locked{opacity:.55}
+.chestHint{font-size:11.5px;color:#cfe0ee}
+.winGo{width:100%;max-width:280px;padding:14px;border-radius:999px;font-size:18px;font-weight:900;
+  color:#fff;font-family:inherit;background:linear-gradient(180deg,#4fc46a,#1f8f42);
+  border:2px solid #8bf0a4;box-shadow:0 6px 18px rgba(30,140,70,.5)}
+.winSub{font-size:11.5px;color:#9fb4c7;min-height:14px}
+.winGhost{background:none;border:none;color:#9fb4c7;font-size:12px;font-family:inherit;text-decoration:underline}
 .hidden{display:none !important}
 .toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:60;
   background:rgba(7,18,29,.93);border:1px solid rgba(255,209,102,.5);color:#ffe9b0;
@@ -273,17 +340,19 @@ body:not(.ingame) #hud,body:not(.ingame) #bottomBar,body:not(.ingame) #sidecol,b
   <div class="sheetHead"><h3 id="sheetTitle"></h3><button id="sheetClose">✕</button></div>
   <div id="sheetBody"></div>
 </div>
-<div id="levelDone" class="overlay hidden">
-  <div class="card">
-    <div class="big">🏁</div>
-    <h2 id="ldTitle">أكملت المستوى!</h2>
-    <p id="ldSub">عدّيت الجسر كله</p>
-    <div class="ldrow"><span id="ldLblCoins">💰 عملات المستوى</span><b id="ldCoins">0</b></div>
-    <div class="ldrow"><span id="ldLblBonus">🎁 مكافأة الإنهاء</span><b id="ldBonus">0</b></div>
-    <div class="ldrow"><span id="ldLblSquad">🪖 الفريق الباقي</span><b id="ldSquad">0</b></div>
-    <button id="ldNext" class="primary">المستوى التالي ▶</button>
-    <button id="ldReplay" class="ghost">أعد نفس المستوى</button>
-    <button id="ldCamp" class="ghost">🎒 المعسكر</button>
+<div id="levelDone" class="overlay hidden winOverlay">
+  <div class="winRays"></div>
+  <div id="confetti"></div>
+  <div class="winInner">
+    <div class="winTitle" id="ldTitle">أحسنت!</div>
+    <div class="winCoin"><span id="winCoinEmoji">🪙</span></div>
+    <div class="ribbon"><span id="ldCoins">+40</span></div>
+    <button class="chest" id="winChest"><span id="winChestIco">🎁</span><b>?</b></button>
+    <div class="chestHint" id="winChestHint">افتح الصندوق وخد البونص</div>
+    <button class="winGo" id="ldNext">متابعة</button>
+    <div class="winSub" id="ldSub"></div>
+    <button class="winGhost" id="ldReplay">أعد نفس المستوى</button>
+    <button class="winGhost" id="ldCamp">المعسكر</button>
   </div>
 </div>
 <div id="levelFail" class="overlay hidden">
@@ -320,6 +389,7 @@ body:not(.ingame) #hud,body:not(.ingame) #bottomBar,body:not(.ingame) #sidecol,b
     <button class="rbtn" id="homeLang">🌐</button>
     <button class="rbtn" id="homeCastle">🏰<span id="homeCastleTxt">القلعة</span></button>
     <button class="rbtn" id="homeLeaders">👤<span id="homeLeadersTxt">القائد</span></button>
+    <button class="rbtn" id="homeBosses">👹<span id="homeBossesTxt">الزعماء</span></button>
   </div>
   <div class="menuPanel">
     <div class="lvlSel">
@@ -370,6 +440,7 @@ body:not(.ingame) #hud,body:not(.ingame) #bottomBar,body:not(.ingame) #sidecol,b
       <button data-tab="leaders">👑 <span id="tabLeaders">القادة</span></button>
       <button data-tab="levels">🗺️ <span id="tabLevels">المستويات</span></button>
       <button data-tab="castle">🏰 <span id="tabCastle">القلعة</span></button>
+      <button data-tab="bosses">👹 <span id="tabBosses">الزعماء</span></button>
     </div>
     <div id="campBody" class="campBody"></div>
     <button id="campPlay" class="primaryBtn"><span id="campPlayTxt">ابدأ المستوى 1</span> ▶</button>
@@ -388,6 +459,40 @@ body:not(.ingame) #hud,body:not(.ingame) #bottomBar,body:not(.ingame) #sidecol,b
     <h2 id="giftTitle">جائزة اليوم</h2>
     <div class="giftGrid" id="giftGrid"></div>
     <button id="giftClaim" class="giftBtn">خذ الجائزة</button>
+  </div>
+</div>
+<div id="spinPanel" class="overlay hidden">
+  <div class="campPanel spinPanelBox">
+    <div class="campHead">
+      <button id="spinClose" class="redX">✕</button>
+      <h2 id="spinTitle">عجلة الحظ</h2>
+      <div class="chip">🎡</div>
+    </div>
+    <div class="spinWrap">
+      <div class="wheelCol">
+        <canvas id="wheelCv" width="520" height="520"></canvas>
+      </div>
+      <div class="mysteryCol">
+        <div class="mysteryTitle" id="mysteryTitle">الصندوق الغامض</div>
+        <div class="mysteryChest"><span>🎁</span><b>?</b></div>
+        <div class="mysteryRow">🪖 🎯 🛡️ ⚔️ 👑</div>
+        <div class="mysteryCap" id="mysteryCap">قد يمنحك أي من المتجر</div>
+      </div>
+    </div>
+    <div class="spinClock"><span>🕒</span><b id="spinClock">05:00</b></div>
+    <button id="spinGo" class="giftBtn" style="margin-top:10px">لف العجلة 🎡</button>
+    <div class="spinHint" id="spinHint">لفة مجانية كل 5 دقائق</div>
+  </div>
+</div>
+<div id="bossPanel" class="overlay hidden">
+  <div class="campPanel">
+    <div class="campHead">
+      <button id="bossClose" class="redX">✕</button>
+      <h2 id="bossTitle">الزعماء</h2>
+      <div class="chip" id="bossCount">0 / 11</div>
+    </div>
+    <div id="bossBody" class="campBody"></div>
+    <div class="bossHint" id="bossHint">اهزم الزعيم لتفتح صورته!</div>
   </div>
 </div>
 <div id="missionsPanel" class="overlay hidden">
@@ -433,10 +538,25 @@ const LEADERS = [
   {id:'l5', name:'زي التنين', emoji:'🐲', exclusive:true, power:9.0, health:35, kind:'dragon',
    mult:0.7, dur:6000, cd:30000, desc:'نفس التنين: يحرق كل الأعداء أمامك ويضاعف العملات'}
 ];
+const BOSSES = [
+  {id:'b1',  level:1, name:'الحارس',        emoji:'🤖', str:2.6, count:18},
+  {id:'b2',  level:2, name:'الخفاش',        emoji:'🦇', str:2.8, count:20},
+  {id:'b3',  level:2, name:'الصندوق',       emoji:'📦', str:3.0, count:22},
+  {id:'b4',  level:3, name:'الوحش',         emoji:'👾', str:3.2, count:24},
+  {id:'b5',  level:3, name:'الجدار',        emoji:'🧱', str:3.4, count:26},
+  {id:'b6',  level:4, name:'التنين الصغير', emoji:'🐉', str:3.6, count:28},
+  {id:'b7',  level:4, name:'المدفع',        emoji:'💣', str:3.8, count:30},
+  {id:'b8',  level:5, name:'العملاق',       emoji:'🗿', str:4.0, count:32},
+  {id:'b9',  level:5, name:'الروبوت',       emoji:'🦾', str:4.2, count:34},
+  {id:'b10', level:6, name:'الشيطان',       emoji:'😈', str:4.5, count:36},
+  {id:'b11', level:0, name:'؟',             emoji:'?',  str:0,   count:0, soon:true}
+];
 const TEAM = {
   player: {body:'#2f6fd0', body2:'#1d4b95', head:'#f4c9a3', helmet:'#3b8ad9', gun:'#20272e'},
   enemy:  {body:'#d13b3b', body2:'#952222', head:'#f4c9a3', helmet:'#e05a4a', gun:'#20272e'},
-  boss:   {body:'#c2410c', body2:'#7c2d12', head:'#f4c9a3', helmet:'#f59e0b', gun:'#20272e'}
+  boss:   {body:'#c2410c', body2:'#7c2d12', head:'#f4c9a3', helmet:'#f59e0b', gun:'#20272e'},
+  monster:{body:'#7c3aed', body2:'#4c1d95', head:'#a78bfa', helmet:'#5b21b6', gun:'#20272e'},
+  mBoss:  {body:'#15803d', body2:'#14532d', head:'#86efac', helmet:'#166534', gun:'#20272e'}
 };
 /* ================= save ================= */
 const SAVE_KEY = 'bullet_bridge_kiro_v2';
@@ -448,7 +568,7 @@ function freshState(){
           curWeapon:'m4', curLeader:'l1', totalCoins:0, spinAt:0, boostAt:0, boostUntil:0,
           lang:'ar', startBonus:0, giftDay:1, giftAt:0,
           castle:{level:1, upUntil:0},
-          missions:{barrels:0, kills:0, levels:0}, missionsClaimed:{}};
+          missions:{barrels:0, kills:0, levels:0}, missionsClaimed:{}, bossesBeaten:[]};
 }
 let state = freshState();
 function loadState(){
@@ -476,6 +596,7 @@ function loadState(){
       ['barrels','kills','levels'].forEach(k=>{ state.missions[k] = Math.max(0, Number(s.missions[k])||0); });
     }
     if(s.missionsClaimed && typeof s.missionsClaimed === 'object') state.missionsClaimed = s.missionsClaimed;
+    if(Array.isArray(s.bossesBeaten)) state.bossesBeaten = s.bossesBeaten.filter(x=>typeof x === 'string');
     state.spinAt = Number(s.spinAt)||0;
     state.boostAt = Number(s.boostAt)||0;
     state.boostUntil = Number(s.boostUntil)||0;
@@ -613,18 +734,37 @@ function startLevel(n){
       game.ents.push({ type:'barrel', z:z, x:pick([-0.72,-0.45,0.45,0.72]), hp:hp, maxHp:hp,
                        coins: 55 + n*9, dead:false, hitT:0 });
     } else if(roll < 0.94){
-      const c = Math.max(3, Math.round((3.4 + n*1.7) * rand(0.7,1.35)));
-      game.ents.push({ type:'enemy', z:z, x:pick([-0.55,0,0.55]), count:c, maxCount:c,
-                       dead:false, hitT:0, boss:false });
-    } else {
+      game.enemyCount = (game.enemyCount||0) + 1;
+      const monster = n >= 6 && (game.enemyCount % 3 === 0 || Math.random() < 0.3);
+      const str = monster ? 1.8 : 1;
+      const c = Math.max(2, Math.round((3.4 + n*1.7) * rand(0.7,1.35) / (monster?1.7:1)));
+      game.ents.push({ type:'enemy', kind: monster?'monster':'soldier', str:str, z:z,
+                       x:pick([-0.55,0,0.55]), count:c, maxCount:c, dead:false, hitT:0, boss:false });
+    } else if(Math.random() < 0.55){
       game.ents.push({ type:'ped', z:z, x:0, taken:false });
+    } else {
+      game.ents.push({ type:'chest', z:z, x:pick([-0.5,0.5]), taken:false });
     }
     z += rand(13,17);
     slot++;
   }
-  const bc = Math.round(10 + n*3.2);
-  game.ents.push({ type:'enemy', z:game.length-14, x:0, count:bc, maxCount:bc,
-                   dead:false, hitT:0, boss:true });
+  if(n >= 6){
+    const mc = Math.max(3, Math.round((4 + n*1.5) / 1.7));
+    game.ents.push({ type:'enemy', kind:'monster', str:1.8, z:Math.round(game.length*0.58), x:0,
+                     count:mc, maxCount:mc, dead:false, hitT:0, boss:false });
+  }
+  const bossDef = BOSSES.find(b=>!b.soon && b.level === n);
+  if(bossDef){
+    game.ents.push({ type:'enemy', kind:'boss', bossId:bossDef.id, bossEmoji:bossDef.emoji,
+                     str: bossDef.str, z:game.length-14, x:0, count:bossDef.count,
+                     maxCount:bossDef.count, dead:false, hitT:0, boss:true });
+  } else {
+    const bossMonster = n % 5 === 0 || n >= 12;
+    const bc = Math.round((10 + n*3.2) / (bossMonster?1.8:1));
+    game.ents.push({ type:'enemy', kind: bossMonster?'monsterBoss':'soldier',
+                     str: bossMonster?2.2:1, z:game.length-14, x:0, count:bc, maxCount:bc,
+                     dead:false, hitT:0, boss:true });
+  }
   game.ents.push({ type:'finish', z:game.length-4 });
   active.firing = false; active.levelCoins = 0; active.shake = 0; active.muzzle = 0;
   active.dmgUntil = 0; active.coinUntil = 0; active.rateUntil = 0; active.shieldUntil = 0;
@@ -672,8 +812,8 @@ function updateAbilityBtn(){
 }
 function updateSideButtons(){
   const t = now();
-  if(state.spinAt + 240000 > t){
-    const left = Math.ceil((state.spinAt + 240000 - t)/1000);
+  if(state.spinAt + SPIN_CD > t){
+    const left = Math.ceil((state.spinAt + SPIN_CD - t)/1000);
     spinTxt.textContent = Math.floor(left/60) + ':' + String(left%60).padStart(2,'0');
   } else spinTxt.textContent = 'مجاناً';
   if(state.boostUntil > t){
@@ -754,7 +894,7 @@ function hitBarrel(b, dmg){
 }
 function hitEnemy(e, dmg){
   if(e.dead) return;
-  const kill = Math.max(1, Math.round(dmg * 0.55));
+  const kill = Math.max(1, Math.round(dmg * 0.55 / (e.str||1)));
   e.count = Math.max(0, e.count - kill);
   e.hitT = 0.16;
   pop(e.x + rand(-0.15,0.15), e.z - game.camZ, '-' + kill, '#ff8f80', 15);
@@ -802,7 +942,7 @@ function tickBattle(b){
   if(N <= 0 || M <= 0) return;
   const dmgE = Math.max(1, Math.round(N * firePower() * 0.13));
   const shieldOn = active.shieldUntil > now();
-  const dmgP = Math.max(1, Math.round(M * 0.085 * (shieldOn ? 0.6 : 1)));
+  const dmgP = Math.max(1, Math.round(M * 0.085 * (e.str||1) * (shieldOn ? 0.6 : 1)));
   e.count = Math.max(0, M - dmgE);
   game.sq.count = Math.max(0, N - dmgP);
   e.hitT = 0.12;
@@ -817,6 +957,13 @@ function tickBattle(b){
     shards(e.x, Math.max(1.5, e.z - game.camZ), ['#d13b3b','#952222','#ffb4a8'], 24);
     game.kills++;
     state.missions.kills = (state.missions.kills||0) + 1;
+    if(e.bossId && state.bossesBeaten.indexOf(e.bossId) < 0){
+      state.bossesBeaten.push(e.bossId);
+      const bigReward = 500 + state.level*120;
+      state.coins += bigReward; state.totalCoins += bigReward;
+      state.gems += 1;
+      showToast(t('bossWon') + ' +' + fmt(bigReward) + ' 💰 💎');
+    }
     game.battle = null;
     active.shake = 8;
     blip(240, 0.06, 'sawtooth');
@@ -837,15 +984,53 @@ function completeLevel(){
   if(state.level % 5 === 0) state.gems += 1;
   save(); updateHud();
   setTimeout(()=>{
-    $('ldTitle').textContent = state.level >= MAXLVL ? '🏆 ' + t('levelDone') : (t('levelDone') + ' ' + state.level + '!');
-    $('ldSub').textContent = t('levelDoneSub');
-    $('ldCoins').textContent = fmt(active.levelCoins) + ' 💰';
-    $('ldBonus').textContent = fmt(bonus) + ' 💰';
-    $('ldSquad').textContent = Math.max(0, Math.round(game.sq.count)) + ' ' + t('soldier');
-    $('ldNext').textContent = state.level >= MAXLVL ? t('start') : (t('nextLevel') + ' ▶');
-    applyLangLabels();
+    const total = active.levelCoins + bonus;
+    $('ldTitle').textContent = '🎉 ' + t('levelDone');
+    $('ldCoins').textContent = '+' + fmt(total);
+    $('ldSub').textContent = t('stage') + ' ' + state.level + ' • ' + t('squadLeft') + ' ' +
+      Math.max(0, Math.round(game.sq.count)) + ' ' + t('soldier');
+    $('ldNext').textContent = state.level >= MAXLVL ? t('start') : t('nextLevel');
+    $('ldReplay').textContent = t('replay');
+    $('ldCamp').textContent = t('camp');
+    const chest = $('winChest');
+    chest.className = 'chest' + (game.chestFound ? '' : ' locked') + (game.chestOpened ? ' opened' : '');
+    $('winChestIco').textContent = game.chestOpened ? '✅' : '🎁';
+    $('winChestHint').textContent = game.chestFound
+      ? (game.chestOpened ? t('claimed') : t('chestHint'))
+      : t('chestMissed');
+    spawnConfetti();
     levelDone.classList.remove('hidden');
   }, 480);
+}
+function openWinChest(){
+  if(!game || game.chestOpened) return;
+  if(!game.chestFound){ showToast(t('chestMissed')); return; }
+  game.chestOpened = true;
+  const prize = 150 + state.level*40;
+  state.coins += prize; state.totalCoins += prize;
+  if(state.level % 3 === 0) state.gems += 1;
+  save(); updateHud();
+  $('winChest').className = 'chest opened';
+  $('winChestIco').textContent = '✅';
+  $('winChestHint').textContent = t('claimed');
+  showToast('+' + fmt(prize) + ' 💰');
+  blip(1000, 0.07, 'triangle');
+}
+function spawnConfetti(){
+  const box = $('confetti');
+  if(!box) return;
+  box.innerHTML = '';
+  const cols = ['#ffd166','#4fc46a','#ff5a4d','#7db8ff','#c084fc','#ffffff'];
+  for(let i=0;i<26;i++){
+    const el = document.createElement('i');
+    el.style.left = Math.round(Math.random()*100) + '%';
+    el.style.background = cols[i % cols.length];
+    el.style.animationDuration = (2.2 + Math.random()*2.2).toFixed(2) + 's';
+    el.style.animationDelay = (Math.random()*1.6).toFixed(2) + 's';
+    el.style.width = (5 + Math.random()*5).toFixed(0) + 'px';
+    el.style.height = (8 + Math.random()*8).toFixed(0) + 'px';
+    box.appendChild(el);
+  }
 }
 function failLevel(){
   if(game.finished || game.failed) return;
@@ -898,6 +1083,11 @@ function update(dt){
         for(const p of e.panels){ if(Math.abs(sq.x - p.x) <= 0.37){ hitP = p; break; } }
         if(hitP) applyGate(e, hitP);
         else { e.passed = true; pop(sq.x, Math.max(1.5, e.z - game.camZ), 'فوتها!', '#cfe0ee', 15); }
+      } else if(e.type === 'chest' && !e.taken && sz >= e.z && Math.abs(sq.x - e.x) <= 0.36){
+        e.taken = true; game.chestFound = true;
+        pop(e.x, Math.max(1.5, e.z - game.camZ), '🎁', '#ffd166', 20);
+        showToast(t('chestFound'));
+        blip(880, 0.06, 'triangle');
       } else if(e.type === 'ped' && !e.taken && sz >= e.z && Math.abs(sq.x - e.x) <= 0.34){
         e.taken = true; sq.ped++;
         pop(e.x, Math.max(1.5, e.z - game.camZ), 'سلاح أقوى!', '#ffd166', 17);
@@ -937,6 +1127,7 @@ function update(dt){
   /* hud */
   updateHud();
   if(Math.floor(game.elapsed*3) % 3 === 0) updateSideButtons();
+  if(!$('spinPanel').classList.contains('hidden')) updateSpinBtn();
   if(active.cdUntil > 0) updateAbilityBtn();
 }
 /* ================= rendering ================= */
@@ -1077,13 +1268,35 @@ function drawSquad(){
 function drawEnemySquad(e){
   const depth = e.z - game.camZ;
   if(depth < 1.2 || depth > 60) return;
-  const team = e.boss ? TEAM.boss : TEAM.enemy;
-  const cols = 4;
-  const vis = Math.min(Math.max(1, Math.round(e.count)), 20);
+  const kind = e.kind || (e.boss ? 'soldier' : 'soldier');
+  const team = kind === 'monster' ? TEAM.monster : kind === 'monsterBoss' ? TEAM.mBoss
+             : kind === 'boss' ? TEAM.boss : TEAM.enemy;
+  const scale = kind === 'monster' ? 1.35 : kind === 'monsterBoss' ? 1.7
+              : kind === 'boss' ? 2.3 : (e.boss ? 1.15 : 1);
+  const cols = kind === 'soldier' ? 4 : 3;
+  const vis = Math.min(Math.max(1, Math.round(e.count)), kind === 'soldier' ? 20 : 12);
   for(let i=vis-1;i>=0;i--){
     const row = Math.floor(i/cols), col = i%cols;
-    const off = (col-(cols-1)/2)*0.115;
-    drawSoldier(e.x + off, depth + row*0.62, team, e.boss?1.15:1, e.hitT > 0.08);
+    const off = (col-(cols-1)/2)*(cols===4?0.115:0.16);
+    drawSoldier(e.x + off, depth + row*0.62, team, scale, e.hitT > 0.08);
+    if(kind !== 'soldier'){
+      const p = proj(depth + row*0.62, e.x + off);
+      const u = unitPx(depth + row*0.62);
+      const h = u*0.5*scale;
+      /* horns + fangs */
+      ctx.fillStyle = team.helmet;
+      const hy = p.y - h*1.02, hw = h*0.12;
+      ctx.beginPath();
+      ctx.moveTo(p.x - hw*2.1, hy); ctx.lineTo(p.x - hw*1.2, hy - h*0.22); ctx.lineTo(p.x - hw*0.4, hy);
+      ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(p.x + hw*0.4, hy); ctx.lineTo(p.x + hw*1.2, hy - h*0.22); ctx.lineTo(p.x + hw*2.1, hy);
+      ctx.closePath(); ctx.fill();
+      /* eyes */
+      ctx.fillStyle = '#ffd166';
+      ctx.beginPath(); ctx.arc(p.x - h*0.07, p.y - h*0.94, Math.max(1, h*0.035), 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(p.x + h*0.07, p.y - h*0.94, Math.max(1, h*0.035), 0, 7); ctx.fill();
+    }
   }
   const p = proj(depth, e.x), u = unitPx(depth);
   /* count pill */
@@ -1091,13 +1304,16 @@ function drawEnemySquad(e){
   ctx.font = '800 ' + Math.max(9, Math.round(u*0.16)) + 'px system-ui, Tahoma, sans-serif';
   const tw = ctx.measureText(txt).width + u*0.18;
   const py = p.y - u*0.85;
-  ctx.fillStyle = e.boss ? '#7c2d12' : '#952222';
+  ctx.fillStyle = kind === 'monster' ? '#4c1d95' : kind === 'monsterBoss' ? '#14532d' : (e.boss ? '#7c2d12' : '#952222');
   rr(p.x-tw/2, py, tw, Math.max(14,u*0.2), u*0.1); ctx.fill();
   ctx.fillStyle = '#fff'; ctx.textAlign='center'; ctx.textBaseline='middle';
   ctx.fillText(txt, p.x, py + Math.max(7,u*0.1));
-  if(e.boss){
+  if(kind === 'boss' && e.bossEmoji){
+    ctx.font = Math.round(u*0.5) + 'px serif';
+    ctx.fillText(e.bossEmoji, p.x, py - u*0.3);
+  } else if(e.boss || kind !== 'soldier'){
     ctx.font = Math.round(u*0.22) + 'px serif';
-    ctx.fillText('👑', p.x, py - u*0.16);
+    ctx.fillText(kind === 'monster' ? '👹' : kind === 'monsterBoss' ? '🐲' : '👑', p.x, py - u*0.16);
   }
 }
 function drawGate(e){
@@ -1178,6 +1394,25 @@ function drawPed(e){
   ctx.fillText('🔫', p.x, p.y - rh*2.2);
   ctx.globalAlpha = 1;
 }
+function drawChest(e){
+  const depth = e.z - game.camZ;
+  if(depth < 0.9 || depth > 60) return;
+  const p = proj(depth, e.x), u = unitPx(depth);
+  const w = u*0.42, hh = u*0.36;
+  const g = ctx.createRadialGradient(p.x, p.y-hh*0.6, 2, p.x, p.y, w*1.6);
+  g.addColorStop(0,'rgba(255,209,102,.5)'); g.addColorStop(1,'rgba(255,209,102,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.ellipse(p.x, p.y-hh*0.5, w*1.5, w*0.9, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#8b5cf6';
+  rr(p.x-w/2, p.y-hh, w, hh, w*0.14); ctx.fill();
+  ctx.strokeStyle = '#ffd166'; ctx.lineWidth = Math.max(2, w*0.07);
+  rr(p.x-w/2, p.y-hh, w, hh, w*0.14); ctx.stroke();
+  ctx.fillStyle = '#ffd166';
+  ctx.fillRect(p.x-w/2, p.y-hh*0.62, w, Math.max(2, hh*0.12));
+  ctx.font = Math.round(w*0.5) + 'px serif';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('?', p.x, p.y-hh*0.28);
+}
 function drawFinish(e){
   const depth = e.z - game.camZ;
   if(depth < 1 || depth > 70) return;
@@ -1247,6 +1482,7 @@ function render(){
     else if(e.type === 'barrel') drawBarrel(e);
     else if(e.type === 'enemy') drawEnemySquad(e);
     else if(e.type === 'ped') drawPed(e);
+    else if(e.type === 'chest') drawChest(e);
     else if(e.type === 'finish') drawFinish(e);
   }
   drawSquad();
@@ -1304,6 +1540,9 @@ ar:{
  d1:'العودة: إذا سقط جيشك عاد 60% منه، مرة في المرحلة', d2:'درع: خسائر الجيش تنقص 40% لمدة 8 ثواني',
  d3:'غضب: قوة النيران ×2 لمدة 8 ثواني', d4:'رمح: يقضي على نص أقرب فرقة عدو',
  d5:'نفس التنين: يحرق كل الأعداء أمامك ويضاعف العملات',
+ spin:'عجلة الحظ', mystery:'الصندوق الغامض', mysteryCap:'قد يمنحك أي من المتجر',
+ spinHint:'لفة مجانية كل 5 دقائق', chestFound:'لقيت صندوق! افتحه في شاشة الفوز 🎁', chestHint:'افتح الصندوق وخد البونص',
+ chestMissed:'مالقيتش صندوق في المرحلة دي — جرّب تلف عليه', bosses:'الزعماء', bossHint:'اهزم الزعيم لتفتح صورته!', soon:'قريبًا', bossWon:'الزعيم اتهزم! 🏆',
  mBarrels:'اكسر {n} برميل', mKills:'اهزم {n} فرقة', mLevels:'خلّص {n} مراحل',
  claim:'استلم', claimed:'تم', abReady:'القدرة جاهزة بعد {n} ثانية', abDmg:'قوة النيران ×2 🔥',
  abCoin:'العملات ×2 💰', abRate:'سرعة النيران ×3 🤖', abBomb:'قنبلة! 💥', abDragon:'التنين اشتغل! 🐲',
@@ -1334,6 +1573,9 @@ en:{
  d1:'Return: if your army falls, 60% comes back once per level', d2:'Shield: army losses cut by 40% for 8s',
  d3:'Rage: fire power x2 for 8s', d4:'Spear: wipes half of the nearest enemy squad',
  d5:'Dragon breath: burns every enemy ahead and doubles coins',
+ spin:'Lucky wheel', mystery:'Mystery chest', mysteryCap:'It may give you anything from the shop',
+ spinHint:'One free spin every 5 minutes', chestFound:'You found a chest! Open it on the win screen 🎁', chestHint:'Open the chest for the bonus',
+ chestMissed:'No chest found this level — steer onto one next time', bosses:'Bosses', bossHint:'Defeat a boss to reveal its picture!', soon:'Coming soon', bossWon:'Boss defeated! 🏆',
  mBarrels:'Break {n} barrels', mKills:'Defeat {n} squads', mLevels:'Finish {n} levels',
  claim:'Claim', claimed:'Done', abReady:'Ability ready in {n}s', abDmg:'Fire power x2 🔥',
  abCoin:'Coins x2 💰', abRate:'Fire rate x3 🤖', abBomb:'Bomb! 💥', abDragon:'Dragon unleashed! 🐲',
@@ -1364,6 +1606,9 @@ tr:{
  d1:'Dönüş: ordun düşerse %60 geri gelir, bölümde bir kez', d2:'Kalkan: ordu kaybı %40 azalır, 8 sn',
  d3:'Öfke: ateş gücü x2, 8 sn', d4:'Mızrak: en yakın düşman grubunun yarısını yok eder',
  d5:'Ejder nefesi: önündeki tüm düşmanları yakar, altını ikiye katlar',
+ spin:'Şans çarkı', mystery:'Gizemli sandık', mysteryCap:'Mağazadan herhangi bir şey verebilir',
+ spinHint:'Her 5 dakikada bir ücretsiz çevirme', chestFound:'Sandık buldun! Kazanma ekranında aç 🎁', chestHint:'Bonusu almak için sandığı aç',
+ chestMissed:'Bu bölümde sandık yok — bir dahaki sefere üstünden geç', bosses:'Patronlar', bossHint:'Bir patronu yen, resmi açılsın!', soon:'Yakında', bossWon:'Patron yenildi! 🏆',
  mBarrels:'{n} varil kır', mKills:'{n} grup yen', mLevels:'{n} bölüm bitir',
  claim:'Al', claimed:'Tamam', abReady:'Yetenek {n} sn sonra', abDmg:'Ateş gücü x2 🔥',
  abCoin:'Altın x2 💰', abRate:'Ateş hızı x3 🤖', abBomb:'Bomba! 💥', abDragon:'Ejder serbest! 🐲',
@@ -1394,6 +1639,9 @@ fr:{
  d1:'Retour : si ton armée tombe, 60% revient une fois par niveau', d2:'Bouclier : pertes réduites de 40% pendant 8s',
  d3:'Rage : puissance de feu x2 pendant 8s', d4:'Lance : élimine la moitié de l’escouade ennemie la plus proche',
  d5:'Souffle du dragon : brûle tous les ennemis devant et double les pièces',
+ spin:'Roue de la chance', mystery:'Coffre mystère', mysteryCap:'Il peut donner n’importe quoi de la boutique',
+ spinHint:'Un tour gratuit toutes les 5 minutes', chestFound:'Un coffre trouvé ! Ouvre-le à l’écran de victoire 🎁', chestHint:'Ouvre le coffre pour le bonus',
+ chestMissed:'Pas de coffre cette fois — passe dessus la prochaine fois', bosses:'Boss', bossHint:'Bats un boss pour révéler sa photo !', soon:'Bientôt', bossWon:'Boss vaincu ! 🏆',
  mBarrels:'Casse {n} barils', mKills:'Bats {n} escouades', mLevels:'Termine {n} niveaux',
  claim:'Prendre', claimed:'Fait', abReady:'Capacité prête dans {n}s', abDmg:'Puissance x2 🔥',
  abCoin:'Pièces x2 💰', abRate:'Cadence x3 🤖', abBomb:'Bombe ! 💥', abDragon:'Dragon lâché ! 🐲',
@@ -1424,6 +1672,9 @@ ru:{
  d1:'Возврат: если армия пала, 60% вернётся один раз за уровень', d2:'Щит: потери армии меньше на 40% на 8с',
  d3:'Ярость: сила огня x2 на 8с', d4:'Копьё: уничтожает половину ближайшего отряда',
  d5:'Дыхание дракона: жжёт всех врагов впереди и удваивает монеты',
+ spin:'Колесо удачи', mystery:'Таинственный сундук', mysteryCap:'Может дать что угодно из магазина',
+ spinHint:'Один бесплатный прокрут каждые 5 минут', chestFound:'Ты нашёл сундук! Открой его на экране победы 🎁', chestHint:'Открой сундук ради бонуса',
+ chestMissed:'В этом уровне сундука нет — проедь по нему в следующий раз', bosses:'Боссы', bossHint:'Победи босса, чтобы открыть его портрет!', soon:'Скоро', bossWon:'Босс побеждён! 🏆',
  mBarrels:'Разбей {n} бочек', mKills:'Победи {n} отрядов', mLevels:'Пройди {n} уровней',
  claim:'Забрать', claimed:'Готово', abReady:'Способность через {n}с', abDmg:'Сила огня x2 🔥',
  abCoin:'Монеты x2 💰', abRate:'Скорость x3 🤖', abBomb:'Бомба! 💥', abDragon:'Дракон на свободе! 🐲',
@@ -1454,6 +1705,9 @@ zh:{
  d1:'回归：全军覆没时恢复60%，每关一次', d2:'护盾：士兵损失减少40%，持续8秒',
  d3:'狂怒：火力×2，持续8秒', d4:'长矛：消灭最近的敌军一半',
  d5:'龙息：烧尽前方所有敌人，金币翻倍',
+ spin:'幸运转盘', mystery:'神秘宝箱', mysteryCap:'可能开出商店里的任意物品',
+ spinHint:'每5分钟一次免费转动', chestFound:'发现宝箱！在胜利界面打开 🎁', chestHint:'打开宝箱领取奖励',
+ chestMissed:'本关没有宝箱，下次压上去试试', bosses:'首领', bossHint:'击败首领即可解锁画像！', soon:'即将推出', bossWon:'首领已被击败！🏆',
  mBarrels:'打碎 {n} 个木桶', mKills:'击败 {n} 支队伍', mLevels:'通关 {n} 关',
  claim:'领取', claimed:'已完成', abReady:'技能 {n} 秒后就绪', abDmg:'火力 ×2 🔥',
  abCoin:'金币 ×2 💰', abRate:'射速 ×3 🤖', abBomb:'炸弹！💥', abDragon:'巨龙出击！🐲',
@@ -1520,7 +1774,7 @@ function renderHome(){
   $('homeGems').textContent = fmt(state.gems);
   $('lvlSelTxt').textContent = t('stage') + ' ' + selectedLevel;
   $('giftDot').classList.toggle('on', giftReady());
-  const spinLeft = state.spinAt + 240000 - now();
+  const spinLeft = state.spinAt + SPIN_CD - now();
   $('homeSpinTxt').textContent = spinLeft > 0 ? mmss(spinLeft) : t('spin');
   $('homeCastleTxt').textContent = t('castle');
   $('homeLeadersTxt').textContent = t('leader');
@@ -1710,6 +1964,34 @@ function renderCastleTab(host){
   box.appendChild(btn);
   host.appendChild(box);
 }
+function renderBosses(host){
+  host = host || sheetBody; uiHost = host;
+  host.innerHTML = '';
+  const grid = document.createElement('div');
+  grid.className = 'bossGrid';
+  BOSSES.forEach(b=>{
+    const beat = state.bossesBeaten.indexOf(b.id) >= 0;
+    const card = document.createElement('div');
+    card.className = 'bossCard' + (beat?' beat':'') + (b.soon?' soon':'');
+    card.innerHTML =
+      '<div class="bico">' + (b.soon ? '?' : b.emoji) + '</div>' +
+      '<div class="blvl">' + (b.soon ? t('soon') : (t('stage') + ' ' + b.level)) + '</div>' +
+      (beat ? '<div class="bname">' + b.name + '</div>' : '');
+    grid.appendChild(card);
+  });
+  host.appendChild(grid);
+  const hint = document.createElement('div');
+  hint.className = 'bossHint';
+  hint.textContent = t('bossHint');
+  host.appendChild(hint);
+  const cnt = $('bossCount');
+  if(cnt) cnt.textContent = state.bossesBeaten.length + ' / ' + BOSSES.length;
+  applyLangLabels();
+}
+function openBosses(){
+  $('bossPanel').classList.remove('hidden');
+  renderBosses($('bossBody'));
+}
 function openSheet(kind){
   sheet.classList.add('open');
   if(kind==='weapons'){ sheetTitle.textContent = '🔫 ' + t('weapons'); renderWeapons(sheetBody); }
@@ -1735,6 +2017,7 @@ function renderCamp(){
   if(campTab==='weapons') renderWeapons(body);
   else if(campTab==='leaders') renderLeaders(body);
   else if(campTab==='levels') renderLevels(body);
+  else if(campTab==='bosses') renderBosses(body);
   else renderCastleTab(body);
   applyLangLabels();
 }
@@ -1888,11 +2171,13 @@ function applyLangLabels(){
   set('castleTitle', t('castle')); set('castleUpTxt', t('upgrade'));
   set('langTitle', t('language')); set('giftTitle', t('dailyGift'));
   set('missionsTitle', t('missions')); set('rankTitle', t('rank'));
+  set('spinTitle', t('spin')); set('mysteryTitle', t('mystery')); set('mysteryCap', t('mysteryCap'));
+  set('spinHint', t('spinHint')); set('bossTitle', t('bosses')); set('bossHint', t('bossHint')); set('tabBosses', t('bosses'));
+  set('homeBossesTxt', t('bosses'));
   set('defMenu', t('menu')); set('defRetry', t('retry')); set('defCamp', t('camp'));
   set('defSub', t('levelDoneSub'));
   set('ldNext', state.level >= MAXLVL ? t('start') : t('nextLevel'));
   set('ldReplay', t('replay')); set('ldCamp', t('camp'));
-  set('ldLblCoins', t('levelCoins')); set('ldLblBonus', t('finishBonus')); set('ldLblSquad', t('squadLeft'));
   set('btnWeapons', '🔫 ' + t('weapons')); set('btnLeaders', '👑 ' + t('leaders')); set('btnGift', '🎁 ' + t('gift'));
 }
 /* ================= boosts ================= */
@@ -1900,14 +2185,124 @@ function mmss(ms){
   const s = Math.max(0, Math.ceil(ms/1000));
   return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
 }
+const SPIN_CD = 300000;
+const WHEEL = [
+  {type:'coins', v:20,  label:'20',  ico:'🪙', color:'#e879b9'},
+  {type:'squad', v:20,  label:'+20', ico:'🪖', color:'#8b5cf6'},
+  {type:'coins', v:50,  label:'50',  ico:'🪙', color:'#f08a3c'},
+  {type:'squad', v:10,  label:'+10', ico:'🪖', color:'#4a9ee8'},
+  {type:'coins', v:10,  label:'10',  ico:'🪙', color:'#3fc7b4'},
+  {type:'squad', v:30,  label:'+30', ico:'🪖', color:'#f2544b'},
+  {type:'coins', v:30,  label:'30',  ico:'🪙', color:'#f0c93c'},
+  {type:'mystery', v:0, label:'?',  ico:'🎁', color:'#7c3aed'}
+];
+let wheelAngle = -Math.PI/2, wheelSpinning = false;
+function drawWheel(){
+  const c = $('wheelCv');
+  if(!c || !c.getContext) return;
+  const g = c.getContext('2d');
+  const w = c.width, h = c.height, cx = w/2, cy = h/2, r = Math.min(w,h)/2 - 10;
+  g.clearRect(0,0,w,h);
+  const n = WHEEL.length, seg = Math.PI*2/n;
+  for(let i=0;i<n;i++){
+    g.beginPath(); g.moveTo(cx,cy);
+    g.arc(cx, cy, r, wheelAngle + i*seg, wheelAngle + (i+1)*seg);
+    g.closePath(); g.fillStyle = WHEEL[i].color; g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 3; g.stroke();
+    g.save(); g.translate(cx,cy); g.rotate(wheelAngle + i*seg + seg/2);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '34px serif';
+    g.fillText(WHEEL[i].ico, r*0.62, 0);
+    g.font = '900 30px system-ui, Tahoma, sans-serif';
+    g.fillStyle = '#fff'; g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 4;
+    g.strokeText(WHEEL[i].label, r*0.3, 0);
+    g.fillText(WHEEL[i].label, r*0.3, 0);
+    g.restore();
+  }
+  g.beginPath(); g.arc(cx, cy, r, 0, 7);
+  g.strokeStyle = '#e0a92f'; g.lineWidth = 10; g.stroke();
+  g.beginPath(); g.arc(cx, cy, 30, 0, 7); g.fillStyle = '#1b2a44'; g.fill();
+  g.strokeStyle = '#ffd166'; g.lineWidth = 5; g.stroke();
+  g.font = '26px serif'; g.textAlign='center'; g.textBaseline='middle';
+  g.fillText('★', cx, cy);
+  g.beginPath(); g.moveTo(cx, 2); g.lineTo(cx-24, 56); g.lineTo(cx+24, 56);
+  g.closePath(); g.fillStyle = '#f2544b'; g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke();
+  g.beginPath(); g.arc(cx, 30, 7, 0, 7); g.fillStyle = '#ffd166'; g.fill();
+}
+function spinReadyText(){
+  const left = state.spinAt + SPIN_CD - now();
+  return left > 0 ? (t('claimIn') + ' ' + mmss(left)) : t('spin');
+}
+function updateSpinBtn(){
+  const b = $('spinGo');
+  const clk = $('spinClock');
+  const left = state.spinAt + SPIN_CD - now();
+  if(clk) clk.textContent = mmss(Math.max(0, left));
+  if(!b) return;
+  b.disabled = left > 0 || wheelSpinning;
+  b.textContent = wheelSpinning ? '...' : (left > 0 ? (t('claimIn') + ' ' + mmss(left)) : 'لف العجلة 🎡');
+}
+function openSpin(){
+  $('spinPanel').classList.remove('hidden');
+  drawWheel(); updateSpinBtn();
+  applyLangLabels();
+}
+function awardWheel(idx){
+  const pr = WHEEL[idx];
+  if(pr.type === 'coins'){
+    state.coins += pr.v; state.totalCoins += pr.v;
+    showToast(t('spinWin', {n: fmt(pr.v)}));
+  } else if(pr.type === 'squad'){
+    state.startBonus = Math.min(30, (state.startBonus||0) + pr.v);
+    showToast('+' + pr.v + ' 🪖');
+  } else if(pr.type === 'gems'){
+    state.gems += pr.v;
+    showToast('+' + pr.v + ' 💎');
+  } else if(pr.type === 'weapon'){
+    const id = state.curWeapon;
+    state.weapons[id].lvl = Math.min(MAXWLVL, state.weapons[id].lvl + 1);
+    showToast(t('upgradeDone') + ' 🔫');
+  } else if(pr.type === 'mystery'){
+    const pickIdx = Math.floor(Math.random()*4);
+    if(pickIdx === 0){
+      const id = state.curWeapon;
+      state.weapons[id].lvl = Math.min(MAXWLVL, state.weapons[id].lvl + 1);
+      showToast(t('upgradeDone') + ' 🔫');
+    } else if(pickIdx === 1){
+      state.startBonus = Math.min(30, (state.startBonus||0) + 15);
+      showToast('+15 🪖');
+    } else if(pickIdx === 2){
+      state.gems += 2; showToast('+2 💎');
+    } else {
+      state.coins += 750; state.totalCoins += 750; showToast('+750 💰');
+    }
+  }
+  state.spinAt = now();
+  save(); updateHud(); updateSideButtons(); updateSpinBtn(); renderHome();
+  blip(980, 0.07, 'triangle');
+}
 function doSpin(){
+  if(wheelSpinning) return;
   const tt = now();
-  if(state.spinAt + 240000 > tt){ showToast(t('spinCd', {n: mmss(state.spinAt + 240000 - tt)})); return; }
-  const prize = pick([200,300,500,800,1200,2000,3000]);
-  state.coins += prize; state.totalCoins += prize; state.spinAt = tt;
-  save(); updateHud(); updateSideButtons(); renderHome();
-  showToast(t('spinWin', {n: fmt(prize)}));
-  blip(1000,0.07,'triangle');
+  if(state.spinAt + SPIN_CD > tt){ showToast(t('spinCd', {n: mmss(state.spinAt + SPIN_CD - tt)})); return; }
+  const idx = Math.floor(Math.random()*WHEEL.length);
+  const seg = Math.PI*2/WHEEL.length;
+  const want = -Math.PI/2 - (idx*seg + seg/2);
+  let delta = (want - wheelAngle) % (Math.PI*2);
+  if(delta < 0) delta += Math.PI*2;
+  delta += Math.PI*2*5;
+  const start = wheelAngle, t0 = now(), dur = 2500;
+  wheelSpinning = true; updateSpinBtn();
+  function frame(){
+    const p = Math.min(1, (now() - t0)/dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    wheelAngle = start + delta*e;
+    drawWheel();
+    if(p < 1) requestAnimationFrame(frame);
+    else { wheelSpinning = false; awardWheel(idx); }
+  }
+  requestAnimationFrame(frame);
 }
 function doBoost(){
   const tt = now();
@@ -2191,9 +2586,14 @@ $('btnRank').addEventListener('click', ()=>{ $('rankPanel').classList.remove('hi
 $('btnCamp').addEventListener('click', ()=>{ audioReady(); openCamp(); });
 $('homeGift').addEventListener('click', ()=>{ audioReady(); $('giftPanel').classList.remove('hidden'); renderGift(); });
 $('homeMissions').addEventListener('click', ()=>{ $('missionsPanel').classList.remove('hidden'); renderMissions(); });
-$('homeSpin').addEventListener('click', ()=>{ audioReady(); doSpin(); });
+$('homeSpin').addEventListener('click', ()=>{ audioReady(); openSpin(); });
 $('homeLang').addEventListener('click', ()=>{ $('langPanel').classList.remove('hidden'); renderLang(); });
 $('homeCastle').addEventListener('click', ()=>{ audioReady(); setScreen('castle'); });
+$('homeBosses').addEventListener('click', ()=>{ audioReady(); openBosses(); });
+$('bossClose').addEventListener('click', ()=>$('bossPanel').classList.add('hidden'));
+$('spinClose').addEventListener('click', ()=>$('spinPanel').classList.add('hidden'));
+$('spinGo').addEventListener('click', ()=>{ audioReady(); doSpin(); });
+$('winChest').addEventListener('click', openWinChest);
 /* castle */
 $('castleClose').addEventListener('click', ()=>{ setScreen('home'); });
 $('castleUp').addEventListener('click', ()=>{ upgradeCastle(); });
@@ -2216,7 +2616,7 @@ $('btnWeapons').addEventListener('click', ()=>openSheet('weapons'));
 $('btnLeaders').addEventListener('click', ()=>openSheet('leaders'));
 $('btnGift').addEventListener('click', ()=>{ $('giftPanel').classList.remove('hidden'); renderGift(); });
 abilityBtn.addEventListener('pointerdown', e=>{ e.preventDefault(); e.stopPropagation(); useAbility(); });
-btnSpin.addEventListener('click', doSpin);
+btnSpin.addEventListener('click', ()=>{ audioReady(); openSpin(); });
 btnBoost.addEventListener('click', doBoost);
 /* level end */
 $('ldNext').addEventListener('click', ()=>{
