@@ -751,7 +751,7 @@ function bulletDamage(){
 }
 /* ================= runtime ================= */
 const active = { firing:false, lastShot:0, dmgUntil:0, coinUntil:0, rateUntil:0, cdUntil:0,
-                 shieldUntil:0, shake:0, muzzle:0, levelCoins:0 };
+                 shieldUntil:0, shake:0, muzzle:0, levelCoins:0, hurt:0 };
 let game = null;
 function makeGame(n){
   return {
@@ -838,7 +838,7 @@ function startLevel(n){
       const hp = 6 + Math.round(n*1.2);
       game.ents.push({ type:'ped', z:z, x:TRACK.mid, taken:false, hp:hp, maxHp:hp, hitT:0, grown:0 });
     } else if(Math.random() < 0.6){
-      game.ents.push({ type:'power', z:z, x:TRACK.right, taken:false });
+      game.ents.push({ type:'army', z:z, x:TRACK.right, taken:false, gift: 3 + Math.round(n*0.6) });
     } else {
       game.ents.push({ type:'chest', z:z, x:pick([TRACK.mid, TRACK.right]), taken:false });
     }
@@ -864,6 +864,7 @@ function startLevel(n){
                      dead:false, hitT:0, boss:true });
   }
   game.ents.push({ type:'finish', z:game.length-4 });
+  laneKeyShow(true);
   active.firing = false; active.levelCoins = 0; active.shake = 0; active.muzzle = 0;
   active.dmgUntil = 0; active.coinUntil = 0; active.rateUntil = 0; active.shieldUntil = 0;
   active.cdUntil = 0;
@@ -953,7 +954,7 @@ function findTarget(){
   const sz = squadZ();
   for(const e of game.ents){
     if(e.dead || e.taken || e.passed) continue;
-    if(e.type !== 'barrel' && e.type !== 'enemy' && e.type !== 'ped' && e.type !== 'wall') continue;
+    if(e.type !== 'barrel' && e.type !== 'enemy' && e.type !== 'ped' && e.type !== 'wall' && e.type !== 'power' && e.type !== 'army') continue;
     const d = e.z - sz;
     if(d < 1.5 || d > 30) continue;
     if(e.type === 'enemy' && e.count <= 0) continue;
@@ -973,6 +974,29 @@ function shoot(){
                       dmg: bulletDamage(), dead:false });
   if(game.bullets.length > 50) game.bullets.shift();
   blip(430 + Math.random()*80, 0.022, 'square');
+}
+function hitPowerPickup(e){
+  if(e.taken) return;
+  e.hits = (e.hits||0) + 1;
+  state.globals.power = (state.globals.power||0) + 1;
+  save();
+  const d = Math.max(1.2, e.z - game.camZ);
+  pop(e.x, d, '+1 ⚡', '#7ee787', 20);
+  shards(e.x, d, ['#7ee787','#e8fff0'], 5);
+  blip(880, 0.04, 'triangle');
+  if(e.hits >= (e.maxHits||8)) e.taken = true;
+}
+function hitArmy(e){
+  if(e.taken) return;
+  e.taken = true;
+  const n = Math.max(1, e.gift||3);
+  game.sq.count += n;
+  const d = Math.max(1.2, e.z - game.camZ);
+  pop(e.x, d, '+' + n + ' 🪖', '#8fc0ff', 22);
+  shards(e.x, d, ['#8fc0ff','#dceeff','#4b8ede'], 14);
+  showToast(t('armyUp'));
+  blip(620, 0.05, 'triangle');
+  updateHud();
 }
 function hitWall(e, dmg, quiet){
   if(e.dead) return;
@@ -1071,9 +1095,11 @@ function tickBattle(b){
   const dmgP = Math.max(1, Math.round(M * 0.085 * (e.str||1) * (shieldOn ? 0.6 : 1)));
   e.count = Math.max(0, M - dmgE);
   game.sq.count = Math.max(0, N - dmgP);
+  active.hurt = 1;
+  active.shake = Math.min(10, active.shake + 2.4);
   e.hitT = 0.12;
   pop(e.x, Math.max(1.5, e.z - game.camZ), '-' + dmgE, '#ffd166', 14);
-  pop(game.sq.x + 0.3, 4.6, '-' + dmgP, '#ff6b5e', 13);
+  pop(game.sq.x + 0.3, 4.6, '-' + dmgP, '#ff6b5e', 20);
   game.bullets.push({ z: squadZ(), x: game.sq.x, tx: e.x, tz: e.z, target: null, dmg: 0, dead:false });
   game.bullets.push({ z: e.z, x: e.x, tx: game.sq.x, tz: squadZ(), target: null, dmg: 0, dead:false, back:true });
   if(e.count <= 0){
@@ -1165,6 +1191,27 @@ function spawnConfetti(){
     box.appendChild(el);
   }
 }
+let laneKeyEl = null, laneKeyOn = false;
+function laneKeyShow(on){
+  if(!laneKeyEl){
+    laneKeyEl = document.createElement('div');
+    laneKeyEl.id = 'laneKey';
+    laneKeyEl.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:64px;z-index:40;' +
+      'display:none;gap:6px;pointer-events:none;font:800 11px system-ui,Tahoma,sans-serif';
+    document.body.appendChild(laneKeyEl);
+  }
+  if(laneKeyOn === on) return;
+  laneKeyOn = on;
+  laneKeyEl.style.display = on ? 'flex' : 'none';
+  if(on){
+    const chip = (txt, bg, bd, fg) => '<span style="background:' + bg + ';border:1px solid ' + bd +
+      ';color:' + fg + ';padding:4px 9px;border-radius:10px;white-space:nowrap">' + txt + '</span>';
+    laneKeyEl.innerHTML =
+      chip('⚡ ' + t('lanePower'), 'rgba(20,60,36,.92)', 'rgba(126,231,135,.8)', '#c8ffd6') +
+      chip('🔫 ' + t('laneWeapon'), 'rgba(70,52,10,.92)', 'rgba(255,209,102,.8)', '#ffe9b0') +
+      chip('🪖 ' + t('laneArmy'), 'rgba(14,38,72,.92)', 'rgba(120,180,255,.8)', '#d6e9ff');
+  }
+}
 function failLevel(){
   if(game.finished || game.failed) return;
   const L = lDef(state.curLeader);
@@ -1194,7 +1241,9 @@ function update(dt){
   sq.x = Math.max(-0.9, Math.min(0.9, sq.x));
   if(active.shake > 0) active.shake = Math.max(0, active.shake - dt*22);
   if(active.muzzle > 0) active.muzzle = Math.max(0, active.muzzle - dt*8);
+  if(active.hurt > 0) active.hurt = Math.max(0, active.hurt - dt*2.2);
   const paused = game.finished || game.failed;
+  laneKeyShow(!paused);
   if(!paused){
     if(game.battle){
       const b = game.battle;
@@ -1266,6 +1315,8 @@ function update(dt){
           else if(bl.target.type === 'enemy') hitEnemy(bl.target, bl.dmg);
           else if(bl.target.type === 'ped') hitWeapon(bl.target, bl.dmg);
           else if(bl.target.type === 'wall') hitWall(bl.target, bl.dmg);
+          else if(bl.target.type === 'power') hitPowerPickup(bl.target);
+          else if(bl.target.type === 'army') hitArmy(bl.target);
         }
         bl.dead = true;
       }
@@ -1435,7 +1486,7 @@ function drawBridge(){
   ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = Math.max(2, W*0.012);
   ctx.beginPath(); ctx.moveTo(c0.x,c0.y); ctx.lineTo(c1.x,c1.y); ctx.stroke();
   /* three tracks: tint + dividers */
-  const tints = [[-1,-0.31,'rgba(200,60,50,.17)'],[0.31,1,'rgba(255,200,60,.16)']];
+  const tints = [[-1,-0.31,'rgba(60,205,120,.20)'],[-0.31,0.31,'rgba(255,200,60,.10)'],[0.31,1,'rgba(70,150,255,.20)']];
   tints.forEach(([a,b,col])=>{
     const p1 = proj(0,a), p2 = proj(0,b), p3 = proj(70,b), p4 = proj(70,a);
     ctx.fillStyle = col;
@@ -1747,6 +1798,36 @@ function drawPower(e){
   ctx.textAlign='center'; ctx.textBaseline='middle';
   ctx.fillText('⚡', p.x, p.y - r*2.2);
 }
+function drawArmy(e){
+  const depth = e.z - game.camZ;
+  if(depth < 0.9 || depth > 60 || e.taken) return;
+  const p = proj(depth, e.x), u = unitPx(depth);
+  const r = u*0.19;
+  const pulse = 0.85 + Math.sin(game.elapsed*5)*0.15;
+  const g = ctx.createRadialGradient(p.x, p.y - r*2.2, 1, p.x, p.y - r*2.2, r*2.8*pulse);
+  g.addColorStop(0,'rgba(120,180,255,.9)');
+  g.addColorStop(0.5,'rgba(90,150,255,.35)');
+  g.addColorStop(1,'rgba(90,150,255,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(p.x, p.y - r*2.2, r*2.8*pulse, 0, 7); ctx.fill();
+  /* shield badge */
+  ctx.fillStyle = '#4b8ede';
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y - r*3.2);
+  ctx.lineTo(p.x + r*1.05, p.y - r*2.7);
+  ctx.lineTo(p.x + r*0.75, p.y - r*1.1);
+  ctx.lineTo(p.x, p.y - r*0.6);
+  ctx.lineTo(p.x - r*0.75, p.y - r*1.1);
+  ctx.lineTo(p.x - r*1.05, p.y - r*2.7);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#dceeff'; ctx.lineWidth = Math.max(1, r*0.16); ctx.stroke();
+  ctx.fillStyle = '#fff';
+  ctx.font = '900 ' + Math.max(9, Math.round(r*1.15)) + 'px system-ui';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('+' + (e.gift||3), p.x, p.y - r*2.0);
+  ctx.font = Math.max(10, Math.round(r*1.3)) + 'px system-ui';
+  ctx.fillText('🪖', p.x, p.y - r*2.9);
+}
 function drawWallEnt(e){
   const depth = e.z - game.camZ;
   if(depth < 0.8 || depth > 62) return;
@@ -1879,6 +1960,7 @@ function render(){
     else if(e.type === 'ped') drawPed(e);
     else if(e.type === 'chest') drawChest(e);
     else if(e.type === 'power') drawPower(e);
+    else if(e.type === 'army') drawArmy(e);
     else if(e.type === 'wall') drawWallEnt(e);
     else if(e.type === 'finish') drawFinish(e);
   }
@@ -1890,6 +1972,12 @@ function render(){
   const vg = ctx.createRadialGradient(W/2,H*0.55,H*0.35,W/2,H*0.55,H*0.85);
   vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.34)');
   ctx.fillStyle = vg; ctx.fillRect(0,0,W,H);
+  if(active.hurt > 0){
+    const hg = ctx.createRadialGradient(W/2,H*0.62,H*0.18,W/2,H*0.62,H*0.75);
+    hg.addColorStop(0,'rgba(255,40,40,0)');
+    hg.addColorStop(1,'rgba(255,30,30,' + (0.55*Math.min(1,active.hurt)).toFixed(3) + ')');
+    ctx.fillStyle = hg; ctx.fillRect(0,0,W,H);
+  }
 }
 function loop(){
   const tt = now();
@@ -1940,7 +2028,7 @@ ar:{
  d3:'غضب: قوة النيران ×2 لمدة 8 ثواني', d4:'رمح: يقضي على نص أقرب فرقة عدو',
  d5:'نفس التنين: يحرق كل الأعداء أمامك ويضاعف العملات',
  spin:'عجلة الحظ', mystery:'الصندوق الغامض', mysteryCap:'قد يمنحك أي من المتجر',
- spinHint:'لفة مجانية كل 5 دقائق', chestFound:'لقيت صندوق! افتحه في شاشة الفوز 🎁', powerUp:'قوتك زادت! ⚡', wallDown:'الحيطة اتكسرت! 🧱', weaponGrown:'السلاح كبر! 🔫', chestHint:'افتح الصندوق وخد البونص',
+ spinHint:'لفة مجانية كل 5 دقائق', chestFound:'لقيت صندوق! افتحه في شاشة الفوز 🎁', powerUp:'قوتك زادت! ⚡', wallDown:'الحيطة اتكسرت! 🧱', armyUp:'وصلتك تعزيزات! 🪖', lanePower:'القوة', laneWeapon:'السلاح', laneArmy:'الجيش', weaponGrown:'السلاح كبر! 🔫', chestHint:'افتح الصندوق وخد البونص',
  chestMissed:'مالقيتش صندوق في المرحلة دي — جرّب تلف عليه', bosses:'الزعماء', bossHint:'اهزم الزعيم لتفتح صورته!', soon:'قريبًا', bossWon:'الزعيم اتهزم! 🏆',
  mBarrels:'اكسر {n} برميل', mKills:'اهزم {n} فرقة', mLevels:'خلّص {n} مراحل',
  claim:'استلم', claimed:'تم', abReady:'القدرة جاهزة بعد {n} ثانية', abDmg:'قوة النيران ×2 🔥',
@@ -1975,7 +2063,7 @@ en:{
  d3:'Rage: fire power x2 for 8s', d4:'Spear: wipes half of the nearest enemy squad',
  d5:'Dragon breath: burns every enemy ahead and doubles coins',
  spin:'Lucky wheel', mystery:'Mystery chest', mysteryCap:'It may give you anything from the shop',
- spinHint:'One free spin every 5 minutes', chestFound:'You found a chest! Open it on the win screen 🎁', powerUp:'Power up! ⚡', wallDown:'The wall came down! 🧱', weaponGrown:'The weapon grew! 🔫', chestHint:'Open the chest for the bonus',
+ spinHint:'One free spin every 5 minutes', chestFound:'You found a chest! Open it on the win screen 🎁', powerUp:'Power up! ⚡', wallDown:'The wall came down! 🧱', armyUp:'Reinforcements arrived! 🪖', lanePower:'Power', laneWeapon:'Weapon', laneArmy:'Army', weaponGrown:'The weapon grew! 🔫', chestHint:'Open the chest for the bonus',
  chestMissed:'No chest found this level — steer onto one next time', bosses:'Bosses', bossHint:'Defeat a boss to reveal its picture!', soon:'Coming soon', bossWon:'Boss defeated! 🏆',
  mBarrels:'Break {n} barrels', mKills:'Defeat {n} squads', mLevels:'Finish {n} levels',
  claim:'Claim', claimed:'Done', abReady:'Ability ready in {n}s', abDmg:'Fire power x2 🔥',
@@ -2010,7 +2098,7 @@ tr:{
  d3:'Öfke: ateş gücü x2, 8 sn', d4:'Mızrak: en yakın düşman grubunun yarısını yok eder',
  d5:'Ejder nefesi: önündeki tüm düşmanları yakar, altını ikiye katlar',
  spin:'Şans çarkı', mystery:'Gizemli sandık', mysteryCap:'Mağazadan herhangi bir şey verebilir',
- spinHint:'Her 5 dakikada bir ücretsiz çevirme', chestFound:'Sandık buldun! Kazanma ekranında aç 🎁', powerUp:'Güç arttı! ⚡', wallDown:'Duvar yıkıldı! 🧱', weaponGrown:'Silah büyüdü! 🔫', chestHint:'Bonusu almak için sandığı aç',
+ spinHint:'Her 5 dakikada bir ücretsiz çevirme', chestFound:'Sandık buldun! Kazanma ekranında aç 🎁', powerUp:'Güç arttı! ⚡', wallDown:'Duvar yıkıldı! 🧱', armyUp:'Takviye geldi! 🪖', lanePower:'Güç', laneWeapon:'Silah', laneArmy:'Ordu', weaponGrown:'Silah büyüdü! 🔫', chestHint:'Bonusu almak için sandığı aç',
  chestMissed:'Bu bölümde sandık yok — bir dahaki sefere üstünden geç', bosses:'Patronlar', bossHint:'Bir patronu yen, resmi açılsın!', soon:'Yakında', bossWon:'Patron yenildi! 🏆',
  mBarrels:'{n} varil kır', mKills:'{n} grup yen', mLevels:'{n} bölüm bitir',
  claim:'Al', claimed:'Tamam', abReady:'Yetenek {n} sn sonra', abDmg:'Ateş gücü x2 🔥',
@@ -2045,7 +2133,7 @@ fr:{
  d3:'Rage : puissance de feu x2 pendant 8s', d4:'Lance : élimine la moitié de l’escouade ennemie la plus proche',
  d5:'Souffle du dragon : brûle tous les ennemis devant et double les pièces',
  spin:'Roue de la chance', mystery:'Coffre mystère', mysteryCap:'Il peut donner n’importe quoi de la boutique',
- spinHint:'Un tour gratuit toutes les 5 minutes', chestFound:'Un coffre trouvé ! Ouvre-le à l’écran de victoire 🎁', powerUp:'Puissance + ! ⚡', wallDown:'Le mur est tombé ! 🧱', weaponGrown:'L’arme a grandi ! 🔫', chestHint:'Ouvre le coffre pour le bonus',
+ spinHint:'Un tour gratuit toutes les 5 minutes', chestFound:'Un coffre trouvé ! Ouvre-le à l’écran de victoire 🎁', powerUp:'Puissance + ! ⚡', wallDown:'Le mur est tombé ! 🧱', armyUp:'Renforts arrivés ! 🪖', lanePower:'Puissance', laneWeapon:'Arme', laneArmy:'Armée', weaponGrown:'L’arme a grandi ! 🔫', chestHint:'Ouvre le coffre pour le bonus',
  chestMissed:'Pas de coffre cette fois — passe dessus la prochaine fois', bosses:'Boss', bossHint:'Bats un boss pour révéler sa photo !', soon:'Bientôt', bossWon:'Boss vaincu ! 🏆',
  mBarrels:'Casse {n} barils', mKills:'Bats {n} escouades', mLevels:'Termine {n} niveaux',
  claim:'Prendre', claimed:'Fait', abReady:'Capacité prête dans {n}s', abDmg:'Puissance x2 🔥',
@@ -2080,7 +2168,7 @@ ru:{
  d3:'Ярость: сила огня x2 на 8с', d4:'Копьё: уничтожает половину ближайшего отряда',
  d5:'Дыхание дракона: жжёт всех врагов впереди и удваивает монеты',
  spin:'Колесо удачи', mystery:'Таинственный сундук', mysteryCap:'Может дать что угодно из магазина',
- spinHint:'Один бесплатный прокрут каждые 5 минут', chestFound:'Ты нашёл сундук! Открой его на экране победы 🎁', powerUp:'Сила выросла! ⚡', wallDown:'Стена рухнула! 🧱', weaponGrown:'Оружие выросло! 🔫', chestHint:'Открой сундук ради бонуса',
+ spinHint:'Один бесплатный прокрут каждые 5 минут', chestFound:'Ты нашёл сундук! Открой его на экране победы 🎁', powerUp:'Сила выросла! ⚡', wallDown:'Стена рухнула! 🧱', armyUp:'Подкрепление прибыло! 🪖', lanePower:'Сила', laneWeapon:'Оружие', laneArmy:'Армия', weaponGrown:'Оружие выросло! 🔫', chestHint:'Открой сундук ради бонуса',
  chestMissed:'В этом уровне сундука нет — проедь по нему в следующий раз', bosses:'Боссы', bossHint:'Победи босса, чтобы открыть его портрет!', soon:'Скоро', bossWon:'Босс побеждён! 🏆',
  mBarrels:'Разбей {n} бочек', mKills:'Победи {n} отрядов', mLevels:'Пройди {n} уровней',
  claim:'Забрать', claimed:'Готово', abReady:'Способность через {n}с', abDmg:'Сила огня x2 🔥',
@@ -2115,7 +2203,7 @@ zh:{
  d3:'狂怒：火力×2，持续8秒', d4:'长矛：消灭最近的敌军一半',
  d5:'龙息：烧尽前方所有敌人，金币翻倍',
  spin:'幸运转盘', mystery:'神秘宝箱', mysteryCap:'可能开出商店里的任意物品',
- spinHint:'每5分钟一次免费转动', chestFound:'发现宝箱！在胜利界面打开 🎁', powerUp:'力量提升！⚡', wallDown:'砖墙被击碎！🧱', weaponGrown:'武器升级了！🔫', chestHint:'打开宝箱领取奖励',
+ spinHint:'每5分钟一次免费转动', chestFound:'发现宝箱！在胜利界面打开 🎁', powerUp:'力量提升！⚡', wallDown:'砖墙被击碎！🧱', armyUp:'援军抵达！🪖', lanePower:'力量', laneWeapon:'武器', laneArmy:'军队', weaponGrown:'武器升级了！🔫', chestHint:'打开宝箱领取奖励',
  chestMissed:'本关没有宝箱，下次压上去试试', bosses:'首领', bossHint:'击败首领即可解锁画像！', soon:'即将推出', bossWon:'首领已被击败！🏆',
  mBarrels:'打碎 {n} 个木桶', mKills:'击败 {n} 支队伍', mLevels:'通关 {n} 关',
  claim:'领取', claimed:'已完成', abReady:'技能 {n} 秒后就绪', abDmg:'火力 ×2 🔥',
